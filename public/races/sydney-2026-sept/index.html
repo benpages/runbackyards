@@ -163,6 +163,7 @@
 	
 
 	
+	
 	<section class="page-section" id="results">
 		<h2>Sydney&#39;s Backyard Ultra
 			2026 results</h2>
@@ -5248,67 +5249,101 @@
 			</div>
 		</div>
 	</section>
+	
 
 	
-	
-	<section class="page-section" id="dropouts">
-		<h2>When runners dropped out</h2>
+	<section class="page-section" id="lap-times">
+		<h2>Lap times for every runner</h2>
 		
-			<p class="takeaway">More than half the field was gone before the first night.</p>
+			<p class="takeaway">Find any runner and see every loop they ran.</p>
 		
 
 		<div class="card chart-card">
 			<div class="legend-bar">
-				<div class="chart-title">Runners who stopped, loop by loop</div>
-				<div class="section-controls">
-					
-					<div class="unit-toggle" id="dnfGroupToggle" role="group" aria-label="Show runners" hidden>
-						<button type="button" class="active" data-group="all">All</button>
-						<button type="button" data-group="F">Women</button>
-						<button type="button" data-group="M">Men</button>
-					</div>
+				<input type="search" id="runnerSearch" placeholder="Find a runner…" autocomplete="off" aria-label="Find a runner in the chart"/>
+				<div class="quick-btns">
+					<button class="qbtn" id="btnTop2">Top 2</button>
+					<button class="qbtn" id="btnAll">Show all</button>
+					<button class="qbtn" id="btnNone">Hide all</button>
 				</div>
 			</div>
-			<div class="chart-wrap dnf-chart-wrap">
-				<canvas id="dnfChart" role="img" aria-label="Bar chart of how many runners stopped at each loop."></canvas>
+			<div id="legend"></div>
+			<div class="chart-wrap">
+				<canvas id="paceChart" role="img" aria-label="Line chart of loop time by loop number for each runner."></canvas>
 			</div>
-			<p class="chart-note">A runner who completed 16 loops sits in the L17 bar, the loop they did not complete. Shaded bars are night loops.</p>
 		</div>
 
 		<div class="by-numbers">
 			<p class="by-numbers-label">By the numbers</p>
 			<ul>
-					<li>
-						<strong>Biggest single exit:</strong>
-						98 runners stopped after loop 15, 100.6 km.</li>
-				
 				<li>
-					<strong>Half the field:</strong> more than half the runners stopped at 12 loops or fewer.</li>
-				
-					<li>
-						<strong>Marathon:</strong>
-						550 runners reached it at loop 7, 46.9 km. 60 of them stopped right there (11%).</li>
-				
-					<li>
-						<strong>50 miles:</strong>
-						335 runners reached it at loop 12, 80.5 km. 52 of them stopped right there (16%).</li>
-				
-					<li>
-						<strong>100 km:</strong>
-						258 runners reached it at loop 15, 100.6 km. 98 of them stopped right there (38%).</li>
-				
-					<li>
-						<strong>100 miles:</strong>
-						64 runners reached it at loop 24, 160.9 km. 17 of them stopped right there (27%).</li>
-				
+					<strong>Middle runner:</strong> averaged 49:32 a loop. Half the field averaged faster, half slower.</li>
 			</ul>
 		</div>
 
 		
+	</section>
+
+	
+	
+		<section class="page-section" id="dropouts">
+			<h2>When runners dropped out</h2>
+			
+				<p class="takeaway">More than half the field was gone before the first night.</p>
+			
+
+			<div class="card chart-card">
+				<div class="legend-bar">
+					<div class="chart-title">Runners who stopped, loop by loop</div>
+					<div class="section-controls">
+						
+						<div class="unit-toggle" id="dnfGroupToggle" role="group" aria-label="Show runners" hidden>
+							<button type="button" class="active" data-group="all">All</button>
+							<button type="button" data-group="F">Women</button>
+							<button type="button" data-group="M">Men</button>
+						</div>
+					</div>
+				</div>
+				<div class="chart-wrap dnf-chart-wrap">
+					<canvas id="dnfChart" role="img" aria-label="Bar chart of how many runners stopped at each loop."></canvas>
+				</div>
+				<p class="chart-note">A runner who completed 16 loops sits in the L17 bar, the loop they did not complete. Shaded bars are night loops.</p>
+			</div>
+
+			<div class="by-numbers">
+				<p class="by-numbers-label">By the numbers</p>
+				<ul>
+						<li>
+							<strong>Biggest single exit:</strong>
+							98 runners stopped after loop 15, 100.6 km.</li>
+					
+					<li>
+						<strong>Half the field:</strong> more than half the runners stopped at 12 loops or fewer.</li>
+					
+						<li>
+							<strong>Marathon:</strong>
+							550 runners reached it at loop 7, 46.9 km. 60 of them stopped right there (11%).</li>
+					
+						<li>
+							<strong>50 miles:</strong>
+							335 runners reached it at loop 12, 80.5 km. 52 of them stopped right there (16%).</li>
+					
+						<li>
+							<strong>100 km:</strong>
+							258 runners reached it at loop 15, 100.6 km. 98 of them stopped right there (38%).</li>
+					
+						<li>
+							<strong>100 miles:</strong>
+							64 runners reached it at loop 24, 160.9 km. 17 of them stopped right there (27%).</li>
+					
+				</ul>
+			</div>
+
+			
 	<p>Four loops took far more runners than the loops next to them. Each one lines up with a distance every runner already knows: a marathon, 50 miles, 100 km and 100 miles.</p>
 	<p>100 miles took 17. That may not sound like a lot. But only 64 runners got that far, so more than one in four stopped right there.</p>
 
-	</section>
+		</section>
 	
 
 	
@@ -5354,38 +5389,7 @@
 
 		</section>
 	
-	
-	<section class="page-section" id="lap-times">
-		<h2>Lap times for every runner</h2>
-		
-			<p class="takeaway">Find any runner and see every loop they ran.</p>
-		
 
-		<div class="card chart-card">
-			<div class="legend-bar">
-				<input type="search" id="runnerSearch" placeholder="Find a runner…" autocomplete="off" aria-label="Find a runner in the chart"/>
-				<div class="quick-btns">
-					<button class="qbtn" id="btnTop2">Top 2</button>
-					<button class="qbtn" id="btnAll">Show all</button>
-					<button class="qbtn" id="btnNone">Hide all</button>
-				</div>
-			</div>
-			<div id="legend"></div>
-			<div class="chart-wrap">
-				<canvas id="paceChart" role="img" aria-label="Line chart of loop time by loop number for each runner."></canvas>
-			</div>
-		</div>
-
-		<div class="by-numbers">
-			<p class="by-numbers-label">By the numbers</p>
-			<ul>
-				<li>
-					<strong>Middle runner:</strong> averaged 49:32 a loop. Half the field averaged faster, half slower.</li>
-			</ul>
-		</div>
-
-		
-	</section>
 	
 	
 	

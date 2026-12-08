@@ -14,7 +14,7 @@
 {% set r = raceData[race.slug] | raceModel(race) %}
 {% set tk = race.takeaways or {} %}
 {% set sections = [
-	{ id: "results", label: "Results", show: true },
+	{ id: "results", label: "Results", show: not race.hideResults },
 	{ id: "how-it-ended", label: "How it ended", show: r.duel },
 	{ id: "winner", label: "The winner", show: r.winner and tk.winner },
 	{ id: "last-woman", label: "Last woman standing", show: tk.lastwoman },
@@ -104,6 +104,7 @@
 	{% block intro %}{% endblock %}
 
 	{# ── Results ────────────────────────────────────────────────────────── #}
+	{% if not race.hideResults %}
 	<section class="page-section" id="results">
 		<h2>{{ race.name }}
 			{{ race.year }} results</h2>
@@ -149,54 +150,88 @@
 			</div>
 		</div>
 	</section>
+	{% endif %}
 
-	{# ── When runners dropped out ───────────────────────────────────────── #}
-	{% if not race.hideDropouts %}
-	<section class="page-section" id="dropouts">
-		<h2>When runners dropped out</h2>
-		{% if tk.dropouts %}
-			<p class="takeaway">{{ tk.dropouts }}</p>
+	{# ── Lap times ──────────────────────────────────────────────────────── #}
+	<section class="page-section" id="lap-times">
+		<h2>Lap times for every runner</h2>
+		{% if tk.laptimes %}
+			<p class="takeaway">{{ tk.laptimes }}</p>
 		{% endif %}
 
 		<div class="card chart-card">
 			<div class="legend-bar">
-				<div class="chart-title">Runners who stopped, loop by loop</div>
-				<div class="section-controls">
-					{# Shown by backyard-charts.js when the race has gender views on. #}
-					<div class="unit-toggle" id="dnfGroupToggle" role="group" aria-label="Show runners" hidden>
-						<button type="button" class="active" data-group="all">All</button>
-						<button type="button" data-group="F">Women</button>
-						<button type="button" data-group="M">Men</button>
-					</div>
+				<input type="search" id="runnerSearch" placeholder="Find a runner…" autocomplete="off" aria-label="Find a runner in the chart"/>
+				<div class="quick-btns">
+					<button class="qbtn" id="btnTop2">Top 2</button>
+					<button class="qbtn" id="btnAll">Show all</button>
+					<button class="qbtn" id="btnNone">Hide all</button>
 				</div>
 			</div>
-			<div class="chart-wrap dnf-chart-wrap">
-				<canvas id="dnfChart" role="img" aria-label="Bar chart of how many runners stopped at each loop."></canvas>
+			<div id="legend"></div>
+			<div class="chart-wrap">
+				<canvas id="paceChart" role="img" aria-label="Line chart of loop time by loop number for each runner."></canvas>
 			</div>
-			<p class="chart-note">A runner who completed 16 loops sits in the L17 bar, the loop they did not complete. Shaded bars are night loops.</p>
 		</div>
 
 		<div class="by-numbers">
 			<p class="by-numbers-label">By the numbers</p>
 			<ul>
-				{#- Only a real cluster counts: when every exit is one runner, there is no "biggest". -#}
-				{%- if r.dropouts.biggest.stopped > 1 %}
-					<li>
-						<strong>Biggest single exit:</strong>
-						{{ r.dropouts.biggest.stopped }} runners stopped after loop {{ r.dropouts.biggest.loop }}, {{ r.dropouts.biggest.distance }}.</li>
-				{% endif %}
 				<li>
-					<strong>Half the field:</strong> more than half the runners stopped at {{ r.dropouts.halfLoops }} loops or fewer.</li>
-				{% for m in r.dropouts.milestones %}
-					<li>
-						<strong>{{ m.label }}:</strong>
-						{{ m.reached }} runners reached it at loop {{ m.loop }}, {{ m.distance }}. {{ m.stopped }} of them stopped right there ({{ m.share }}%).</li>
-				{% endfor %}
+					<strong>Middle runner:</strong> averaged {{ r.laps.middleRunnerAverage }} a loop. Half the field averaged faster, half slower.</li>
 			</ul>
 		</div>
 
-		{% block dropouts %}{% endblock %}
+		{% block laptimes %}{% endblock %}
 	</section>
+
+	{# ── When runners dropped out ───────────────────────────────────────── #}
+	{% if not race.hideDropouts %}
+		<section class="page-section" id="dropouts">
+			<h2>When runners dropped out</h2>
+			{% if tk.dropouts %}
+				<p class="takeaway">{{ tk.dropouts }}</p>
+			{% endif %}
+
+			<div class="card chart-card">
+				<div class="legend-bar">
+					<div class="chart-title">Runners who stopped, loop by loop</div>
+					<div class="section-controls">
+						{# Shown by backyard-charts.js when the race has gender views on. #}
+						<div class="unit-toggle" id="dnfGroupToggle" role="group" aria-label="Show runners" hidden>
+							<button type="button" class="active" data-group="all">All</button>
+							<button type="button" data-group="F">Women</button>
+							<button type="button" data-group="M">Men</button>
+						</div>
+					</div>
+				</div>
+				<div class="chart-wrap dnf-chart-wrap">
+					<canvas id="dnfChart" role="img" aria-label="Bar chart of how many runners stopped at each loop."></canvas>
+				</div>
+				<p class="chart-note">A runner who completed 16 loops sits in the L17 bar, the loop they did not complete. Shaded bars are night loops.</p>
+			</div>
+
+			<div class="by-numbers">
+				<p class="by-numbers-label">By the numbers</p>
+				<ul>
+					{#- Only a real cluster counts: when every exit is one runner, there is no "biggest". -#}
+					{%- if r.dropouts.biggest.stopped > 1 %}
+						<li>
+							<strong>Biggest single exit:</strong>
+							{{ r.dropouts.biggest.stopped }} runners stopped after loop {{ r.dropouts.biggest.loop }}, {{ r.dropouts.biggest.distance }}.</li>
+					{% endif %}
+					<li>
+						<strong>Half the field:</strong> more than half the runners stopped at {{ r.dropouts.halfLoops }} loops or fewer.</li>
+					{% for m in r.dropouts.milestones %}
+						<li>
+							<strong>{{ m.label }}:</strong>
+							{{ m.reached }} runners reached it at loop {{ m.loop }}, {{ m.distance }}. {{ m.stopped }} of them stopped right there ({{ m.share }}%).</li>
+					{% endfor %}
+				</ul>
+			</div>
+
+			{% block dropouts %}{% endblock %}
+		</section>
 	{% endif %}
 
 	{# ── How the race ended ─────────────────────────────────────────────── #}
@@ -233,38 +268,7 @@
 			{% block ending %}{% endblock %}
 		</section>
 	{% endif %}
-	{# ── Lap times ──────────────────────────────────────────────────────── #}
-	<section class="page-section" id="lap-times">
-		<h2>Lap times for every runner</h2>
-		{% if tk.laptimes %}
-			<p class="takeaway">{{ tk.laptimes }}</p>
-		{% endif %}
 
-		<div class="card chart-card">
-			<div class="legend-bar">
-				<input type="search" id="runnerSearch" placeholder="Find a runner…" autocomplete="off" aria-label="Find a runner in the chart"/>
-				<div class="quick-btns">
-					<button class="qbtn" id="btnTop2">Top 2</button>
-					<button class="qbtn" id="btnAll">Show all</button>
-					<button class="qbtn" id="btnNone">Hide all</button>
-				</div>
-			</div>
-			<div id="legend"></div>
-			<div class="chart-wrap">
-				<canvas id="paceChart" role="img" aria-label="Line chart of loop time by loop number for each runner."></canvas>
-			</div>
-		</div>
-
-		<div class="by-numbers">
-			<p class="by-numbers-label">By the numbers</p>
-			<ul>
-				<li>
-					<strong>Middle runner:</strong> averaged {{ r.laps.middleRunnerAverage }} a loop. Half the field averaged faster, half slower.</li>
-			</ul>
-		</div>
-
-		{% block laptimes %}{% endblock %}
-	</section>
 	{# ── The winner ─────────────────────────────────────────────────────── #}
 	{# Shows when the race has a winner and front matter sets takeaways.winner.
 	   The story goes in the page's `winner` block; numbers come from the data. #}
