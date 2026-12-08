@@ -18,7 +18,7 @@
 	{ id: "how-it-ended", label: "How it ended", show: r.duel },
 	{ id: "winner", label: "The winner", show: r.winner and tk.winner },
 	{ id: "last-woman", label: "Last woman standing", show: tk.lastwoman },
-	{ id: "dropouts", label: "Dropouts", show: true },
+	{ id: "dropouts", label: "Dropouts", show: not race.hideDropouts },
 	{ id: "women-and-men", label: "Women and men", show: r.gender.has },
 	{ id: "day-vs-night", label: "Day vs night", show: race.startHour is defined },
 	{ id: "lap-times", label: "Lap times", show: true },
@@ -151,6 +151,7 @@
 	</section>
 
 	{# ── When runners dropped out ───────────────────────────────────────── #}
+	{% if not race.hideDropouts %}
 	<section class="page-section" id="dropouts">
 		<h2>When runners dropped out</h2>
 		{% if tk.dropouts %}
@@ -196,6 +197,7 @@
 
 		{% block dropouts %}{% endblock %}
 	</section>
+	{% endif %}
 
 	{# ── How the race ended ─────────────────────────────────────────────── #}
 	{% if r.duel %}
