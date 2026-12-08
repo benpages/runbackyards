@@ -25,6 +25,25 @@ const runners = {
 			{ date: "2026-10-17", race: "Big's", loops: 107, win: true },
 		],
 	},
+	"kendall-picado-fallas": {
+		name: "Kendall Picado Fallas",
+		source:
+			"multidayrunning.com and yardlore.com profiles, Delfino.cr (Jun 2025, Oct 2026, Dec 2026), Teletica (Oct 2026), checked 8 Dec 2026",
+		races: [
+			// yardlore only: 15 yards, 87th. Not on multidayrunning.
+			{ date: "2024-10-05", race: "Sydney's", loops: 15, win: false },
+			// 50 yards, 5th. Passed 200 miles here (KANE Footwear: youngest to do so, age 21).
+			{ date: "2025-04-12", race: "Sydney's", loops: 50, win: false },
+			// Stopped for lightning after 56 loops. Shared win with Kim Gottwald (Delfino.cr, KANE).
+			{ date: "2025-05-24", race: "Go One More", loops: 56, win: true },
+			{ date: "2025-10-18", race: "Big Tex", loops: 28, win: true },
+			// Assist to Mark Dowdle (73).
+			{ date: "2026-04-10", race: "Go One More", loops: 72, win: false, url: "/races/g1m-2026/" },
+			// La Finca, Tarrazú: Costa Rica's race of the 2026 team world championship.
+			{ date: "2026-10-17", race: "La Finca", loops: 25, win: true },
+			{ date: "2026-12-05", race: "Longhorn", loops: 62, win: true },
+		],
+	},
 };
 
 // Precompute what the template needs, so the .njk stays logic-free.

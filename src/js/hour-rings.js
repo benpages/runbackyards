@@ -31,11 +31,15 @@
 		return h ? `${h} h ${m} min` : `${m} min`;
 	}
 
-	// Same night rule as the charts: a loop that starts from 9 pm to 5 am.
+	// Same night rule as the charts: a loop that starts from nightFrom up to, not
+	// including, nightTo (default 9 pm to 5 am). init() sets it per race.
+	let nightFrom = 21;
+	let nightTo = 6;
 	const isNight = (startHour, i) => {
 		const h = (startHour + i) % 24;
-		return h >= 21 || h < 6;
+		return nightFrom > nightTo ? h >= nightFrom || h < nightTo : h >= nightFrom && h < nightTo;
 	};
+	const hourLabel = (h) => (h === 0 ? "midnight" : h === 12 ? "noon" : h < 12 ? `${h} am` : `${h - 12} pm`);
 
 	function el(tag, cls, text) {
 		const e = document.createElement(tag);
@@ -112,7 +116,7 @@
 			box.appendChild(el("p", "ring-key-text", "Loop 1 is the small ring in the middle. Every loop after it is one ring further out."));
 		}
 		const list = el("ul", "ring-key-list");
-		[["Day loop", css("--ink", "#1d1d1f")], ["Night loop, from 9 pm to 5 am", NIGHT], ["Last loop", css("--accent", "#d9822b")]].forEach(([label, color]) => {
+		[["Day loop", css("--ink", "#1d1d1f")], [`Night loop, from ${hourLabel(nightFrom)} to ${hourLabel((nightTo + 23) % 24)}`, NIGHT], ["Last loop", css("--accent", "#d9822b")]].forEach(([label, color]) => {
 			const li = el("li");
 			const sw = el("span", "ring-swatch");
 			sw.style.background = color;
@@ -140,12 +144,12 @@
 		const ring = el("div", "ring-large");
 		const svg = drawRings(runner.laps, startHour, 720);
 		svg.setAttribute("role", "img");
-		svg.setAttribute("aria-label", `${runner.name}: ${runner.laps.length} loops, one ring per loop`);
+		svg.setAttribute("aria-label", `${runner.name}: ${loopCount(runner)} loops, one ring per timed loop`);
 		ring.appendChild(svg);
 		const side = el("div", "ring-side");
 		side.appendChild(el("p", "ring-dialog-race", raceLabel));
 		side.appendChild(el("h2", "ring-dialog-name", runner.name));
-		side.appendChild(el("p", "ring-dialog-stats", `${runner.laps.length} loops. ${restLabel(s.rest)} of rest banked. Slowest loop ${clock(s.slowest)}, on loop ${s.slowestLoop}.`));
+		side.appendChild(el("p", "ring-dialog-stats", `${loopCount(runner)} loops.${untimed(runner)} ${restLabel(s.rest)} of rest banked. Slowest loop ${clock(s.slowest)}, on loop ${s.slowestLoop}.`));
 		side.appendChild(key(true));
 		dialog.append(close, ring, side);
 		dialog.showModal();
@@ -170,7 +174,18 @@
 		return fig;
 	}
 
+	const loopCount = (runner) => runner.loops || runner.laps.length;
+	// One short note when the last loop(s) have no published time, so no ring.
+	function untimed(runner) {
+		const n = loopCount(runner) - runner.laps.length;
+		if (n <= 0) return "";
+		const from = runner.laps.length + 1;
+		return n === 1 ? ` Loop ${from} has no published time.` : ` Loops ${from} to ${loopCount(runner)} have no published time.`;
+	}
+
 	async function init(opts) {
+		if (Number.isFinite(opts.nightFrom)) nightFrom = opts.nightFrom;
+		if (Number.isFinite(opts.nightTo)) nightTo = opts.nightTo;
 		const res = await fetch(opts.dataUrl);
 		if (!res.ok) return;
 		const json = await res.json();
@@ -178,7 +193,10 @@
 		(json.runners || []).forEach((r) => {
 			const name = r.d || r.n;
 			const laps = (r.l || []).map(toSeconds).filter((s) => s > 0);
-			if (laps.length) byName.set(name.toLowerCase(), { name, laps });
+			// loops = loops completed (r.t). It can be more than the timed laps when a
+			// race counts a loop it has no time for (Longhorn 2026, the winner's loop 62).
+			const loops = Math.max(Number(r.t) || 0, laps.length);
+			if (laps.length) byName.set(name.toLowerCase(), { name, laps, loops });
 		});
 
 		// 1. The winner, in the hero.
@@ -186,7 +204,7 @@
 		if (hero) {
 			const runner = byName.get((hero.dataset.heroRing || "").toLowerCase());
 			if (runner) {
-				hero.appendChild(ringFigure(runner, opts, 360, `${runner.name}'s ${runner.laps.length} loops.`));
+				hero.appendChild(ringFigure(runner, opts, 360, `${runner.name}'s ${loopCount(runner)} loops.${untimed(runner)}`));
 				hero.hidden = false;
 			}
 		}
@@ -219,7 +237,7 @@
 				wrap.appendChild(ringFigure(runner, opts, 220));
 				const side = el("div", "ring-detail-side");
 				const facts = el("dl", "ring-facts");
-				[["Loops", runner.laps.length], ["Rest banked", restLabel(s.rest)], ["Slowest loop", `${clock(s.slowest)}, on loop ${s.slowestLoop}`]].forEach(([k, v]) => {
+				[["Loops", loopCount(runner)], ["Rest banked", restLabel(s.rest)], ["Slowest loop", `${clock(s.slowest)}, on loop ${s.slowestLoop}`]].forEach(([k, v]) => {
 					const d = el("div");
 					d.append(el("dt", null, k), el("dd", null, String(v)));
 					facts.appendChild(d);

@@ -97,13 +97,13 @@
 		return `${hour - 12} pm`;
 	}
 
-	function nightBands(startHour, maxLap) {
+	function nightBands(startHour, maxLap, nightFrom = 21, nightTo = 6) {
 		const bands = [];
 		let open = null;
 
 		for (let i = 1; i <= maxLap + 1; i++) {
 			const hour = (startHour + i - 1) % 24;
-			const isNight = hour >= 21 || hour < 6;
+			const isNight = nightFrom > nightTo ? hour >= nightFrom || hour < nightTo : hour >= nightFrom && hour < nightTo;
 			if (isNight && open === null) {
 				open = i - 1.5;
 			}
@@ -373,7 +373,7 @@
 			return annotations;
 		}
 
-		nightBands(race.startHour, maxLap).forEach(([start, end], index) => {
+		nightBands(race.startHour, maxLap, race.nightFrom, race.nightTo).forEach(([start, end], index) => {
 			annotations[`night${index}`] = {
 				type: "box",
 				xMin: start,

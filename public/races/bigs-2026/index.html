@@ -133,6 +133,8 @@
 			
 		
 			
+		
+			
 				<a class="race-toc-chip" href="#dropouts">Dropouts</a>
 			
 		
@@ -156,6 +158,9 @@
 </nav>
 
 <div class="page-wrap page-wrap--wide race-body">
+
+	
+	
 
 	
 	<section class="page-section" id="results">
@@ -554,6 +559,10 @@
 	
 
 	
+	
+	
+
+	
 	<section class="page-section" id="dropouts">
 		<h2>When runners dropped out</h2>
 		
@@ -662,7 +671,7 @@
 						<strong>The first night</strong> (9 pm Saturday to 5 am Sunday): 0 stopped.</li>
 					<li>
 						<strong>Through the first night:</strong>
-						15 runners finished its last loop.</li>
+						15 runners finished the night's last loop, which started at 5 am Sunday.</li>
 					<li>
 						<strong>Whole race:</strong>
 						8 stopped on a day loop, 6 on a night loop.</li>
@@ -741,6 +750,8 @@
 				label: "Big&#39;s Backyard Ultra 2026 (USA)",
 				dataUrl: "/races/bigs-2026/laps.json",
 				startHour: 7,
+				nightFrom: 21,
+				nightTo: 6,
 				loopDistance: 4.166666666666666,
 				distanceUnit: "mi",
 				distanceDecimals: 1,
@@ -752,7 +763,7 @@
 <script>
 	window
 		.HourRings
-		.init({dataUrl: "/races/bigs-2026/laps.json", startHour: 7, raceLabel: "Big's Backyard Ultra 2026 (USA)"});
+		.init({dataUrl: "/races/bigs-2026/laps.json", startHour: 7, nightFrom: 21, nightTo: 6, raceLabel: "Big's Backyard Ultra 2026 (USA)"});
 </script>
     <!--
 	Per-race data credit. Renders only when a page sets `timer` in its front matter.

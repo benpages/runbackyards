@@ -1,0 +1,102 @@
+---
+layout: base.njk
+title: "Longhorn Last Stand 2026 Results | backyards.run"
+description: "Longhorn Last Stand 2026 results and lap-by-lap pacing. Kendall Picado Fallas won with 62 loops, 258.3 miles, at Brimstone Ranch, Dripping Springs, Texas. All 120 starters, every split."
+navLabel: "Longhorn Last Stand 2026"
+race:
+  slug: longhorn-last-stand-2026-results
+  name: "Longhorn Last Stand"
+  year: 2026
+  h1Suffix: "results"
+  date: "2026-12-05"
+  dateLabel: "December 5, 2026"
+  location: "Brimstone Ranch, Dripping Springs, Texas, USA"
+  startHour: 7
+  # Night bells 6 pm to 6 am. Dripping Springs, Dec 5 to 7: sunset 5:30 pm, civil dusk
+  # 5:56 pm, civil dawn 6:48 am, sunrise 7:15 am. The 5 pm loop is mostly light; the
+  # 6 am loop is mostly dark.
+  nightFrom: 18
+  nightTo: 7
+  loopKm: 6.7056
+  loopLabel: "4.167 miles (6.7 km)"
+  unit: mi
+  decimals: 1
+  # TODO(Ben): timer. No timing company is named on the lap board, UltraSignup or in the press.
+  # When known, add  timer: "…"  and  timerUrl: "…"  here. The hero facts line picks it up.
+  winnerHistory: kendall-picado-fallas
+  winnerHistoryNote: "Every backyard ultra we could find for him. Loops completed."
+  takeaways:
+    ending: "Linder had more rest in the bank. Then his last three loops were his slowest in almost two days."
+    winner: "In April, Picado Fallas was the last man out at Go One More. In December, he was the last man in."
+    lastwoman: "Gibbons Blaze ran 52 loops. Only two runners went further."
+    dropouts: "More runners went out on the 11 pm loop of the first night than on any other loop."
+    daynight: "The first night took the most runners: 54 of 120 stopped between 6 pm Saturday and 6 am Sunday."
+    laptimes: "Find any of the 120 runners and see every loop they ran."
+---
+{% extends "race-page.njk" %}
+
+{% block intro %}
+	<p class="race-intro">
+		Longhorn Last Stand 2026 results: the first Longhorn Last Stand started at 7 am on Saturday, December 5, at Brimstone Ranch in Dripping Springs, Texas. The field of 123 sold out, and 120 runners started. Every hour they ran a 4.167 mile loop. On Monday night, Kendall Picado Fallas of Costa Rica was the only one left. He won with 62 loops, 258.3 miles. Andrew Linder was the assist with 61. Below are the full results, every lap, and when the field came apart.
+	</p>
+{% endblock %}
+
+{% block ending %}
+	<p>Gibbons Blaze went out on loop 53, at 11 am on Monday. From then on it was two men: Picado Fallas and Linder.</p>
+	<p>Linder averaged 51:55 a loop. Picado Fallas averaged 52:38. Over the first 61 loops, Linder banked 8 hours 12 minutes of rest. Picado Fallas banked 7 hours 29 minutes.</p>
+	<p>Picado Fallas had his close calls early. On loop 23, at 5 am on Sunday, he got back with 20 seconds to spare.</p>
+	<p>Late on Monday, it was Linder who slowed. Loop 59 took him 54:43. Loop 60 took 54:23. Loop 61 took 55:20. Those were his slowest loops since loop 15, on Saturday night.</p>
+	<p>Picado Fallas ran 52:43 on loop 61. Then he finished loop 62 and Linder did not.</p>
+	<p class="section-note">The lap board stopped updating after loop 61. Loop 62 comes from Delfino.cr's report, so it has no lap time, and rest banked counts loops 1 to 61 for both men.</p>
+	<!-- TODO(Ben): how Linder's race ended on loop 62 (did not start, did not finish, or over the hour). Not published anywhere yet. -->
+
+{% endblock %}
+
+{% block winner %}
+	<!-- TODO(Ben): photos removed until there is permission. Delfino.cr (Dec 2026) has three, no photographer named. Ask Delfino who took them, or Capstone Endurance for the race photographer. -->
+	<p>Kendall Picado Fallas is 22. He is from San Marcos de Tarrazú, in the coffee hills of Costa Rica. He has run backyard ultras since 2024.</p>
+	<p>His coach is Sam Harvey of New Zealand. Harvey holds the <a href="/records/">longest assist on record</a>: 118 loops at Dead Cow Gully in 2025.</p>
+
+
+	<p>His record so far:</p>
+	<ul>
+		<li>October 2024: Sydney's Backyard Ultra, 15 loops</li>
+		<li>April 2025: Sydney's Backyard Ultra, 50 loops, fifth. That took him past 200 miles at 21.</li>
+		<li>2025: Go One More, 56 loops. Lightning stopped the race, and he shared the win with Kim Gottwald.</li>
+		<li>October 2025: Big Tex Backyard Ultra, 28 loops, a win</li>
+		<li>April 2026: <a href="/races/g1m-2026/">Go One More</a>, 72 loops. He was the assist. Mark Dowdle won with 73.</li>
+		<li>October 2026: La Finca Backyard Ultra, 25 loops, a win</li>
+		<li>December 2026: Longhorn Last Stand, 62 loops, a win</li>
+	</ul>
+	<!-- TODO(Ben): exact date of Go One More 2025 (multidayrunning says May 24, 2025; not checked against UltraSignup). Sydney Oct 2024 (15 loops) is from yardlore only. -->
+	<p>His 72 loops at Go One More are a Costa Rican record.</p>
+	<p>La Finca, in Tarrazú, was Costa Rica's race at the 2026 team world championship. He led the Costa Rica team and was the last one standing there. That made him national champion and earned him an invitation to the 2027 individual world championship.</p>
+	<p>Longhorn came seven weeks after La Finca.</p>
+
+{% endblock %}
+
+{% block lastwoman %}
+	<p>Allie Gibbons Blaze is from Golden, Colorado. She ran 52 loops, 216.7 miles. The race paid $5,000 to the last woman standing.</p>
+	<!-- TODO(Ben): postpartum detail. Not confirmed by any source, so it is left out. She was 22 weeks pregnant in late November 2025; no source gives the birth date. Add only once she or the race says it. -->
+	<p>On loop 53, at 11 am on Monday, she came back after the hour. Her race ended there.</p>
+	<p>The next woman was Brooke Ervin, with 48 loops, 200 miles. It was Ervin's first backyard ultra.</p>
+	<p>Longhorn was not Gibbons Blaze's first backyard ultra.</p>
+	<!-- TODO(Ben): her earlier backyard ultra(s) and yard counts. The lap board lists her as a backyard veteran, but no result was found. -->
+	<p>She grew up in track and field and moved on to road marathons. Her first ultra was a 50 miler in March 2024. In August 2025 she finished the Bigfoot 200.</p>
+	<p>Then, late in 2025, she ran The Speed Project Atacama solo: about 300 miles across the desert in Chile. She was first woman, and she was 22 weeks pregnant.</p>
+	<p class="section-note">The lap board does not say who is a woman and who is a man, and the official results with gender are not out yet. The women and men section will appear on this page when they are.</p>
+	<!-- TODO(Ben): re-run scripts/fetch-longhorn-2026.mjs once UltraSignup posts results (dtid 65856). It fills in sex for every runner and the women and men section renders on its own. Then write takeaways.women and a women block. -->
+{% endblock %}
+
+{% block dropouts %}
+	<p>Ten runners started loop 17 and did not finish it. That loop started at 11 pm on Saturday, five hours into the first night. No other loop took more.</p>
+	<p>Two other loops stood out. Eight runners went out on the 3 pm loop on Saturday, and eight more on the 4 pm loop. That was 16 runners in two hours, in daylight, before 40 miles.</p>
+	<p>At Longhorn, 24 hours and 100 miles are the same loop. Loop 24 ends at 100.0 miles. By then the race had already thinned out: 24 of the 120 starters got there. Two stopped right at that mark.</p>
+	<p>150 miles comes at loop 36. Seven runners got there. Nobody stopped right there. But one loop before it, on the 5 pm loop on Sunday, three of the last ten went out at once.</p>
+	<p>200 miles comes at loop 48. Five runners got there. Two stopped right there: Brooke Ervin and Martin Rios.</p>
+	<p>The lap board notes how each race ended. Of the 118 runners who stopped before the last two, 109 started a loop and did not finish it. Six finished a loop, but over the hour. Three did not start the next loop.</p>
+{% endblock %}
+
+{% block laptimes %}
+	<p class="section-note">On loops 43 to 48, the lap board shows the same time, to the second, six loops in a row for four runners: Picado Fallas, Gibbons Blaze, Ervin and Rios. Those times are shown as published.</p>
+{% endblock %}

@@ -17,6 +17,7 @@
 	{ id: "results", label: "Results", show: true },
 	{ id: "how-it-ended", label: "How it ended", show: r.duel },
 	{ id: "winner", label: "The winner", show: r.winner and tk.winner },
+	{ id: "last-woman", label: "Last woman standing", show: tk.lastwoman },
 	{ id: "dropouts", label: "Dropouts", show: true },
 	{ id: "women-and-men", label: "Women and men", show: r.gender.has },
 	{ id: "day-vs-night", label: "Day vs night", show: race.startHour is defined },
@@ -28,7 +29,7 @@
 <header class="race-hero">
 	<div class="race-hero-inner">
 		<p class="race-event">{{ race.dateLabel }} &nbsp;·&nbsp; {{ race.location }}</p>
-		<h1>{{ race.name }}<br>{{ race.year }}</h1>
+		<h1>{{ race.name }}<br>{{ race.year }}{% if race.h1Suffix %} {{ race.h1Suffix }}{% endif %}</h1>
 
 		{# One row per last runner standing: name, loops, distance. #}
 		<div class="hero-standing">
@@ -94,6 +95,9 @@
 </nav>
 
 <div class="page-wrap page-wrap--wide race-body">
+
+	{# Optional opening paragraph, for search: the page's `intro` block. #}
+	{% block intro %}{% endblock %}
 
 	{# ── Results ────────────────────────────────────────────────────────── #}
 	<section class="page-section" id="results">
@@ -209,7 +213,7 @@
 							</li>
 						{% endfor %}
 					</ol>
-					<p class="career-note">Every backyard ultra he has run. Loops completed.</p>
+					<p class="career-note">{{ race.winnerHistoryNote or "Every backyard ultra he has run. Loops completed." }}</p>
 				{% endif %}
 			</div>
 
@@ -223,6 +227,19 @@
 			</div> #}
 
 			{% block winner %}{% endblock %}
+		</section>
+	{% endif %}
+
+	{# ── Last woman standing ────────────────────────────────────────────── #}
+	{# Optional. For a race whose last woman deserves her own story, or one with
+	   no gender data yet (then the women and men section does not render).
+	   Shows when front matter sets takeaways.lastwoman; the story goes in the
+	   page's `lastwoman` block. #}
+	{% if tk.lastwoman %}
+		<section class="page-section" id="last-woman">
+			<h2>Last woman standing</h2>
+			<p class="takeaway">{{ tk.lastwoman }}</p>
+			{% block lastwoman %}{% endblock %}
 		</section>
 	{% endif %}
 
@@ -343,7 +360,7 @@
 						<strong>The first night</strong> ({{ dn.firstNightFrom }} to {{ dn.firstNightTo }}): {{ dn.duringFirstNight }} stopped.</li>
 					<li>
 						<strong>Through the first night:</strong>
-						{{ dn.stillInAfterFirstNight }} runners finished its last loop.</li>
+						{{ dn.stillInAfterFirstNight }} runners finished the night's last loop, which started at {{ dn.firstNightTo }}.</li>
 					<li>
 						<strong>Whole race:</strong>
 						{{ dn.stopsDay }} stopped on a day loop, {{ dn.stopsNight }} on a night loop.</li>
@@ -352,7 +369,7 @@
 					<li>
 						<strong>Per hour:</strong> about {{ dn.perDayHour }} runners stopped each day hour, {{ dn.perNightHour }} each night hour.</li>
 				</ul>
-				<p class="section-note">A night loop is one that starts between 9 pm and 5 am.</p>
+				<p class="section-note">A night loop is one that starts between {{ dn.nightFirstBell }} and {{ dn.nightLastBell }}.</p>
 			</div>
 
 			{% block daynight %}{% endblock %}
@@ -413,6 +430,8 @@
 				label: "{{ race.name }} {{ race.year }}",
 				dataUrl: "/races/{{ race.slug }}/laps.json",
 				startHour: {{ race.startHour }},
+				nightFrom: {{ race.nightFrom if race.nightFrom is defined else 21 }},
+				nightTo: {{ race.nightTo if race.nightTo is defined else 6 }},
 				loopDistance: {{ race.loopKm if race.unit == "km" else (race.loopKm / 1.609344) }},
 				distanceUnit: "{{ race.unit or 'mi' }}",
 				distanceDecimals: {{ race.decimals if race.decimals is defined else 1 }},
@@ -424,5 +443,5 @@
 <script>
 	window
 		.HourRings
-		.init({dataUrl: "/races/{{ race.slug }}/laps.json", startHour: {{ race.startHour or 0 }}, raceLabel: {{ (race.name + " " + race.year) | dump | safe }}});
+		.init({dataUrl: "/races/{{ race.slug }}/laps.json", startHour: {{ race.startHour or 0 }}, nightFrom: {{ race.nightFrom if race.nightFrom is defined else 21 }}, nightTo: {{ race.nightTo if race.nightTo is defined else 6 }}, raceLabel: {{ (race.name + " " + race.year) | dump | safe }}});
 </script>

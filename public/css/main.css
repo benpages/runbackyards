@@ -3676,3 +3676,35 @@ p.first-detail {
 		display: none;
 	}
 }
+
+/* ── Race page photos (inside commentary blocks) ─────────────────────────── */
+.race-photo {
+	margin: 1.75rem 0;
+}
+.race-photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 18px;
+}
+.race-photo--tall img {
+	max-width: 30rem;
+}
+.race-photo figcaption {
+	margin-top: 0.6rem;
+	font-size: 0.8rem;
+	color: var(--ink-3);
+}
+.race-photo figcaption a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* Optional opening paragraph on template race pages (written for search). */
+.race-body p.race-intro {
+	max-width: 68ch;
+	margin: 0 0 2.5rem;
+	color: var(--ink-2);
+	line-height: 1.6;
+}
