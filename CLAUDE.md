@@ -34,8 +34,20 @@ daynight, laptimes) → chart → "By the numbers" (worked out from data) → a 
 3. Page: `src/races/<slug>.njk` with `layout: base.njk`, `{% extends "race-page.njk" %}` and
    `race:` front matter (slug, name, year, edition, date, dateLabel, location, startHour, loopKm,
    loopLabel, unit, decimals, timer, timerUrl, takeaways). Ask Ben for the timer.
-4. Write the takeaways and commentary blocks: facts only, never causes, grade 4 reading level,
-   no em dashes. Use numbers from the rendered "By the numbers" where possible.
+4. Write the takeaways and commentary blocks. We are a story site, not a data site. Write like
+   a friend in the community who knows these runners, the way people talk in Instagram comments
+   and on the livestream:
+   - For every fact, ask why a reader would care, and say it. Help them digest the number
+     ("16 runners in two hours: more than one in eight starters"). Cut facts nobody would care about.
+   - First name in full the first time (the name the community uses, e.g. Allie Blaze), then the
+     first name. Use known nicknames (Andrew Linder, aka Big Tuna).
+   - Insider words: "DNF", not "went out". Name loops by number ("loop 17, at 11 pm"), not "the 11 pm loop".
+   - Rest banked is not a story. Runners do not talk about it.
+   - Weather, prize money, crew, coaches and known names belong in the story when they explain
+     why a moment mattered.
+   - Notes for Ben (missing data, unpublished results, TODOs) go in chat or Nunjucks {# #}
+     comments, never on the page or in HTML comments.
+   - Numbers must still be true to the data. Grade 4 reading level, no em dashes.
 5. Verify: build, check every number on the whole page against the data (both sides of every
    loop boundary), render at 1440px and 390px, regression-check the other race pages.
 6. Add the race to the Race Results menu in `src/_includes/nav.njk`.

@@ -44,7 +44,9 @@
 <header class="race-hero">
 	<div class="race-hero-inner">
 		<p class="race-event">October 17, 2026 &nbsp;·&nbsp; Bell Buckle, Tennessee, USA</p>
-		<h1>Big&#39;s Backyard Ultra<br>2026 (USA)</h1>
+		<h1>Big&#39;s Backyard Ultra<br>2026 (USA)
+			
+		</h1>
 
 		
 		<div class="hero-standing">
@@ -322,6 +324,48 @@
 	</section>
 
 	
+	<section class="page-section" id="dropouts">
+		<h2>When runners dropped out</h2>
+		
+			<p class="takeaway">Nobody dropped out for almost two days.</p>
+		
+
+		<div class="card chart-card">
+			<div class="legend-bar">
+				<div class="chart-title">Runners who stopped, loop by loop</div>
+				<div class="section-controls">
+					
+					<div class="unit-toggle" id="dnfGroupToggle" role="group" aria-label="Show runners" hidden>
+						<button type="button" class="active" data-group="all">All</button>
+						<button type="button" data-group="F">Women</button>
+						<button type="button" data-group="M">Men</button>
+					</div>
+				</div>
+			</div>
+			<div class="chart-wrap dnf-chart-wrap">
+				<canvas id="dnfChart" role="img" aria-label="Bar chart of how many runners stopped at each loop."></canvas>
+			</div>
+			<p class="chart-note">A runner who completed 16 loops sits in the L17 bar, the loop they did not complete. Shaded bars are night loops.</p>
+		</div>
+
+		<div class="by-numbers">
+			<p class="by-numbers-label">By the numbers</p>
+			<ul>
+				<li>
+					<strong>Half the field:</strong> more than half the runners stopped at 82 loops or fewer.</li>
+				
+			</ul>
+		</div>
+
+		
+	<p>In 2026, Big's was the US race of the team world championship. Each country ran its own race at home. Each team had 15 runners. Every loop a runner finished counted for the team. Team USA finished 1,120 loops.</p>
+	<p>The first stop came at the 1 am bell on Monday, in the second night.</p>
+	<p>No two runners stopped at the same bell. Each bar on the chart is one runner.</p>
+	<p>The timer notes how each race ended. Seven runners started a loop and did not finish it. Four finished a loop, but over the hour. Three did not start the next loop.</p>
+
+	</section>
+
+	
 	
 		<section class="page-section" id="how-it-ended">
 			<h2>How the race ended</h2>
@@ -368,7 +412,38 @@
 
 		</section>
 	
+	
+	<section class="page-section" id="lap-times">
+		<h2>Lap times for every runner</h2>
+		
+			<p class="takeaway">Find any of the 15 runners and see every loop they ran.</p>
+		
 
+		<div class="card chart-card">
+			<div class="legend-bar">
+				<input type="search" id="runnerSearch" placeholder="Find a runner…" autocomplete="off" aria-label="Find a runner in the chart"/>
+				<div class="quick-btns">
+					<button class="qbtn" id="btnTop2">Top 2</button>
+					<button class="qbtn" id="btnAll">Show all</button>
+					<button class="qbtn" id="btnNone">Hide all</button>
+				</div>
+			</div>
+			<div id="legend"></div>
+			<div class="chart-wrap">
+				<canvas id="paceChart" role="img" aria-label="Line chart of loop time by loop number for each runner."></canvas>
+			</div>
+		</div>
+
+		<div class="by-numbers">
+			<p class="by-numbers-label">By the numbers</p>
+			<ul>
+				<li>
+					<strong>Middle runner:</strong> averaged 53:33 a loop. Half the field averaged faster, half slower.</li>
+			</ul>
+		</div>
+
+		
+	</section>
 	
 	
 	
@@ -563,48 +638,6 @@
 	
 
 	
-	<section class="page-section" id="dropouts">
-		<h2>When runners dropped out</h2>
-		
-			<p class="takeaway">Nobody dropped out for almost two days.</p>
-		
-
-		<div class="card chart-card">
-			<div class="legend-bar">
-				<div class="chart-title">Runners who stopped, loop by loop</div>
-				<div class="section-controls">
-					
-					<div class="unit-toggle" id="dnfGroupToggle" role="group" aria-label="Show runners" hidden>
-						<button type="button" class="active" data-group="all">All</button>
-						<button type="button" data-group="F">Women</button>
-						<button type="button" data-group="M">Men</button>
-					</div>
-				</div>
-			</div>
-			<div class="chart-wrap dnf-chart-wrap">
-				<canvas id="dnfChart" role="img" aria-label="Bar chart of how many runners stopped at each loop."></canvas>
-			</div>
-			<p class="chart-note">A runner who completed 16 loops sits in the L17 bar, the loop they did not complete. Shaded bars are night loops.</p>
-		</div>
-
-		<div class="by-numbers">
-			<p class="by-numbers-label">By the numbers</p>
-			<ul>
-				<li>
-					<strong>Half the field:</strong> more than half the runners stopped at 82 loops or fewer.</li>
-				
-			</ul>
-		</div>
-
-		
-	<p>In 2026, Big's was the US race of the team world championship. Each country ran its own race at home. Each team had 15 runners. Every loop a runner finished counted for the team. Team USA finished 1,120 loops.</p>
-	<p>The first stop came at the 1 am bell on Monday, in the second night.</p>
-	<p>No two runners stopped at the same bell. Each bar on the chart is one runner.</p>
-	<p>The timer notes how each race ended. Seven runners started a loop and did not finish it. Four finished a loop, but over the hour. Three did not start the next loop.</p>
-
-	</section>
-
-	
 	
 		
 		
@@ -689,39 +722,6 @@
 
 		</section>
 	
-
-	
-	<section class="page-section" id="lap-times">
-		<h2>Lap times for every runner</h2>
-		
-			<p class="takeaway">Find any of the 15 runners and see every loop they ran.</p>
-		
-
-		<div class="card chart-card">
-			<div class="legend-bar">
-				<input type="search" id="runnerSearch" placeholder="Find a runner…" autocomplete="off" aria-label="Find a runner in the chart"/>
-				<div class="quick-btns">
-					<button class="qbtn" id="btnTop2">Top 2</button>
-					<button class="qbtn" id="btnAll">Show all</button>
-					<button class="qbtn" id="btnNone">Hide all</button>
-				</div>
-			</div>
-			<div id="legend"></div>
-			<div class="chart-wrap">
-				<canvas id="paceChart" role="img" aria-label="Line chart of loop time by loop number for each runner."></canvas>
-			</div>
-		</div>
-
-		<div class="by-numbers">
-			<p class="by-numbers-label">By the numbers</p>
-			<ul>
-				<li>
-					<strong>Middle runner:</strong> averaged 53:33 a loop. Half the field averaged faster, half slower.</li>
-			</ul>
-		</div>
-
-		
-	</section>
 
 	
 	<section class="page-section page-section--last" id="how-it-works">

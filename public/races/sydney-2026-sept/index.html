@@ -44,7 +44,9 @@
 <header class="race-hero">
 	<div class="race-hero-inner">
 		<p class="race-event">September 19, 2026 &nbsp;·&nbsp; St Ives Showground, Sydney, Australia</p>
-		<h1>Sydney&#39;s Backyard Ultra<br>2026</h1>
+		<h1>Sydney&#39;s Backyard Ultra<br>2026
+			
+		</h1>
 
 		
 		<div class="hero-standing">
@@ -5248,58 +5250,6 @@
 	</section>
 
 	
-	
-		<section class="page-section" id="how-it-ended">
-			<h2>How the race ended</h2>
-			
-				<p class="takeaway">Makhlouf and Warren were dead even until Makhlouf ran one fast loop. Warren never recovered.</p>
-			
-
-			<div class="card chart-card">
-				<div class="chart-keys" id="topPaceKeys"></div>
-				<div class="chart-wrap">
-					<canvas id="topPaceChart" role="img" aria-label="Line chart of loop times for the winner and the runner-up."></canvas>
-				</div>
-				
-				<p class="chart-note">
-					<a href="#lap-times">Compare any of the 631 runners, loop by loop &rarr;</a>
-				</p>
-			</div>
-
-			<div class="by-numbers">
-				<p class="by-numbers-label">By the numbers</p>
-				<ul>
-					
-						<li>
-							<strong>Justin Makhlouf:</strong>
-							66 loops, 442.6 km. 11 hours 47 minutes of rest banked.</li>
-					
-						<li>
-							<strong>Lee Warren:</strong>
-							65 loops, 435.9 km. 10 hours 24 minutes of rest banked.</li>
-					
-				</ul>
-				<p class="section-note">Rest banked is the time left over each hour after the loop, added up across the race.</p>
-			</div>
-
-			
-	<p>From loop 60, only Makhlouf and Warren were left. On loops 60 to 62 they finished within two seconds of each other.</p>
-	<p>Loop 63 split them. Makhlouf ran 45:25. Warren ran 52:33.</p>
-	<p>Warren ran 54:59 on loop 64. Then 55:21 on loop 65, his slowest loop of the race. That left him 4 minutes 39 seconds of rest.</p>
-	<p>He started loop 66 and did not finish it in time. Makhlouf ran it alone, in 47:21, and won.</p>
-
-		</section>
-	
-
-	
-	
-	
-
-	
-	
-	
-
-	
 	<section class="page-section" id="dropouts">
 		<h2>When runners dropped out</h2>
 		
@@ -5358,6 +5308,89 @@
 	<p>100 miles took 17. That may not sound like a lot. But only 64 runners got that far, so more than one in four stopped right there.</p>
 
 	</section>
+
+	
+	
+		<section class="page-section" id="how-it-ended">
+			<h2>How the race ended</h2>
+			
+				<p class="takeaway">Makhlouf and Warren were dead even until Makhlouf ran one fast loop. Warren never recovered.</p>
+			
+
+			<div class="card chart-card">
+				<div class="chart-keys" id="topPaceKeys"></div>
+				<div class="chart-wrap">
+					<canvas id="topPaceChart" role="img" aria-label="Line chart of loop times for the winner and the runner-up."></canvas>
+				</div>
+				
+				<p class="chart-note">
+					<a href="#lap-times">Compare any of the 631 runners, loop by loop &rarr;</a>
+				</p>
+			</div>
+
+			<div class="by-numbers">
+				<p class="by-numbers-label">By the numbers</p>
+				<ul>
+					
+						<li>
+							<strong>Justin Makhlouf:</strong>
+							66 loops, 442.6 km. 11 hours 47 minutes of rest banked.</li>
+					
+						<li>
+							<strong>Lee Warren:</strong>
+							65 loops, 435.9 km. 10 hours 24 minutes of rest banked.</li>
+					
+				</ul>
+				<p class="section-note">Rest banked is the time left over each hour after the loop, added up across the race.</p>
+			</div>
+
+			
+	<p>From loop 60, only Makhlouf and Warren were left. On loops 60 to 62 they finished within two seconds of each other.</p>
+	<p>Loop 63 split them. Makhlouf ran 45:25. Warren ran 52:33.</p>
+	<p>Warren ran 54:59 on loop 64. Then 55:21 on loop 65, his slowest loop of the race. That left him 4 minutes 39 seconds of rest.</p>
+	<p>He started loop 66 and did not finish it in time. Makhlouf ran it alone, in 47:21, and won.</p>
+
+		</section>
+	
+	
+	<section class="page-section" id="lap-times">
+		<h2>Lap times for every runner</h2>
+		
+			<p class="takeaway">Find any runner and see every loop they ran.</p>
+		
+
+		<div class="card chart-card">
+			<div class="legend-bar">
+				<input type="search" id="runnerSearch" placeholder="Find a runner…" autocomplete="off" aria-label="Find a runner in the chart"/>
+				<div class="quick-btns">
+					<button class="qbtn" id="btnTop2">Top 2</button>
+					<button class="qbtn" id="btnAll">Show all</button>
+					<button class="qbtn" id="btnNone">Hide all</button>
+				</div>
+			</div>
+			<div id="legend"></div>
+			<div class="chart-wrap">
+				<canvas id="paceChart" role="img" aria-label="Line chart of loop time by loop number for each runner."></canvas>
+			</div>
+		</div>
+
+		<div class="by-numbers">
+			<p class="by-numbers-label">By the numbers</p>
+			<ul>
+				<li>
+					<strong>Middle runner:</strong> averaged 49:32 a loop. Half the field averaged faster, half slower.</li>
+			</ul>
+		</div>
+
+		
+	</section>
+	
+	
+	
+
+	
+	
+	
 
 	
 	
@@ -5446,39 +5479,6 @@
 
 		</section>
 	
-
-	
-	<section class="page-section" id="lap-times">
-		<h2>Lap times for every runner</h2>
-		
-			<p class="takeaway">Find any runner and see every loop they ran.</p>
-		
-
-		<div class="card chart-card">
-			<div class="legend-bar">
-				<input type="search" id="runnerSearch" placeholder="Find a runner…" autocomplete="off" aria-label="Find a runner in the chart"/>
-				<div class="quick-btns">
-					<button class="qbtn" id="btnTop2">Top 2</button>
-					<button class="qbtn" id="btnAll">Show all</button>
-					<button class="qbtn" id="btnNone">Hide all</button>
-				</div>
-			</div>
-			<div id="legend"></div>
-			<div class="chart-wrap">
-				<canvas id="paceChart" role="img" aria-label="Line chart of loop time by loop number for each runner."></canvas>
-			</div>
-		</div>
-
-		<div class="by-numbers">
-			<p class="by-numbers-label">By the numbers</p>
-			<ul>
-				<li>
-					<strong>Middle runner:</strong> averaged 49:32 a loop. Half the field averaged faster, half slower.</li>
-			</ul>
-		</div>
-
-		
-	</section>
 
 	
 	<section class="page-section page-section--last" id="how-it-works">

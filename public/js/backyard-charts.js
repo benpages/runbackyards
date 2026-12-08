@@ -625,14 +625,22 @@
 		// so DNF runners who started but didn't finish a lap don't get counted one loop too late.
 		const athleteMaxLap = {};
 		const athleteSex = {};
-		rows.forEach((row) => {
-			const lapNum = parseInt((row.lap || "").replace(/\D/g, ""), 10);
-			if (!isNaN(lapNum)) {
-				const key = runnerKey(row);
-				athleteMaxLap[key] = Math.max(athleteMaxLap[key] || 0, lapNum);
-				athleteSex[key] = row.sex;
-			}
-		});
+		if (rows.runnerTotals) {
+			// Lap files carry every runner's own total (see expandLapFile).
+			rows.runnerTotals.forEach(({ key, total, sex }) => {
+				athleteMaxLap[key] = total;
+				athleteSex[key] = sex;
+			});
+		} else {
+			rows.forEach((row) => {
+				const lapNum = parseInt((row.lap || "").replace(/\D/g, ""), 10);
+				if (!isNaN(lapNum)) {
+					const key = runnerKey(row);
+					athleteMaxLap[key] = Math.max(athleteMaxLap[key] || 0, lapNum);
+					athleteSex[key] = row.sex;
+				}
+			});
+		}
 
 		// The x-axis always spans the whole race, whichever group is showing, so
 		// Women / Men / All line up bar for bar. Only the counts change.
@@ -1171,6 +1179,15 @@
 				});
 			});
 		});
+
+		// Every runner's loop count, including runners with no lap times at all
+		// (a DNF on loop 1) and loops the lap file has no split for (t is longer
+		// than l). The DNF chart counts from this so nobody goes missing.
+		rows.runnerTotals = (payload.runners || []).map((runner, runnerIndex) => ({
+			key: `r${runnerIndex}`,
+			total: runner.t ?? (runner.l || []).filter(Boolean).length,
+			sex: normSex(runner.g),
+		}));
 
 		return rows;
 	}
