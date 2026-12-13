@@ -72,6 +72,12 @@ layout: base.njk
   <input class="pace-pick" id="pace-runner" list="pace-names" value="{{ r.hot }}" autocomplete="off" aria-label="Runner">
   <datalist id="pace-names">{% for p in r.runners %}<option value="{{ p.name }}">{% endfor %}</datalist>
   <div class="x-only pace-name" id="pace-name"></div>
+  <div class="pv"><span class="pv-tag" id="pace-tag"></span><p id="pace-say"></p></div>
+  <div class="ps">
+    <div><span>First 24 loops</span><b class="ps-you" id="pace-you"></b><small id="pace-you-p"></small></div>
+    <div><span>Top 5</span><b id="pace-top"></b><small id="pace-top-p"></small></div>
+    <div class="ps-all"><span>Whole race</span><b id="pace-all"></b><small id="pace-all-p"></small></div>
+  </div>
   <div class="pk"><span class="pk-you" id="pace-key-you"></span><span class="pk-top">Top 5</span></div>
   <div class="pd" id="pace-rows"></div>
   {% include "card-foot.njk" %}

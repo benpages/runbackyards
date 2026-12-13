@@ -94,7 +94,7 @@ function raceCards(data, race) {
 		const t = top.map((r) => (r.laps || [])[i]).filter(Boolean);
 		return t.length ? Math.round(t.reduce((a, b) => a + b, 0) / t.length) : null;
 	});
-	const pacing = { top: topAvg, runners: runners.map((r) => ({ name: r.name, place: r.place, laps: r.laps || [] })) };
+	const pacing = { unit: race.units || "mi", loopKm: race.loopKm, top: topAvg, runners: runners.map((r) => ({ name: r.name, place: r.place, laps: r.laps || [] })) };
 
 	// Distance in the race's own unit (km for most of the world, miles in the US).
 	const unit = race.units || "mi";
