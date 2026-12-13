@@ -44,7 +44,23 @@
 		html += `<div class="pd-end">${p.laps.length === winner ? "Won with " + winner + " loops" : "DNF after loop " + p.laps.length}</div>`;
 		rows.innerHTML = html;
 	}
-	input.addEventListener("change", draw);
-	input.addEventListener("input", draw);
+	// Picker: a plain list under the box (the browser datalist hid every name but the one already filled in).
+	const res = $("pace-res");
+	let current = input.value;
+	const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+	function list() {
+		const q = input.value.trim().toLowerCase();
+		const hits = data.runners.filter((x) => !q || x.name.toLowerCase().includes(q)).slice(0, 8);
+		res.innerHTML = hits.length
+			? hits.map((x) => `<li><button type="button" data-n="${esc(x.name)}">${esc(x.name)}<span>${x.laps.length} loops</span></button></li>`).join("")
+			: `<li class="none">No runner by that name</li>`;
+		res.hidden = false;
+	}
+	function pick(name) { input.value = current = name; res.hidden = true; input.blur(); draw(); }
+	input.addEventListener("focus", () => { input.value = ""; list(); });
+	input.addEventListener("input", list);
+	res.addEventListener("pointerdown", (e) => { const b = e.target.closest("button"); if (b) { e.preventDefault(); pick(b.dataset.n); } });
+	input.addEventListener("keydown", (e) => { if (e.key === "Enter") { const b = res.querySelector("button"); if (b) pick(b.dataset.n); } });
+	input.addEventListener("blur", () => { setTimeout(() => { res.hidden = true; if (!input.value.trim() || input.value !== current) input.value = current; }, 0); });
 	draw();
 })();

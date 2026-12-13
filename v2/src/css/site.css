@@ -500,3 +500,9 @@ main > .card, .fight, .all { margin-top: 64px; }
   .ab-in { grid-template-columns: 160px 1fr; gap: 32px; }
   .ab-photo { width: 160px; height: 160px; }
 }
+/* Pacing picker: list under the box */
+.pp { position: relative; }
+.pp-res { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); list-style: none; padding: 6px 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.15); max-height: 320px; overflow: auto; }
+.pp-res button { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 14px; font: 600 15px Inter, sans-serif; color: var(--ink); cursor: pointer; }
+.pp-res button span { font-weight: 400; font-size: 13px; color: var(--quiet); }
+.pp-res .none { padding: 10px 14px; font-size: 13px; color: var(--quiet); }

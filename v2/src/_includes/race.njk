@@ -63,8 +63,10 @@ tags: race
 <section class="card" id="pace"><div class="c">
   <div class="x-only"><div class="c-race">{{ race.name }}</div></div>
   <h2 class="sec-h">Check your pacing</h2>
-  <input class="pace-pick" id="pace-runner" list="pace-names" value="{{ r.hot }}" autocomplete="off" aria-label="Runner">
-  <datalist id="pace-names">{% for p in r.runners %}<option value="{{ p.name }}">{% endfor %}</datalist>
+  <div class="pp">
+    <input class="pace-pick" id="pace-runner" type="search" value="{{ r.hot }}" placeholder="Type a runner's name" autocomplete="off" aria-label="Runner">
+    <ul class="pp-res" id="pace-res" hidden></ul>
+  </div>
   <div class="x-only pace-name" id="pace-name"></div>
   <div class="pv"><span class="pv-tag" id="pace-tag"></span><p id="pace-say"></p></div>
   <div class="ps">
