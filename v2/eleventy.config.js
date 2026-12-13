@@ -1,5 +1,6 @@
 // backyards.run v2. A fresh site. Only the race data is shared with v1.
 const { raceCards } = require("./lib/race");
+const { playerStats } = require("./lib/player");
 
 module.exports = function (config) {
 	config.addPassthroughCopy({ "v2/src/css": "css", "v2/src/js": "js", "v2/src/assets": "assets" });
@@ -30,6 +31,7 @@ module.exports = function (config) {
 		return { years, more: races.length > show, pace: pace.slice(0, 5), paceAll: pace, paceMore: pace.length > 5, lo: Math.floor(lo / 60), hi: Math.ceil(hi / 60) };
 	});
 	config.addFilter("clock", (t) => { t = Math.round(t); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); });
+	config.addFilter("playerStats", (name, raceData, pages) => playerStats(name, raceData, pages));
 	config.addFilter("one", (n) => Number(n).toFixed(1));
 	return {
 		dir: { input: "v2/src", output: "v2/_site", includes: "_includes", data: "_data" },

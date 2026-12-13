@@ -517,3 +517,38 @@ main > .card, .fight, .all { margin-top: 64px; }
 .hd-c small { display: block; font-size: 12px; font-variant-numeric: tabular-nums; }
 .mast { padding-top: 48px; }
 @media (min-width: 720px) { .mast { padding-top: 72px; } }
+/* Player cards */
+.pc .f-name { font-size: calc(var(--u) * 120); }
+.pc-streak { margin-top: 10px; font-size: 14px; line-height: 1.4; color: #D9D5CC; }
+.pc-stats { margin-top: 24px; display: grid; gap: 0; }
+.pc-stats div { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid #34322E; font-size: 14px; }
+.pc-stats dt { color: #A39E93; }
+.pc-stats dd { display: flex; align-items: center; gap: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pc-bar { width: 96px; height: 8px; background: #34322E; border-radius: 4px; overflow: hidden; }
+.pc-bar i { display: block; height: 100%; background: var(--hue); }
+.pc-load { margin-top: 20px; }
+.pc-load dd { text-align: right; max-width: 60%; }
+.pc-mantra { margin-top: 20px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; color: var(--hue); }
+.pc-body section { margin-top: 48px; }
+.pc-body h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.pc-races { list-style: none; margin-top: 12px; }
+.pc-races li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.pc-races a { font-weight: 700; color: var(--ink); }
+.pc-races span { text-align: right; font-variant-numeric: tabular-nums; }
+.pc-races em { grid-column: 1 / -1; font-style: normal; color: var(--quiet); font-size: 12px; }
+.pc-lesson { padding: 14px 0; border-top: 1px solid var(--line); }
+.pc-lesson h3 { font-size: 16px; font-weight: 700; }
+.pc-lesson p { margin-top: 4px; font-size: 16px; line-height: 1.5; }
+.pc-lesson small { display: block; margin-top: 6px; font-size: 12px; color: var(--quiet); }
+.roster { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.roster a, .roster li.soon { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--ink); text-decoration: none; font-size: 14px; }
+.r-ph { width: 88px; height: 88px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-weight: 800; font-size: 24px; border: 3px solid var(--accent); }
+.r-ph img { width: 100%; height: 100%; object-fit: cover; }
+.roster li.soon .r-ph { border-color: var(--line); background: #CFC9BD; color: #fff; }
+.roster li.soon b { color: var(--quiet); }
+.roster small { font-size: 12px; color: var(--quiet); margin-top: -6px; }
+.pc-body, .roster { padding: 0 26px; }
+.pc-body { max-width: 592px; padding-bottom: 48px; }
+.pc-races { padding: 0; }
+.roster { gap: 16px 8px; }
+.r-ph { width: 84px; height: 84px; }
