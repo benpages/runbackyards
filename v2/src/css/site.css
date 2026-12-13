@@ -1,13 +1,13 @@
 /* backyards.run v2. Phone first. Every card is a 4:5 post. */
-:root { --paper: #F3F0E8; --page: #E7E2D7; --ink: #151515; --quiet: #6B665C; --line: #D8D2C4; --bar: #C9C3B6; --accent: #D9481F; --accent-soft: #EDB59F; }
+:root { --paper: #F6F5F1; --page: #EDEBE5; --ink: #151515; --quiet: #6B665C; --line: #D8D2C4; --bar: #C9C3B6; --accent: #D9481F; --accent-soft: #EDB59F; }
 * { box-sizing: border-box; margin: 0; }
 body { background: var(--paper); color: var(--ink); font-family: Inter, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 .top { padding: 14px 26px 0; }
-.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 13px; color: var(--ink); text-decoration: none; }
 .brand img { border-radius: 5px; }
-.mast { padding: 28px 26px 0; max-width: 540px; margin: 0 auto; }
-.mast-race { font-size: 14px; font-weight: 700; }
-.mast-where { font-size: 13px; color: var(--quiet); margin-top: 1px; }
+.mast { padding: 22px 26px 0; max-width: 540px; margin: 0 auto; }
+.mast-race { font-size: 13px; font-weight: 600; }
+.mast-where { font-size: 12px; color: var(--quiet); margin-top: 1px; }
 main { max-width: 540px; margin: 0 auto; padding: 0 0 48px; }
 
 /* The card. All sizes are in --u: 1 unit = 1 pixel of the 1080 wide post. */
@@ -62,17 +62,64 @@ main { max-width: 540px; margin: 0 auto; padding: 0 0 48px; }
 /* Results table */
 .res { width: 100%; border-collapse: collapse; margin-top: calc(var(--u) * 40); font-size: calc(var(--u) * 27); }
 .res th { text-align: left; font-weight: 500; color: var(--quiet); font-size: calc(var(--u) * 22); padding-bottom: calc(var(--u) * 10); }
-.res td { padding: calc(var(--u) * 11) 0; }
+.res td { padding: calc(var(--u) * 11) 0; border-bottom: calc(var(--u) * 1.5) solid #E3E0D8; }
 .res thead th { border-bottom: calc(var(--u) * 2) solid var(--ink); }
 .res td:first-child { width: calc(var(--u) * 60); color: var(--quiet); }
 .res th:nth-child(n+3), .res td:nth-child(n+3) { text-align: right; width: calc(var(--u) * 140); }
 .res tr.winner td { font-weight: 700; color: var(--accent); }
-.res tr.lastWoman td { font-weight: 700; background: rgba(237, 181, 159, 0.45); }
+.res tr.lastWoman td { font-weight: 700; }
 
 /* Share */
-.share { display: flex; justify-content: flex-end; padding: 0 26px 40px; }
-.share button { font: 500 12px Inter, sans-serif; color: var(--quiet); background: none; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.share { display: flex; justify-content: flex-end; padding: 0 26px 8px; }
+.share button { font: 600 13px Inter, sans-serif; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.share button::before { content: ""; width: 12px; height: 12px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27%3E%3Cpath d=%27M6 1v7M3 5l3 3 3-3M1.5 10.5h9%27 stroke=%27black%27 stroke-width=%271.6%27 fill=%27none%27/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27%3E%3Cpath d=%27M6 1v7M3 5l3 3 3-3M1.5 10.5h9%27 stroke=%27black%27 stroke-width=%271.6%27 fill=%27none%27/%3E%3C/svg%3E") center/contain no-repeat; }
 .res { font-variant-numeric: tabular-nums; }
 .bar-n, .day-names b { font-variant-numeric: tabular-nums; }
-.page-foot { max-width: 540px; margin: 0 auto; padding: 8px 26px 48px; font-size: 12px; color: var(--quiet); display: flex; gap: 8px; align-items: center; }
+.page-foot { max-width: 540px; margin: 0 auto; padding: 8px 26px 32px; font-size: 11px; color: var(--quiet); display: flex; gap: 8px; align-items: center; }
 .page-foot img { width: 18px; height: 18px; border-radius: 4px; }
+
+/* Lifeline: rank, name, one line per runner from the first bell to the loop they stopped. */
+.life { position: relative; margin-top: calc(var(--u) * 56); padding-top: calc(var(--u) * 40); }
+.life-days { position: absolute; left: calc(var(--u) * 330); right: calc(var(--u) * 64); top: 0; bottom: 0; }
+.life-days span { position: absolute; top: 0; bottom: 0; padding-left: calc(var(--u) * 8); font-size: calc(var(--u) * 20); color: var(--quiet); border-left: calc(var(--u) * 2) solid #E3E0D8; font-variant-numeric: tabular-nums; }
+.life-row { display: grid; grid-template-columns: calc(var(--u) * 48) calc(var(--u) * 282) 1fr; align-items: center; height: calc(var(--u) * 44); position: relative; }
+.life-rank { font-size: calc(var(--u) * 22); color: var(--ink); font-variant-numeric: tabular-nums; }
+.life-name { font-size: calc(var(--u) * 25); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.life-track { position: relative; height: 100%; margin-right: calc(var(--u) * 64); }
+.life-line { position: absolute; left: 0; top: 50%; height: calc(var(--u) * 14); margin-top: calc(var(--u) * -7); background: #CFCAC0; }
+.life-n { position: absolute; top: 50%; transform: translateY(-50%); margin-left: calc(var(--u) * 10); font-size: calc(var(--u) * 22); color: #4A463F; font-variant-numeric: tabular-nums; }
+.life-row.winner .life-name, .life-row.winner .life-rank { font-weight: 700; }
+.life-row.winner .life-line { background: var(--accent); }
+.life-row.winner .life-n { color: var(--accent); font-weight: 700; }
+.life-row.assist .life-line { background: var(--accent-soft); }
+.life-row.lastWoman .life-name { font-weight: 700; }
+/* Full results, folded away */
+.full { max-width: 540px; margin: 8px auto 0; padding: 0 26px; }
+.full summary { font: 600 13px Inter, sans-serif; cursor: pointer; padding: 12px 0; border-top: 1px solid var(--line); list-style: none; }
+.full summary::after { content: " +"; color: var(--quiet); }
+.full[open] summary::after { content: " –"; }
+.full .res { --u: calc(390px / 1080); margin-top: 4px; font-size: 14px; }
+.full .res th { font-size: 12px; }
+.full .res td { padding: 6px 0; border-bottom: 1px solid #E3E0D8; }
+.full .res td:first-child { width: 28px; color: var(--ink); }
+.full .res th:nth-child(n+3), .full .res td:nth-child(n+3) { width: 64px; }
+.full .res thead th { border-bottom: 1px solid var(--ink); }
+
+/* Round 6 */
+body { min-height: 100svh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; width: 100%; }
+.page-foot { width: 100%; padding-top: 32px; }
+.life-row { grid-template-columns: calc(var(--u) * 48) calc(var(--u) * 282) 1fr calc(var(--u) * 92); height: calc(var(--u) * 52); }
+.life-days { right: calc(var(--u) * 156); bottom: calc(var(--u) * 6); }
+.life-days span { color: #8A8478; border-left-color: #EAE6DD; }
+.life-track { margin-right: calc(var(--u) * 64); }
+.life-line { height: calc(var(--u) * 22); margin-top: calc(var(--u) * -11); }
+.life-mi { font-size: calc(var(--u) * 22); color: #8A8478; text-align: right; font-variant-numeric: tabular-nums; }
+.life-mi-h { position: absolute; right: 0; top: 0; font-size: calc(var(--u) * 20); color: #8A8478; }
+.life-rank { color: var(--quiet); }
+.life-row.winner .life-rank { color: var(--ink); }
+.life-row.assist .life-line { background: #8A8478; }
+.life-row.lastWoman .life-name { font-weight: 400; }
+.life-row.lastWoman .life-line { background: #6F8CA6; }
+.share { justify-content: flex-start; padding: 4px 26px 8px; }
+.share button { border: 0; padding: 6px 0; color: var(--quiet); font-weight: 500; }
