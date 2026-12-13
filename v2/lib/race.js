@@ -23,6 +23,7 @@ function tape(r, info = {}) {
 		age: info.age,
 		nation: info.nation || r.nation,
 		ig: info.ig,
+		fb: info.fb,
 		photo: info.photo,
 		firstBackyard: info.firstBackyard,
 		fast: { time: clock(fast), loop: laps.indexOf(fast) + 1 },

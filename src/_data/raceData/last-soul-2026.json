@@ -5,7 +5,7 @@
 		"source": "https://my2.raceresult.com/412639/results",
 		"fetchedAt": "2026-08-18T15:18:28.957Z",
 		"convertedAt": "2026-12-13T13:07:19.173532Z",
-		"notes": "Converted from the v1 snapshot src/_data/lastSoul2026.json. Sex and nation added from the raceresult results list by bib. place = finishing order. laps = seconds per loop with a time.",
+		"notes": "Converted from the v1 snapshot src/_data/lastSoul2026.json. Sex and nation added from the raceresult results list by bib. place = finishing order. laps = seconds per loop with a time. Names as the runners go by (Caro Bolte, Ello).",
 		"runnersMissingLaps": 0
 	},
 	"runners": [
@@ -672,7 +672,7 @@
 		{
 			"place": 9,
 			"bib": "84",
-			"name": "Caroline Maria Bolte",
+			"name": "Caro Bolte",
 			"sex": "F",
 			"nation": "",
 			"loops": 52,
