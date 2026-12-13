@@ -1,6 +1,6 @@
 // Home hero: the photo stays black and white. Only the brightest light (the low sun) picks up
 // a soft burnt-orange glow, with light film grain and a very slow zoom. If WebGL is missing,
-// the plain <img> stays. Reduced motion: no zoom, no grain flicker.
+// the plain <img> stays. On wide screens the crop keeps the upper third (heads and sunrise). Reduced motion: no zoom, no grain flicker.
 (function () {
   var hero = document.querySelector('.hero'); if (!hero) return;
   var img = hero.querySelector('.hero-img'), c = hero.querySelector('.hero-fx');
@@ -18,7 +18,7 @@
     var fs = 'precision mediump float;varying vec2 v;uniform sampler2D t;uniform float tm,dr;uniform vec2 s;' +
       'float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}' +
       'void main(){float a=s.x/s.y,ia=' + (img.naturalWidth / img.naturalHeight).toFixed(4) + ';vec2 q=v;' +
-      'if(a>ia){q.y=(v.y-.5)*ia/a+.5;}else{q.x=(v.x-.5)*a/ia+.5;}' +
+      'if(a>ia){float k=ia/a;q.y=clamp(.67,k*.5,1.-k*.5)+(v.y-.5)*k;}else{q.x=(v.x-.5)*a/ia+.5;}' +
       'q=(q-.5)/(1.+.04*dr)+.5;q.y=1.-q.y;float L=texture2D(t,q).r;vec3 g=vec3(L);' +
       'vec3 org=vec3(.663,.353,.082);float hot=smoothstep(.8,1.,L)*.6;vec3 d=mix(g,mix(g,org*1.5,.55),hot);' +
       'd+=(h(gl_FragCoord.xy+tm)-.5)*.06;gl_FragColor=vec4(d,1);}';

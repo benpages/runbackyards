@@ -100,5 +100,5 @@ tags: race
 <nav class="years"><h2 class="sec-h-plain">Other years</h2>{% for y in race.otherYears %}<a href="{{ y.url }}">{{ y.label }}</a>{% endfor %}</nav>
 {% endif %}
 
-<footer class="page-foot"><p class="tag-me">Sharing a screenshot? Tag <a href="https://www.instagram.com/benpages/" target="_blank" rel="noopener">@benpages</a></p>{% if race.timer %}<p>Timing: {{ race.timer }}</p>{% endif %}</footer>
+{% if race.timer %}<footer class="page-foot"><p>Timing: {{ race.timer }}</p></footer>{% endif %}
 

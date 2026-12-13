@@ -15,5 +15,8 @@
 		more.hidden = all || !!q;
 	}
 	input.addEventListener("input", show);
+	// Coming from the home page search: ?find=Name fills the box.
+	const q = new URLSearchParams(location.search).get("find");
+	if (q) { input.value = q; show(); }
 	more.addEventListener("click", () => { all = true; show(); });
 })();
