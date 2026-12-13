@@ -1,0 +1,9 @@
+---
+permalink: /search.json
+eleventyExcludeFromCollections: true
+---
+{%- set races = collections.race | raceList(raceData) -%}
+[{%- for x in races -%}{%- if not loop.first %},{% endif -%}
+{"t":"race","n":{{ x.race.name | dump | safe }},"s":{{ (x.race.place + " · " + x.race.dateLabel) | dump | safe }},"u":"{{ x.url }}","k":{{ (x.race.aliases or []) | join(" ") | dump | safe }}}
+{%- for p in x.r.runners -%},{"t":"runner","n":{{ p.name | dump | safe }},"s":{{ (x.race.name + " · " + p.loops + " loops") | dump | safe }},"u":"{{ x.url }}{% if x.r.runners.length > 25 %}?find={{ p.name | urlencode }}#all{% endif %}"}{%- endfor -%}
+{%- endfor -%}]

@@ -1,0 +1,17 @@
+---
+layout: base.njk
+permalink: /athletes/
+title: "Backyard Ultra Players | backyards.run"
+description: "Player cards for the best backyard ultra runners: their usual loop, their best, their race food and routine."
+roster:
+  - { name: "Mark Dowdle", url: "/athletes/mark-dowdle/", photo: "/assets/athletes/mark-dowdle.webp" }
+  - { name: "Harvey Lewis" }
+  - { name: "Phil Gore", photo: "/assets/athletes/phil-gore.webp" }
+  - { name: "Sam Harvey" }
+  - { name: "Ivo Steyaert" }
+  - { name: "Merijn Geerts" }
+---
+<div class="h-col">
+<div class="mast"><h1 class="mast-h1">Choose a player</h1></div>
+<ul class="roster">{% for a in roster %}<li class="{% if not a.url %}soon{% endif %}">{% if a.url %}<a href="{{ a.url }}">{% endif %}<span class="r-ph">{% if a.photo %}<img src="{{ a.photo }}" alt="" width="240" height="240">{% else %}{{ a.name.split(" ")[0][0] }}{{ a.name.split(" ")[1][0] }}{% endif %}</span><b>{{ a.name }}</b>{% if not a.url %}<small>Soon</small>{% endif %}{% if a.url %}</a>{% endif %}</li>{% endfor %}</ul>
+</div>

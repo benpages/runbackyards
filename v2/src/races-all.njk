@@ -1,0 +1,26 @@
+---
+layout: base.njk
+permalink: /races/
+title: "All Backyard Ultra Results | backyards.run"
+description: "Every backyard ultra on backyards.run, newest first. Who won, how many ran and what pace the top 5 held."
+---
+{% set races = collections.race | raceList(raceData) %}
+{% set hs = races | homeStats(999) %}
+<div class="h-col">
+<div class="mast"><h1 class="mast-h1">All races</h1></div>
+<section class="races">
+  {% for g in hs.years %}
+  <h2 class="yr">{{ g.year }}</h2>
+  <ul class="race-list">{% for x in g.races %}
+    <li><a href="{{ x.url }}"><span class="rl-name">{{ x.race.name }}</span><span class="rl-where">{{ x.race.place }} · {{ x.race.dateLabel }}</span><span class="rl-win">{{ x.r.winner.name }}, {{ x.r.winner.loops }} loops · {{ x.r.runners.length }} runners</span></a></li>
+  {% endfor %}</ul>
+  {% endfor %}
+</section>
+<section class="pace-q" id="pace">
+  <h2 class="sec-h-plain">What pace for a backyard ultra?</h2>
+  <p class="home-sub">The top 5 usually run {{ hs.lo }} to {{ hs.hi }} minutes a loop for the first 24 loops.</p>
+  <ul class="pq-list">{% for p in hs.paceAll %}
+    <li><a href="{{ p.x.url }}#pace"><span class="rl-name">{{ p.x.race.name }}</span><b>{{ p.avg | clock }} a loop</b><em>{{ p.km | clock }}/km · {{ p.mi | clock }}/mi</em></a></li>
+  {% endfor %}</ul>
+</section>
+</div>
