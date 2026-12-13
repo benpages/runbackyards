@@ -4,7 +4,7 @@ layout: base.njk
 {% set r = raceData[race.slug] | raceCards(race) %}
 {% set maxW = r.maxLoops + 1 %}
 <div class="mast"><div class="mast-race">{{ race.name }}</div><div class="mast-where">{{ race.place }} · {{ race.dateLabel }}</div>
-  <div class="mast-facts">{{ r.facts.runners }} runners{% if r.facts.firstLoop %} · First loop {{ r.facts.firstLoop }}{% endif %} · {{ r.facts.loopKm }} km ({{ r.facts.loopMi.toFixed(3) }} mi) loop{% if r.facts.timer %} · {{ r.facts.timer }}{% endif %}</div></div>
+  <div class="mast-facts">{{ r.facts.runners }} runners{% if r.facts.firstLoop %} · First loop {{ r.facts.firstLoop }}{% endif %}{% if r.facts.timer %} · {{ r.facts.timer }}{% endif %}</div></div>
 
 {# The result #}
 <section class="card" id="result"><div class="c">
