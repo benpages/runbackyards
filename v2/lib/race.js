@@ -1,3 +1,33 @@
+// "47:35" from seconds.
+const clock = (t) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
+
+// Fight card stats for one runner. Loops are timed in seconds; the clock gives 3600 per loop.
+function tape(r, info = {}) {
+	const laps = r.laps || [];
+	if (!laps.length) return null;
+	const sorted = [...laps].sort((a, b) => a - b);
+	const mid = sorted.length / 2;
+	const usual = sorted.length % 2 ? sorted[Math.floor(mid)] : (sorted[mid - 1] + sorted[mid]) / 2;
+	const fast = Math.min(...laps);
+	const slow = Math.max(...laps);
+	const close = laps.map((t, i) => (t > 3570 ? i + 1 : 0)).filter(Boolean);
+	const [first, ...rest] = r.name.split(" ");
+	return {
+		first,
+		last: rest.join(" "),
+		loops: r.loops,
+		age: info.age,
+		nation: info.nation || r.nation,
+		ig: info.ig,
+		prize: info.prize,
+		firstBackyard: info.firstBackyard,
+		fast: { time: clock(fast), loop: laps.indexOf(fast) + 1 },
+		slow: { time: clock(slow), loop: laps.indexOf(slow) + 1 },
+		usual: clock(usual),
+		close,
+	};
+}
+
 // Everything a v2 race page prints is worked out here, from the race data file.
 const MI_PER_KM = 1 / 1.609344;
 
@@ -33,7 +63,10 @@ function raceCards(data, race) {
 		});
 	}
 
+	const info = race.athletes || {};
 	return {
+		tapeWinner: tape(winner, info[winner.name]),
+		tapeWoman: lastWoman && lastWoman !== winner ? tape(lastWoman, info[lastWoman.name]) : null,
 		loopMi,
 		runners: runners.map((r) => ({
 			...r,

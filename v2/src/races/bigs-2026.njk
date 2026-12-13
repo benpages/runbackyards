@@ -10,6 +10,9 @@ race:
   dateLabel: "October 17"
   loopKm: 6.7056
   timer: "MCM Timing"
+  athletes:
+    "Mark Dowdle": { age: 29, firstBackyard: false }
+    "Megan Smyth": { firstBackyard: false }
 ---
 {% set r = raceData[race.slug] | raceCards(race) %}
 {% set maxW = r.maxLoops + 1 %}
@@ -31,4 +34,6 @@ race:
 </div></section>
 {% set shareId = "result" %}{% set shareName = race.slug + "-result" %}{% include "share.njk" %}
 
+{% set t = r.tapeWinner %}{% set tid = "fight-winner" %}{% set tkind = "winner" %}{% set tlabel = "Last man standing" %}{% include "fight-card.njk" %}
+{% if r.tapeWoman %}{% set t = r.tapeWoman %}{% set tid = "fight-woman" %}{% set tkind = "woman" %}{% set tlabel = "Last woman standing" %}{% include "fight-card.njk" %}{% endif %}
 <footer class="page-foot">Results from {{ race.timer }}</footer>

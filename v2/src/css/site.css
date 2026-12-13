@@ -123,3 +123,22 @@ main { flex: 1 0 auto; width: 100%; }
 .life-row.lastWoman .life-line { background: #6F8CA6; }
 .share { justify-content: flex-start; padding: 4px 26px 8px; }
 .share button { border: 0; padding: 6px 0; color: var(--quiet); font-weight: 500; }
+
+/* Fight cards: one per last runner standing. Always a 4:5 post, on screen too. */
+.fight { margin-top: 40px; }
+.fight .c { aspect-ratio: 4 / 5; background: var(--ink); color: var(--paper); padding: calc(var(--u) * 64) calc(var(--u) * 72) calc(var(--u) * 56); --hue: var(--accent); }
+.fight.woman .c { --hue: #8FB0CC; }
+.f-top { display: flex; justify-content: space-between; font-size: calc(var(--u) * 26); color: #A39E93; }
+.f-top span:first-child { color: var(--hue); font-weight: 700; }
+.f-name { margin-top: calc(var(--u) * 72); font-size: calc(var(--u) * 132); line-height: 0.92; font-weight: 800; letter-spacing: -0.035em; }
+.f-name span { display: block; font-weight: 400; font-size: calc(var(--u) * 64); letter-spacing: -0.01em; margin-bottom: calc(var(--u) * 10); color: #D9D5CC; }
+.f-loops { display: flex; align-items: baseline; gap: calc(var(--u) * 14); margin-top: calc(var(--u) * 28); font-size: calc(var(--u) * 30); color: #A39E93; }
+.f-loops b { font-size: calc(var(--u) * 96); font-weight: 800; color: var(--hue); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.f-tape { margin-top: auto; }
+.f-tape div { display: flex; justify-content: space-between; align-items: baseline; padding: calc(var(--u) * 15) 0; border-top: calc(var(--u) * 2) solid #34322E; font-size: calc(var(--u) * 30); }
+.f-tape dt { color: #A39E93; }
+.f-tape dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+.f-tape small { font-size: calc(var(--u) * 24); font-weight: 400; color: #A39E93; margin-left: calc(var(--u) * 14); }
+.f-foot { display: flex; align-items: center; gap: calc(var(--u) * 16); margin-top: calc(var(--u) * 28); font-size: calc(var(--u) * 24); color: #A39E93; }
+.f-foot img { width: calc(var(--u) * 44); height: calc(var(--u) * 44); border-radius: calc(var(--u) * 10); }
+.f-site { margin-left: auto; }
