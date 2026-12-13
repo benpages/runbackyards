@@ -1,0 +1,4 @@
+# v2 branch only: build the new site in v2/. main has no netlify.toml and keeps its own settings.
+[build]
+  command = "npx eleventy --config=v2/eleventy.config.js"
+  publish = "v2/_site"
