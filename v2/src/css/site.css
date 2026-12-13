@@ -307,3 +307,21 @@ main > .card, .fight, .all { margin-top: 64px; }
 .all-list li { padding: 10px 0; }
 .mast-facts { margin-top: 8px; }
 .mast { padding-bottom: 8px; }
+/* DNF section: finding, targets, milestones */
+.dnf-head { font-size: max(22px, calc(var(--u) * 60)); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-top: 16px; }
+.dnf-say { font-size: 16px; line-height: 1.35; margin-top: 10px; }
+.hg-cols { position: relative; }
+.hg-t { position: absolute; top: -16px; bottom: 0; border-left: 1.5px dashed var(--ink); pointer-events: none; }
+.hg-t em { position: absolute; top: -4px; left: 5px; font: 600 12px Inter, sans-serif; font-style: normal; white-space: nowrap; color: var(--ink); }
+.hg-m { position: relative; height: 40px; border-top: 1px solid var(--line); }
+.hg-m span { position: absolute; top: 0; padding-top: 4px; border-left: 1.5px solid var(--quiet); padding-left: 4px; font-size: 12px; color: var(--quiet); white-space: nowrap; height: 18px; line-height: 14px; }
+.hg-m span.lo { top: 0; height: 36px; padding-top: 20px; }
+.hg { padding-top: 40px; }
+.hg-t { top: -30px; }
+.hg-t em { top: -6px; }
+.hg-x { height: 22px; }
+.hg-x span { top: 4px; font-size: 12px; }
+.hg-m { height: auto; min-height: 24px; padding-bottom: calc(var(--rows) * 0px); border-top: 0; margin-top: 6px; }
+.hg-m span, .hg-m span.lo { top: calc(var(--row) * 18px); height: calc(var(--row) * 18px + 16px); padding-top: calc(var(--row) * 18px); margin-top: calc(var(--row) * -18px); line-height: 16px; }
+.hg-x s { position: absolute; top: 0; height: 6px; border-left: 1.5px solid var(--quiet); }
+.hg-m span, .hg-m span.lo { top: calc(var(--row) * 18px); height: 16px; padding-top: 0; margin-top: 0; line-height: 16px; border-left: 1.5px solid var(--quiet); }

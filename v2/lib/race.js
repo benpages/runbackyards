@@ -125,6 +125,41 @@ function raceCards(data, race) {
 	const topFirst6 = first6(topAvg);
 	const hot = runners.slice(5).filter((r) => (r.laps || []).length >= Math.min(24, Math.floor(winner.loops / 2))).sort((a, b) => first6(a.laps) - first6(b.laps))[0];
 
+	// The DNF chart's headline: the loop with the most DNFs, named by a known distance when it lands on one.
+	const N = runners.length;
+	const named = [
+		{ name: "Marathon", km: 42.195 },
+		{ name: "50 mi", km: 80.4672 },
+		{ name: "100 km", km: 100 },
+		{ name: "100 mi", km: 160.9344 },
+	];
+	// Milestone labels go on the first row where they don't hit the label before them (phone width, 12 px text).
+	const rowEnd = [];
+	const milestones = named.filter((m) => m.km / race.loopKm <= winner.loops).map((m) => {
+		const at = m.km / race.loopKm / winner.loops;
+		const w = (m.name.length * 7 + 12) / 340;
+		let row = rowEnd.findIndex((end) => end < at);
+		if (row < 0) row = rowEnd.length;
+		rowEnd[row] = at + w;
+		return { ...m, at, row };
+	});
+	const near = (loop) => named.find((m) => Math.abs(loop * race.loopKm - m.km) <= race.loopKm / 2 && loop * race.loopKm >= m.km);
+	let dnfHead;
+	if (topStops.length) {
+		const b = topStops[0];
+		const m = near(b.loop);
+		dnfHead = `${b.n} DNFed at ${m ? m.name.replace("Marathon", "the marathon") : "loop " + b.loop}.`;
+	} else dnfHead = `First DNF came on loop ${firstStop}.`;
+
+	// Targets for the reader: the loop that beats half the field, and the loop that puts you in the top 10%.
+	let targets = null;
+	if (N >= 50) {
+		let half = 1, top10 = 1;
+		while (runners.filter((r) => r.loops < half).length < N / 2) half++;
+		while (runners.filter((r) => r.loops >= top10).length > N * 0.1) top10++;
+		targets = { half, top10 };
+	}
+
 	const facts = {
 		runners: runners.length,
 		firstLoop: race.firstLoop,
@@ -144,6 +179,10 @@ function raceCards(data, race) {
 		lift,
 		hot: hot ? hot.name : runners[0].name,
 		facts,
+		dnfHead,
+		milestones,
+		milestoneRows: rowEnd.length,
+		targets,
 		top: runners.slice(0, 15).map((r) => ({ ...r, d: dist(r.loops), role: r === winner ? "winner" : r === lastWoman ? "lastWoman" : r === assist ? "assist" : "" })),
 		slug,
 		busyLoops,
@@ -167,7 +206,6 @@ function raceCards(data, race) {
 		firstStopMiles: miles(firstStop),
 		days,
 		starters: runners.length,
-		milestones: [100, 200, 300, 400, 500].filter((m) => m / loopMi <= winner.loops + 1),
 	};
 }
 

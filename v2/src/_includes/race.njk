@@ -46,9 +46,14 @@ layout: base.njk
 <section class="card" id="stops"><div class="c">
   <div class="x-only"><div class="c-race">{{ race.name }}</div></div>
   <h2 class="sec-h">DNFs loop by loop</h2>
+  <p class="dnf-head">{{ r.dnfHead }}</p>
+  {% if r.targets %}<p class="dnf-say">Make loop {{ r.targets.half }} and you beat half the field. Make loop {{ r.targets.top10 }} and you're in the top 10%.</p>{% endif %}
   <div class="hg{% if r.histMax <= 5 %} hg-small{% endif %}">
-    <div class="hg-cols">{% for h in r.hist %}<i class="{% if r.topStops.length and h.loop == r.topStops[0].loop %}big{% endif %}" style="height:{{ (h.n / r.histMax * 100) if h.n else 0 }}%">{% if r.topStops.length and h.loop == r.topStops[0].loop %}<b>{{ h.n }}</b>{% endif %}</i>{% endfor %}</div>
-    <div class="hg-x">{% for d in r.days %}<span style="left:{{ (d.from - 1) / r.maxLoops * 100 }}%">{{ d.from }}</span>{% endfor %}<span class="end" style="right:0">{{ r.maxLoops }}</span></div>
+    <div class="hg-cols">{% for h in r.hist %}<i class="{% if r.topStops.length and h.loop == r.topStops[0].loop %}big{% endif %}" style="height:{{ (h.n / r.histMax * 100) if h.n else 0 }}%">{% if r.topStops.length and h.loop == r.topStops[0].loop %}<b>{{ h.n }}</b>{% endif %}</i>{% endfor %}
+      {% if r.targets %}<span class="hg-t" style="left:{{ (r.targets.half - 0.5) / r.maxLoops * 100 }}%"><em>Half</em></span><span class="hg-t" style="left:{{ (r.targets.top10 - 0.5) / r.maxLoops * 100 }}%"><em>Top 10%</em></span>{% endif %}
+    </div>
+    <div class="hg-x">{% for d in r.days %}{% if r.maxLoops - d.from > r.maxLoops / 10 or d.day == 1 %}<span style="left:{{ (d.from - 1) / r.maxLoops * 100 }}%">{{ d.from }}</span>{% endif %}{% endfor %}<span class="end" style="right:0">{{ r.maxLoops }}</span>{% for m in r.milestones %}<s style="left:{{ m.at * 100 }}%"></s>{% endfor %}</div>
+    <div class="hg-m" style="height:{{ r.milestoneRows * 18 + 6 }}px">{% for m in r.milestones %}<span style="left:{{ m.at * 100 }}%;--row:{{ m.row }}">{{ m.name }}</span>{% endfor %}</div>
   </div>
   {% if r.topStops.length %}
   <ol class="busy">{% for b in r.topStops %}<li><b>Loop {{ b.loop }}</b><span>{{ b.dist | one }} {{ r.unit }}</span><em>{{ b.n }} DNF</em></li>{% endfor %}</ol>
