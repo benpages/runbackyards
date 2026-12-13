@@ -11,8 +11,8 @@ race:
   loopKm: 6.7056
   timer: "MCM Timing"
   athletes:
-    "Mark Dowdle": { age: 29, firstBackyard: false }
-    "Megan Smyth": { firstBackyard: false }
+    "Mark Dowdle": { age: 29, ig: "@mark.dowdle", firstBackyard: false }
+    "Megan Smyth": { age: 42, ig: "@runningnutmeg84", firstBackyard: false }
 ---
 {% set r = raceData[race.slug] | raceCards(race) %}
 {% set maxW = r.maxLoops + 1 %}

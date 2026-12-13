@@ -10,7 +10,6 @@
     <div><dt>Usual loop</dt><dd>{{ t.usual }}</dd></div>
     {% if t.close.length %}<div><dt>Close {{ "call" if t.close.length == 1 else "calls" }}</dt><dd>{% for l in t.close %}Loop {{ l }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
     {% if t.firstBackyard !== undefined %}<div><dt>First backyard</dt><dd>{{ "Yes" if t.firstBackyard else "No" }}</dd></div>{% endif %}
-    {% if t.prize %}<div><dt>Prize</dt><dd>{{ t.prize }}</dd></div>{% endif %}
   </dl>
   <div class="f-foot"><img src="/assets/b-mark.svg" alt="">{% if t.ig %}<span>{{ t.ig }}</span>{% endif %}<span class="f-site">backyards.run</span></div>
 </div></section>

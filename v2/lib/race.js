@@ -5,9 +5,13 @@ const clock = (t) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStar
 function tape(r, info = {}) {
 	const laps = r.laps || [];
 	if (!laps.length) return null;
-	const sorted = [...laps].sort((a, b) => a - b);
-	const mid = sorted.length / 2;
-	const usual = sorted.length % 2 ? sorted[Math.floor(mid)] : (sorted[mid - 1] + sorted[mid]) / 2;
+	// Usual loop: the 3-minute window (e.g. 54-56 min) that holds the most loops.
+	const mins = laps.map((t) => Math.floor(t / 60));
+	let usual = null;
+	for (let m = Math.min(...mins); m <= Math.max(...mins); m++) {
+		const n = mins.filter((x) => x >= m && x <= m + 2).length;
+		if (!usual || n > usual.n) usual = { from: m, to: m + 2, n };
+	}
 	const fast = Math.min(...laps);
 	const slow = Math.max(...laps);
 	const close = laps.map((t, i) => (t > 3570 ? i + 1 : 0)).filter(Boolean);
@@ -19,11 +23,10 @@ function tape(r, info = {}) {
 		age: info.age,
 		nation: info.nation || r.nation,
 		ig: info.ig,
-		prize: info.prize,
 		firstBackyard: info.firstBackyard,
 		fast: { time: clock(fast), loop: laps.indexOf(fast) + 1 },
 		slow: { time: clock(slow), loop: laps.indexOf(slow) + 1 },
-		usual: clock(usual),
+		usual: `${usual.from}–${usual.to} min`,
 		close,
 	};
 }
