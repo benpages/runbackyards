@@ -17,7 +17,6 @@ layout: base.njk
     <div class="life-row {{ p.role }}{% if r.assist and p.place == r.assist.place %} assist{% endif %}"><div class="life-rank">{{ p.place }}</div><span class="life-name">{{ p.name }}</span><div class="life-track"><div class="life-line" style="width:{{ p.loops / maxW * 100 }}%"></div><span class="life-n" style="left:{{ p.loops / maxW * 100 }}%">{{ p.loops }}</span></div><div class="life-mi">{{ p.d | one }}</div></div>
     {% endfor %}
   </div>
-  {% include "card-foot.njk" %}
 </div></section>
 
 
@@ -33,7 +32,6 @@ layout: base.njk
     {% if r.youngest %}<div><dt>Youngest</dt><dd>{{ r.youngest.name }}, {{ r.youngest.age }}</dd><dd class="n">{{ r.youngest.loops }} loops</dd></div>{% endif %}
     {% if r.oldest %}<div><dt>Oldest</dt><dd>{{ r.oldest.name }}, {{ r.oldest.age }}</dd><dd class="n">{{ r.oldest.loops }} loops</dd></div>{% endif %}
   </dl>
-  {% include "card-foot.njk" %}
 </div></section>
 
 {% endif %}
@@ -58,7 +56,6 @@ layout: base.njk
   {% if r.topStops.length %}
   <ol class="busy">{% for b in r.topStops %}<li><b>Loop {{ b.loop }}</b><span>{{ b.dist | one }} {{ r.unit }}</span><em>{{ b.n }} DNF</em></li>{% endfor %}</ol>
   {% endif %}
-  {% include "card-foot.njk" %}
 </div></section>
 
 {# Check your pacing: average loop time per six-loop block, next to the top 5 #}
@@ -75,7 +72,6 @@ layout: base.njk
   </div>
   <div class="pk"><span class="pk-you" id="pace-key-you"></span><span class="pk-top">Top 5</span></div>
   <div class="pd" id="pace-rows"></div>
-  {% include "card-foot.njk" %}
 </div></section>
 <script id="pace-data" type="application/json">{{ r.pacing | dump | safe }}</script>
 <script src="/js/pacing.js"></script>
@@ -103,5 +99,5 @@ layout: base.njk
 <nav class="years"><h2 class="sec-h-plain">Other years</h2>{% for y in race.otherYears %}<a href="{{ y.url }}">{{ y.label }}</a>{% endfor %}</nav>
 {% endif %}
 
-{% if race.timer %}<footer class="page-foot">Timing: {{ race.timer }}</footer>{% endif %}
+<footer class="page-foot"><p class="tag-me">Sharing a screenshot? Tag <a href="https://www.instagram.com/benpages/" target="_blank" rel="noopener">@benpages</a></p>{% if race.timer %}<p>Timing: {{ race.timer }}</p>{% endif %}</footer>
 

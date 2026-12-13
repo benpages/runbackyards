@@ -345,3 +345,7 @@ main > .card, .fight, .all { margin-top: 64px; }
 .fights .fight { margin-top: 0; }
 .fights .fight + .fight .c { border-top: 1px solid #34322E; }
 .fights .fight .c { padding-top: 40px; padding-bottom: 40px; }
+.page-foot { display: block; }
+.page-foot p + p { margin-top: 6px; }
+.tag-me { font-size: 14px; color: var(--ink); }
+.tag-me a { color: var(--ink); font-weight: 600; }
