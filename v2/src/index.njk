@@ -50,7 +50,7 @@ description: "Backyard ultra results for Big's, Sydney and more. Who won, where 
   <ul class="pq-list">{% for p in hs.pace %}
     <li><a href="{{ p.x.url }}#pace"><span class="rl-name">{{ p.x.race.name }}</span><b>{{ p.avg | clock }} a loop</b><em>{{ p.km | clock }}/km · {{ p.mi | clock }}/mi</em></a></li>
   {% endfor %}</ul>
-  {% if hs.paceMore %}<a class="more-link" href="/races/">Pace at all {{ races.length }} races</a>{% endif %}
+  {% if hs.paceMore %}<a class="more-link" href="/races/#pace">Pace at all {{ races.length }} races</a>{% endif %}
 </section>
 </div>
 
