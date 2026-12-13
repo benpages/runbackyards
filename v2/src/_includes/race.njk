@@ -43,7 +43,7 @@ tags: race
 </div>
 
 {# DNFs loop by loop: one column per loop, the biggest ones named #}
-<section class="card" id="stops"><div class="c">
+{% if r.topStops.length %}<section class="card" id="stops"><div class="c">
   <div class="x-only"><div class="c-race">{{ race.name }}</div></div>
   <h2 class="dnf-head">{{ r.dnfHead }}</h2>
   {% if r.targets %}<p class="dnf-say">Make loop {{ r.targets.half }} and you beat half the field. Make loop {{ r.targets.top10 }} and you're in the top 10%.</p>{% endif %}
@@ -55,7 +55,7 @@ tags: race
   {% if r.topStops.length %}
   <ol class="busy">{% for b in r.topStops %}<li><b>Loop {{ b.loop }}</b><span>{{ b.dist | one }} {{ r.unit }}</span><em>{{ b.n }} DNF</em></li>{% endfor %}</ol>
   {% endif %}
-</div></section>
+</div></section>{% endif %}
 
 {# Check your pacing: average loop time per six-loop block, next to the top 5 #}
 <section class="card" id="pace"><div class="c">
