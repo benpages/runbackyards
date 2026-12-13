@@ -67,7 +67,41 @@ function raceCards(data, race) {
 	}
 
 	const info = race.athletes || {};
+	const slug = (n) => n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+	// Loops where two or more runners stopped, most first. Empty when every stop was alone.
+	const byLoop = {};
+	stops.forEach((r) => (byLoop[r.loops] = (byLoop[r.loops] || []).concat(r)));
+	const busyLoops = Object.entries(byLoop)
+		.filter(([, rs]) => rs.length > 1)
+		.map(([loop, rs]) => ({ loop: +loop, n: rs.length, miles: miles(+loop), names: rs.map((r) => r.name) }))
+		.sort((a, b) => b.n - a.n || a.loop - b.loop)
+		.slice(0, 5);
+
+	// The last two: loops they both finished after third place stopped.
+	const third = runners[2];
+	const lastTwo = runners[1] && third ? { a: winner, b: runners[1], loops: runners[1].loops - third.loops } : null;
+
+	// Youngest and oldest, from ages we know.
+	const aged = runners.filter((r) => info[r.name] && info[r.name].age).map((r) => ({ ...r, age: info[r.name].age }));
+	const youngest = aged.length > 1 ? aged.reduce((a, b) => (b.age < a.age ? b : a)) : null;
+	const oldest = aged.length > 1 ? aged.reduce((a, b) => (b.age > a.age ? b : a)) : null;
+
+	// Pacing: every runner's loop times, plus the top 5 average for each loop.
+	const top = runners.slice(0, 5);
+	const topAvg = Array.from({ length: winner.loops }, (_, i) => {
+		const t = top.map((r) => (r.laps || [])[i]).filter(Boolean);
+		return t.length ? Math.round(t.reduce((a, b) => a + b, 0) / t.length) : null;
+	});
+	const pacing = { top: topAvg, runners: runners.map((r) => ({ name: r.name, place: r.place, laps: r.laps || [] })) };
+
 	return {
+		slug,
+		busyLoops,
+		lastTwo,
+		youngest,
+		oldest,
+		pacing,
 		tapeWinner: tape(winner, info[winner.name]),
 		tapeWoman: lastWoman && lastWoman !== winner ? tape(lastWoman, info[lastWoman.name]) : null,
 		loopMi,
@@ -88,4 +122,4 @@ function raceCards(data, race) {
 	};
 }
 
-module.exports = { raceCards };
+module.exports = { raceCards, clock };

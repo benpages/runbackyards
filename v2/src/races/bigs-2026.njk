@@ -13,6 +13,8 @@ race:
   athletes:
     "Mark Dowdle": { age: 29, ig: "@mark.dowdle", firstBackyard: false }
     "Megan Smyth": { age: 42, ig: "@runningnutmeg84", firstBackyard: false }
+    "Nicholas Steel": { age: 23 }
+    "Jennifer Russo": { age: 60 }
 ---
 {% set r = raceData[race.slug] | raceCards(race) %}
 {% set maxW = r.maxLoops + 1 %}
@@ -27,13 +29,68 @@ race:
   <div class="life">
     <div class="life-mi-h">mi</div><div class="life-days">{% for d in r.days %}{% if d.day > 1 %}<span style="left:{{ (d.from - 1) / maxW * 100 }}%">{{ d.from - 1 }}</span>{% endif %}{% endfor %}</div>
     {% for p in r.runners %}
-    <div class="life-row {{ p.role }}{% if r.assist and p.place == r.assist.place %} assist{% endif %}"><div class="life-rank">{{ p.place }}</div><div class="life-name">{{ p.name }}</div><div class="life-track"><div class="life-line" style="width:{{ p.loops / maxW * 100 }}%"></div><span class="life-n" style="left:{{ p.loops / maxW * 100 }}%">{{ p.loops }}</span></div><div class="life-mi">{{ p.miles | one }}</div></div>
+    <div class="life-row {{ p.role }}{% if r.assist and p.place == r.assist.place %} assist{% endif %}"><div class="life-rank">{{ p.place }}</div><a class="life-name" href="/athletes/{{ r.slug(p.name) }}/">{{ p.name }}</a><div class="life-track"><div class="life-line" style="width:{{ p.loops / maxW * 100 }}%"></div><span class="life-n" style="left:{{ p.loops / maxW * 100 }}%">{{ p.loops }}</span></div><div class="life-mi">{{ p.miles | one }}</div></div>
     {% endfor %}
   </div>
   {% include "card-foot.njk" %}
 </div></section>
 {% set shareId = "result" %}{% set shareName = race.slug + "-result" %}{% include "share.njk" %}
 
+
+{# Shout-outs #}
+<section class="card" id="shout"><div class="c">
+  <div class="x-only"><div class="c-race">{{ race.name }}</div></div>
+  <h2 class="sec-h">Shout-outs</h2>
+  <dl class="shout">
+    {% if r.assist %}<div><dt>The assist</dt><dd><a href="/athletes/{{ r.slug(r.assist.name) }}/">{{ r.assist.name }}</a></dd><dd class="n">{{ r.assist.loops }} loops</dd></div>{% endif %}
+    {% if r.lastTwo %}<div><dt>Last two</dt><dd>{{ r.lastTwo.a.name }} and {{ r.lastTwo.b.name }}</dd><dd class="n">{{ r.lastTwo.loops }} loops alone</dd></div>{% endif %}
+    {% if r.lastWoman %}<div><dt>Last woman standing</dt><dd><a href="/athletes/{{ r.slug(r.lastWoman.name) }}/">{{ r.lastWoman.name }}</a></dd><dd class="n">{{ r.lastWoman.loops }} loops</dd></div>{% endif %}
+    {% if r.youngest %}<div><dt>Youngest</dt><dd><a href="/athletes/{{ r.slug(r.youngest.name) }}/">{{ r.youngest.name }}</a>, {{ r.youngest.age }}</dd><dd class="n">{{ r.youngest.loops }} loops</dd></div>{% endif %}
+    {% if r.oldest %}<div><dt>Oldest</dt><dd><a href="/athletes/{{ r.slug(r.oldest.name) }}/">{{ r.oldest.name }}</a>, {{ r.oldest.age }}</dd><dd class="n">{{ r.oldest.loops }} loops</dd></div>{% endif %}
+  </dl>
+  {% include "card-foot.njk" %}
+</div></section>
+{% set shareId = "shout" %}{% set shareName = race.slug + "-shout-outs" %}{% include "share.njk" %}
+
 {% set t = r.tapeWinner %}{% set tid = "fight-winner" %}{% set tkind = "winner" %}{% set tlabel = "Last man standing" %}{% include "fight-card.njk" %}
 {% if r.tapeWoman %}{% set t = r.tapeWoman %}{% set tid = "fight-woman" %}{% set tkind = "woman" %}{% set tlabel = "Last woman standing" %}{% include "fight-card.njk" %}{% endif %}
+
+{# Who stopped, loop by loop #}
+<section class="card" id="stops"><div class="c">
+  <div class="x-only"><div class="c-race">{{ race.name }}</div></div>
+  <h2 class="sec-h">Loop by loop</h2>
+  <div class="dd">
+    {% for d in r.days %}
+    <div class="dd-day">
+      <div class="dd-head"><b>Day {{ d.day }}</b><span>Loops {{ d.from }}–{{ d.to }}</span></div>
+      <div class="dd-cells">{% for c in d.cells %}<i class="{{ c }}"></i>{% endfor %}</div>
+      <div class="dd-names">{% for s in d.stops %}<span><b>{{ s.loops }}</b> {{ s.name }}</span>{% endfor %}{% if d.to == r.maxLoops %}<span class="won"><b>{{ r.winner.loops }}</b> {{ r.winner.name }} wins</span>{% endif %}{% if not d.stops.length and d.to != r.maxLoops %}<span class="none">Everyone still in</span>{% endif %}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% include "card-foot.njk" %}
+</div></section>
+{% set shareId = "stops" %}{% set shareName = race.slug + "-loop-by-loop" %}{% include "share.njk" %}
+
+{% if r.busyLoops.length %}
+<section class="card" id="busy"><div class="c">
+  <h2 class="sec-h">Most stops</h2>
+  <ol class="busy">{% for b in r.busyLoops %}<li><b>Loop {{ b.loop }}</b><span>{{ b.miles | one }} mi</span><em>{{ b.n }} stopped</em></li>{% endfor %}</ol>
+  {% include "card-foot.njk" %}
+</div></section>
+{% endif %}
+
+{# Check your pacing #}
+<section class="card" id="pace"><div class="c">
+  <h2 class="sec-h">Check your pacing</h2>
+  <label class="pace-pick"><select id="pace-runner">{% for p in r.runners %}<option value="{{ loop.index0 }}"{% if p.name == "Stephanie Rosebaugh" %} selected{% endif %}>{{ p.name }}</option>{% endfor %}</select></label>
+  <div class="pace-stats"><div><span>First 24 loops</span><b id="pace-you">–</b></div><div><span>Top 5</span><b id="pace-top">–</b></div></div>
+  <svg id="pace-svg" viewBox="0 0 1000 520"></svg>
+  <div class="pace-key"><span class="k-you" id="pace-key-you">Runner</span><span class="k-top">Top 5</span></div>
+  {% include "card-foot.njk" %}
+</div></section>
+<script id="pace-data" type="application/json">{{ r.pacing | dump | safe }}</script>
+<script src="/js/pacing.js"></script>
+{% set shareId = "pace" %}{% set shareName = race.slug + "-pacing" %}{% include "share.njk" %}
+
 <footer class="page-foot">Results from {{ race.timer }}</footer>
