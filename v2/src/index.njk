@@ -33,13 +33,12 @@ description: "Backyard ultra results for Big's, Sydney and more. Who won, where 
   <a class="door" href="#pace">
     <div class="d-kick">Pacing</div>
     <div class="d-big">{{ lavg | clock }}<small> a loop</small></div>
-    <p class="d-p">What the top 5 ran over the first 24 loops at {{ latest.race.name }}</p>
-    <div class="d-go">Pace at every race</div>
+    <p class="d-p">Top 5 over the first 24 loops at {{ latest.race.name | replace(" Backyard Ultra", "") }}</p>
+    <div class="d-go">Every race</div>
   </a>
   <a class="door" href="#races">
     <div class="d-kick">Races</div>
     <div class="d-big">{{ races.length }}<small> races · {{ ns.n }} runners</small></div>
-    <ul class="d-list">{% for x in races.slice(0, 3) %}<li>{{ x.race.name }}</li>{% endfor %}</ul>
     <div class="d-go">All races</div>
   </a>
 </div>

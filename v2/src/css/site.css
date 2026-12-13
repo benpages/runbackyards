@@ -471,3 +471,15 @@ main > .card, .fight, .all { margin-top: 64px; }
 }
 .hero { overflow: visible; }
 .hero-img { object-position: center 33%; }
+/* Doors fit the phone: latest race full width, pacing and races side by side. No sideways scroll. */
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; overflow: visible; scroll-snap-type: none; padding: 20px 26px 0; }
+.door { min-height: 0; padding: 16px; }
+.door:first-child { grid-column: 1 / -1; padding: 20px; }
+.door:not(:first-child) .d-big { font-size: 28px; }
+.door:not(:first-child) .d-big small { display: block; font-size: 13px; margin-top: 4px; }
+.door:not(:first-child) .d-p, .door:not(:first-child) .d-list { font-size: 13px; }
+@media (min-width: 900px) {
+  .doors { grid-template-columns: repeat(3, 1fr); max-width: 1080px; margin: 0 auto; padding-top: 32px; }
+  .door:first-child { grid-column: auto; }
+  .door:not(:first-child) .d-big { font-size: 40px; }
+}
