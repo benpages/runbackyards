@@ -65,15 +65,14 @@ layout: base.njk
 </div></section>
 {% set shareId = "stops" %}{% set shareName = race.slug + "-stops" %}{% include "share.njk" %}
 
-{# Check your pacing: six-loop blocks, faster or slower than the top 5 #}
+{# Check your pacing: average loop time per six-loop block, next to the top 5 #}
 <section class="card" id="pace"><div class="c">
   <div class="x-only"><div class="c-race">{{ race.name }}</div></div>
   <h2 class="sec-h">Check your pacing</h2>
   <input class="pace-pick" id="pace-runner" list="pace-names" value="{{ r.hot }}" autocomplete="off" aria-label="Runner">
   <datalist id="pace-names">{% for p in r.runners %}<option value="{{ p.name }}">{% endfor %}</datalist>
   <div class="x-only pace-name" id="pace-name"></div>
-  <div class="pace-stats"><div><span>First 6 loops</span><b id="pace-you">–</b></div><div><span>Top 5</span><b id="pace-top">–</b></div></div>
-  <div class="pd-key"><span>Faster than the top 5</span><span>Slower</span></div>
+  <div class="pk"><span class="pk-you" id="pace-key-you"></span><span class="pk-top">Top 5</span></div>
   <div class="pd" id="pace-rows"></div>
   {% include "card-foot.njk" %}
 </div></section>

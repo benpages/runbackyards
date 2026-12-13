@@ -178,16 +178,20 @@ main > .card:first-of-type, #result { margin-top: 0; }
 .pace-stats span { display: block; font-size: calc(var(--u) * 24); color: var(--quiet); }
 .pace-stats b { font-size: calc(var(--u) * 64); font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .pace-stats div:first-child b { color: var(--accent); }
-.pd-key { display: flex; justify-content: space-between; margin: calc(var(--u) * 28) calc(var(--u) * 110) 0 calc(var(--u) * 110); font-size: calc(var(--u) * 22); color: var(--quiet); }
-.pd-row { display: grid; grid-template-columns: calc(var(--u) * 110) 1fr calc(var(--u) * 110); align-items: center; height: calc(var(--u) * 34); font-size: calc(var(--u) * 22); font-variant-numeric: tabular-nums; }
-.pd-l { color: var(--quiet); }
-.pd-v { text-align: right; }
-.pd-bar { position: relative; height: 100%; }
-.pd-bar::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: calc(var(--u) * 2) solid var(--ink); }
-.pd-bar i { position: absolute; top: 22%; bottom: 22%; }
-.pd-row.fast i { right: 50%; background: var(--accent); }
-.pd-row.slow i { left: 50%; background: #9A9488; }
-.pd-row.fast .pd-v { color: var(--accent); }
+.pk { display: flex; gap: calc(var(--u) * 36); margin-top: calc(var(--u) * 28); font-size: calc(var(--u) * 24); color: var(--quiet); }
+.pk span::before { content: ""; display: inline-block; width: calc(var(--u) * 22); height: calc(var(--u) * 22); margin-right: calc(var(--u) * 10); vertical-align: calc(var(--u) * -3); background: #C9C3B6; }
+.pk .pk-you::before { background: var(--accent); }
+.pd { margin-top: calc(var(--u) * 16); }
+.pd-row { display: grid; grid-template-columns: calc(var(--u) * 170) 1fr; align-items: center; padding: calc(var(--u) * 10) 0; border-top: calc(var(--u) * 2) solid #E3E0D8; }
+.pd-l { font-size: calc(var(--u) * 22); color: var(--quiet); font-variant-numeric: tabular-nums; }
+.pd-bars { display: flex; flex-direction: column; gap: calc(var(--u) * 4); }
+.pd-bars div { height: calc(var(--u) * 30); position: relative; }
+.pd-you { background: var(--accent); }
+.pd-top { background: #C9C3B6; }
+.pd-bars b { position: absolute; right: calc(var(--u) * 8); top: 0; line-height: calc(var(--u) * 30); font-size: calc(var(--u) * 22); font-weight: 700; font-variant-numeric: tabular-nums; }
+.pd-you b { color: #fff; }
+.pd-top b { color: var(--ink); font-weight: 500; }
+.pd-end { padding-top: calc(var(--u) * 14); border-top: calc(var(--u) * 2) solid var(--ink); font-size: calc(var(--u) * 24); font-weight: 700; }
 /* Athlete stubs */
 .sec { max-width: 540px; margin: 0 auto; padding: 20px 26px; }
 .a-name { font-size: 36px; font-weight: 800; letter-spacing: -0.02em; }
@@ -238,3 +242,4 @@ main > .card:first-of-type, #result { margin-top: 0; }
 .f-photo { width: calc(var(--u) * 190); height: calc(var(--u) * 190); }
 .f-site { margin-left: 0; }
 .f-foot { justify-content: flex-start; }
+.pk span { white-space: nowrap; }
