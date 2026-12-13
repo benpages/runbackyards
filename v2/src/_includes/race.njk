@@ -47,12 +47,20 @@ tags: race
   <div class="x-only"><div class="c-race">{{ race.name }}</div></div>
   <h2 class="dnf-head">{{ r.dnfHead }}</h2>
   {% if r.targets %}<p class="dnf-say">Make loop {{ r.targets.half }} and you beat half the field. Make loop {{ r.targets.top10 }} and you're in the top 10%.</p>{% endif %}
-  <div class="hg{% if r.histMax <= 5 %} hg-small{% endif %}">
-    <div class="hg-cols">{% for h in r.hist %}<i class="{% if r.topStops.length and h.loop == r.topStops[0].loop %}big{% endif %}" style="height:{{ (h.n / r.histMax * 100) if h.n else 0 }}%">{% if r.topStops.length and h.loop == r.topStops[0].loop %}<b>{{ h.n }}</b>{% endif %}</i>{% endfor %}
-      {% if r.targets %}<span class="hg-t" style="left:{{ (r.targets.half - 0.5) / r.maxLoops * 100 }}%"><em>Half</em></span><span class="hg-t" style="left:{{ (r.targets.top10 - 0.5) / r.maxLoops * 100 }}%"><em>Top 10%</em></span>{% endif %}
+  {% set st = r.still %}
+  <div class="sg">
+    <div class="sg-plot">
+      <span class="sg-n">{{ st.N }}</span>
+      <svg viewBox="0 0 {{ st.W }} {{ st.H }}" preserveAspectRatio="none" aria-hidden="true">
+        <path d="{{ st.area }}" class="sg-area"/>
+        <path d="{{ st.path }}" class="sg-line" vector-effect="non-scaling-stroke"/>
+        {% if st.drop %}<path d="M{{ st.drop.x }} {{ st.drop.y1 }} V{{ st.drop.y2 }}" class="sg-drop" vector-effect="non-scaling-stroke"/>{% endif %}
+      </svg>
+      {% for d in st.dots %}<span class="sg-dot{% if d.x > 0.6 %} sg-flip{% endif %}" style="left:{{ d.x * 100 }}%;top:{{ d.y * 100 }}%"><em>{{ d.label }}</em></span>{% endfor %}
     </div>
-    <div class="hg-x">{% for d in r.days %}{% if r.maxLoops - d.from > r.maxLoops / 10 or d.day == 1 %}<span style="left:{{ (d.from - 1) / r.maxLoops * 100 }}%">{{ d.from }}</span>{% endif %}{% endfor %}<span class="end" style="right:0">{{ r.maxLoops }}</span>{% for m in r.milestones %}<s style="left:{{ m.at * 100 }}%"></s>{% endfor %}</div>
-    <div class="hg-m" style="height:{{ r.milestoneRows * 18 + 6 }}px">{% for m in r.milestones %}<span style="left:{{ m.at * 100 }}%;--row:{{ m.row }}">{{ m.name }}</span>{% endfor %}</div>
+    <div class="sg-x">{% for t in st.ticks %}<span style="left:{{ t.x * 100 }}%">{{ t.l }}</span>{% endfor %}</div>
+    {% if st.marks.length %}<div class="sg-m">{% for m in st.marks %}<span style="left:{{ m.x * 100 }}%">{{ m.name }}</span>{% endfor %}</div>{% endif %}
+    {% if st.tail %}<p class="sg-tail">{{ st.tail.n }} still going after loop {{ st.xEnd }}. The last one finished loop {{ st.tail.end }}.</p>{% endif %}
   </div>
   {% if r.topStops.length %}
   <ol class="busy">{% for b in r.topStops %}<li><b>Loop {{ b.loop }}</b><span>{{ b.dist | one }} {{ r.unit }}</span><em>{{ b.n }} DNF</em></li>{% endfor %}</ol>

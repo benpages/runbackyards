@@ -162,6 +162,28 @@ function raceCards(data, race) {
 		targets = { half, top10 };
 	}
 
+	// "Still going" line: runners left after each loop. The x axis stops a little after the top-10% mark,
+	// so the long tail of a few runners doesn't squash the part where the field thins out.
+	const alive = Array.from({ length: winner.loops + 1 }, (_, i) => runners.filter((r) => r.loops >= i).length);
+	const xEnd = targets ? Math.min(winner.loops, Math.max(targets.top10 + 6, Math.round(targets.top10 * 1.4))) : winner.loops;
+	const W = 1000, H = 400;
+	const sx = (i) => (i / xEnd) * W, sy = (n) => H - (n / N) * H;
+	let path = `M0 ${sy(alive[0])}`;
+	for (let i = 1; i <= xEnd; i++) path += ` H${sx(i).toFixed(1)} V${sy(alive[i]).toFixed(1)}`;
+	const big = topStops[0];
+	const still = {
+		W, H, path, area: `${path} V${H} H0 Z`, xEnd, N,
+		// Runners who DNF "at loop N" finished loop N and did not start N+1, so the drop sits at N+1.
+		drop: big && big.loop + 1 <= xEnd ? { x: sx(big.loop + 1), y1: sy(alive[big.loop]), y2: sy(alive[big.loop + 1]) } : null,
+		dots: targets ? [
+			{ loop: targets.half, x: sx(targets.half) / W, y: sy(alive[targets.half]) / H, label: `Loop ${targets.half} · half the field` },
+			{ loop: targets.top10, x: sx(targets.top10) / W, y: sy(alive[targets.top10]) / H, label: `Loop ${targets.top10} · top 10%` },
+		] : [],
+		ticks: [1, ...days.map((d) => d.from).filter((l) => l > 1 && l < xEnd - xEnd / 8), xEnd].map((l) => ({ l, x: sx(l) / W })),
+		marks: named.filter((m) => m.name === (unit === "km" ? "100 km" : "100 mi")).map((m) => ({ name: m.name, x: m.km / race.loopKm / xEnd })).filter((m) => m.x <= 1),
+		tail: xEnd < winner.loops ? { n: alive[xEnd], end: winner.loops } : null,
+	};
+
 	// FAQ for search, most useful first. Answers come straight from the data.
 	const one = (n) => n.toFixed(1);
 	const alias = race.aliases && race.aliases.length ? ` (also called ${race.aliases.join(" or ")})` : "";
@@ -201,6 +223,7 @@ function raceCards(data, race) {
 		milestones,
 		milestoneRows: rowEnd.length,
 		targets,
+		still,
 		top: runners.slice(0, 15).map((r) => ({ ...r, d: dist(r.loops), role: r === winner ? "winner" : r === lastWoman ? "lastWoman" : r === assist ? "assist" : "" })),
 		slug,
 		busyLoops,
