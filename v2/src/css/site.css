@@ -1,5 +1,5 @@
 /* backyards.run v2. Phone first. Every card is a 4:5 post. */
-:root { --paper: #F6F5F1; --page: #EDEBE5; --ink: #151515; --quiet: #6B665C; --line: #D8D2C4; --bar: #C9C3B6; --accent: #D9481F; --accent-soft: #EDB59F; }
+:root { --paper: #F6F5F1; --page: #EDEBE5; --ink: #151515; --quiet: #6B665C; --line: #D8D2C4; --bar: #C9C3B6; --accent: #A95A15; --accent-soft: #DDB997; }
 * { box-sizing: border-box; margin: 0; }
 body { background: var(--paper); color: var(--ink); font-family: Inter, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 .top { padding: 14px 26px 0; }
@@ -42,7 +42,7 @@ main { max-width: 540px; margin: 0 auto; padding: 0 0 48px; }
 .winner .bar { background: var(--accent); }
 .winner .bar-n { color: var(--accent); font-weight: 700; }
 .lastWoman .bar { background: var(--accent-soft); }
-.lastWoman .bar-n { color: #B8401C; font-weight: 700; }
+.lastWoman .bar-n { color: #A95A15; font-weight: 700; }
 
 /* When they stopped: one row per day, one cell per loop */
 .days { margin-top: calc(var(--u) * 64); display: flex; flex-direction: column; gap: calc(var(--u) * 48); }

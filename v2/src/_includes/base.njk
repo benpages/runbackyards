@@ -6,10 +6,19 @@
 <title>{{ title }}</title>
 {% if race %}{% set rm = raceData[race.slug] | raceCards(race) %}<meta name="description" content="{{ rm.meta }}">{% else %}<meta name="description" content="{{ description }}">{% endif %}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
+<script>
+// Same GoatCounter site as v1, so the numbers carry on. Only the live domain counts; branch and preview deploys don't.
+if (/^(www\.)?backyards\.run$/.test(location.hostname)) {
+	const s = document.createElement("script");
+	s.async = true; s.src = "//gc.zgo.at/count.js"; s.dataset.goatcounter = "https://backyards.goatcounter.com/count";
+	document.head.appendChild(s);
+}
+</script>
 </head>
 <body>
 <header class="top"><a href="/" class="brand"><img src="/assets/b-mark.svg" alt="" width="22" height="22">backyards.run</a></header>
