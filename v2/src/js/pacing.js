@@ -14,10 +14,9 @@
 	const winner = data.runners[0].laps.length;
 
 	function verdict(p, d, n) {
-		const end = p.laps.length === winner ? "" : ` You were out after loop ${p.laps.length}.`;
-		if (d < -120) return ["Hot start", `You came out hot. Your first ${n} loops were ${mins(d)} a loop quicker than the top 5.${end}`];
-		if (d > 60) return ["Easy start", `You took it easy. Your first ${n} loops were ${mins(d)} a loop slower than the top 5.${end}`];
-		return ["With the pack", `You ran with the top 5. Your first ${n} loops were ${mins(d)} a loop ${d < 0 ? "quicker" : "slower"} than theirs.${end}`];
+		if (d < -120) return ["Hot start", `You came out hot. Your first ${n} loops were ${mins(d)} a loop quicker than the top 5.`];
+		if (d > 60) return ["Easy start", `You took it easy. Your first ${n} loops were ${mins(d)} a loop slower than the top 5.`];
+		return ["With the pack", `You ran with the top 5. Your first ${n} loops were ${mins(d)} a loop ${d < 0 ? "quicker" : "slower"} than theirs.`];
 	}
 
 	function draw() {
@@ -26,10 +25,9 @@
 		$("pace-name").textContent = p.name;
 		$("pace-key-you").textContent = p.name;
 		const n = Math.min(24, p.laps.length);
-		const you = avg(p.laps.slice(0, n)), top = avg(data.top.slice(0, n)), all = avg(p.laps);
+		const you = avg(p.laps.slice(0, n)), top = avg(data.top.slice(0, n));
 		$("pace-you").textContent = clock(you); $("pace-you-p").textContent = pace(you);
 		$("pace-top").textContent = clock(top); $("pace-top-p").textContent = pace(top);
-		$("pace-all").textContent = clock(all); $("pace-all-p").textContent = pace(all);
 		document.querySelector(".ps span").textContent = n === 24 ? "First 24 loops" : `First ${n} loops`;
 		const [tag, say] = verdict(p, you - top, n);
 		$("pace-tag").textContent = tag;
