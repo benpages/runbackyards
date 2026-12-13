@@ -275,3 +275,35 @@ main > .card { margin-top: 28px; }
 .life-days { left: max(142px, calc(var(--u) * 330)); right: max(72px, calc(var(--u) * 156)); }
 .all-head { font-size: 12px; }
 .sec-h { font-size: max(20px, calc(var(--u) * 52)); }
+
+/* Spacing scale on phones: 8 tight, 16 related, 24 groups, 64 between sections. */
+main > .card, .fight, .all { margin-top: 64px; }
+#result { margin-top: 0; }
+.c { padding-top: max(24px, calc(var(--u) * 56)); padding-bottom: max(24px, calc(var(--u) * 24)); }
+.c-sub { margin-top: 12px; }
+.life { margin-top: 32px; }
+.pace-pick { margin-top: 20px; }
+.pv { margin-top: 24px; }
+.pv p { margin-top: 10px; }
+.ps { margin-top: 24px; gap: 32px; }
+.ps small { display: block; margin-top: 4px; }
+.pk { margin-top: 32px; }
+.pd { margin-top: 12px; }
+.pd-row { padding: 10px 0; }
+.pd-bars { gap: 4px; }
+.pd-end { padding-top: 14px; }
+.hg { margin-top: 32px; padding-top: 24px; }
+.busy { margin-top: 24px; }
+.busy li { padding: 12px 0; }
+.f-who { margin-top: 32px; }
+.f-ig { margin-top: 12px; }
+.f-loops { margin-top: 16px; }
+.f-tape { margin-top: 32px; }
+.f-tape div { padding: 10px 0; }
+.f-foot { margin-top: 24px; }
+.fight .c { padding-top: 28px; padding-bottom: 24px; }
+.find { margin-top: 20px; }
+.all-head { margin-top: 20px; }
+.all-list li { padding: 10px 0; }
+.mast-facts { margin-top: 8px; }
+.mast { padding-bottom: 8px; }
