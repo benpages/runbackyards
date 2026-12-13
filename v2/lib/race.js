@@ -152,6 +152,16 @@ function raceCards(data, race) {
 		const m = near(b.loop);
 		dnfHead = `${b.n} DNFed at ${m ? m.name.replace("Marathon", "the marathon") : "loop " + b.loop}.`;
 	} else dnfHead = `First DNF came on loop ${firstStop}.`;
+	// Small fields where no loop has two DNFs: count DNFs per day (24 loops) instead.
+	let dayHist = null;
+	if (!topStops.length) {
+		dayHist = Array.from({ length: Math.ceil(winner.loops / 24) }, (_, i) => ({ day: i + 1, from: i * 24 + 1, to: Math.min(winner.loops, i * 24 + 24), n: 0 }));
+		runners.forEach((r) => { if (r !== winner && r.loops > 0) dayHist[Math.min(dayHist.length - 1, Math.floor((r.loops - 1) / 24))].n++; });
+		const peak = dayHist.reduce((a, b) => (b.n > a.n ? b : a));
+		peak.big = true;
+		dayHist.max = peak.n;
+		dnfHead = `Most DNFs came on day ${peak.day}.`;
+	}
 
 	// Targets for the reader: the loop that beats half the field, and the loop that puts you in the top 10%.
 	let targets = null;
@@ -223,6 +233,7 @@ function raceCards(data, race) {
 		firstStop,
 		firstStopMiles: miles(firstStop),
 		days,
+		dayHist,
 		starters: runners.length,
 	};
 }

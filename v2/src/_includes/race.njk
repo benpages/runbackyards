@@ -43,19 +43,23 @@ tags: race
 </div>
 
 {# DNFs loop by loop: one column per loop, the biggest ones named #}
-{% if r.topStops.length %}<section class="card" id="stops"><div class="c">
+<section class="card" id="stops"><div class="c">
   <div class="x-only"><div class="c-race">{{ race.name }}</div></div>
   <h2 class="dnf-head">{{ r.dnfHead }}</h2>
   {% if r.targets %}<p class="dnf-say">Make loop {{ r.targets.half }} and you beat half the field. Make loop {{ r.targets.top10 }} and you're in the top 10%.</p>{% endif %}
+  {% if r.dayHist %}
+  <div class="hd">{% for d in r.dayHist %}<div class="hd-c"><div class="hd-bar"><i class="{% if d.big %}big{% endif %}" style="height:{{ d.n / r.dayHist.max * 100 }}%"><b>{{ d.n }}</b></i></div><span>Day {{ d.day }}</span><small>{{ d.from }}–{{ d.to }}</small></div>{% endfor %}</div>
+  {% else %}
   <div class="hg{% if r.histMax <= 5 %} hg-small{% endif %}">
     <div class="hg-cols">{% for h in r.hist %}<i class="{% if r.topStops.length and h.loop == r.topStops[0].loop %}big{% endif %}" style="height:{{ (h.n / r.histMax * 100) if h.n else 0 }}%">{% if r.topStops.length and h.loop == r.topStops[0].loop %}<b>{{ h.n }}</b>{% endif %}</i>{% endfor %}
     </div>
     <div class="hg-x">{% for d in r.days %}{% if r.maxLoops - d.from > r.maxLoops / 10 or d.day == 1 %}<span style="left:{{ (d.from - 1) / r.maxLoops * 100 }}%">{{ d.from }}</span>{% endif %}{% endfor %}<span class="end" style="right:0">{{ r.maxLoops }}</span></div>
   </div>
+  {% endif %}
   {% if r.topStops.length %}
   <ol class="busy">{% for b in r.topStops %}<li><b>Loop {{ b.loop }}</b><span>{{ b.dist | one }} {{ r.unit }}</span><em>{{ b.n }} DNF</em></li>{% endfor %}</ol>
   {% endif %}
-</div></section>{% endif %}
+</div></section>
 
 {# Check your pacing: average loop time per six-loop block, next to the top 5 #}
 <section class="card" id="pace"><div class="c">

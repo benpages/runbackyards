@@ -506,3 +506,12 @@ main > .card, .fight, .all { margin-top: 64px; }
 .pp-res button { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 14px; font: 600 15px Inter, sans-serif; color: var(--ink); cursor: pointer; }
 .pp-res button span { font-weight: 400; font-size: 13px; color: var(--quiet); }
 .pp-res .none { padding: 10px 14px; font-size: 13px; color: var(--quiet); }
+/* DNFs per day, for small fields */
+.hd { display: flex; gap: 12px; margin-top: 32px; }
+.hd-c { flex: 1; text-align: center; font-size: 12px; color: var(--quiet); }
+.hd-bar { height: 160px; display: flex; align-items: flex-end; border-bottom: 2px solid var(--ink); }
+.hd-bar i { position: relative; flex: 1; background: #BDB6A8; min-height: 0; }
+.hd-bar i.big { background: var(--ink); }
+.hd-bar b { font-style: normal; position: absolute; bottom: 100%; left: 0; right: 0; padding-bottom: 4px; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.hd-c span { display: block; margin-top: 6px; font-weight: 600; color: var(--ink); }
+.hd-c small { display: block; font-size: 12px; font-variant-numeric: tabular-nums; }
