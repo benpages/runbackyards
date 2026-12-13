@@ -1,13 +1,11 @@
 {% set u = page.url or "" %}
 <nav class="site-nav">
   <a href="/" class="brand">
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M10 3.5 A6.5 6.5 0 1 1 6.75 4.37" stroke="currentColor" stroke-width="4" stroke-linecap="butt"/>
-    </svg>
-    <span class="brand-b">Backyards</span>
+    <img src="/assets/b-mark.svg" alt="" width="22" height="22" style="border-radius:5px">
+    <span class="brand-b">backyards.run</span>
   </a>
   <div class="nav-right">
-    <a href="/#races"{% if u.startsWith("/races/") %} aria-current="page"{% endif %}>Races</a>
+    <a href="/races/"{% if u.startsWith("/races/") %} aria-current="page"{% endif %}>Races</a>
     <a href="/learn/"{% if u.startsWith("/learn/") %} aria-current="page"{% endif %}>Learn</a>
     <a href="/backyard-ultra-finder/"{% if u.startsWith("/backyard-ultra-finder/") or u.startsWith("/races-near-you/") %} aria-current="page"{% endif %}>Race finder</a>
     <a href="/records/"{% if u.startsWith("/records/") %} aria-current="page"{% endif %}>Records</a>
