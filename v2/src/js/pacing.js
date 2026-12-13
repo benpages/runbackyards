@@ -6,7 +6,8 @@
 	const $ = (id) => document.getElementById(id);
 	const clock = (t) => { t = Math.round(t); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
 	const avg = (a) => a.reduce((s, v) => s + v, 0) / a.length;
-	const w = (t) => Math.min(t / 3600, 1) * 100;
+	// Bars start at 30 minutes, so a few minutes a loop reads as a real gap.
+	const w = (t) => Math.min(Math.max((t - 1800) / 1800, 0.04), 1) * 100;
 	// Pace per km or per mile, from a loop time.
 	const per = data.unit === "km" ? data.loopKm : data.loopKm / 1.609344;
 	const pace = (t) => clock(t / per) + "/" + data.unit;
@@ -38,7 +39,7 @@
 			const mine = p.laps.slice(i, i + 6), t = data.top.slice(i, i + mine.length).filter(Boolean);
 			if (!t.length) break;
 			const a = avg(mine), b = avg(t);
-			html += `<div class="pd-row"><span class="pd-l">Loops ${i + 1}–${i + mine.length}</span><div class="pd-bars"><div class="pd-you" style="width:${w(a)}%"><b>${clock(a)} <i>${pace(a)}</i></b></div><div class="pd-top" style="width:${w(b)}%"><b>${clock(b)} <i>${pace(b)}</i></b></div></div></div>`;
+			html += `<div class="pd-row"><span class="pd-l">Loops ${i + 1}–${i + mine.length}</span><div class="pd-bars"><div class="pd-you" style="width:${w(a)}%"><b>${clock(a)}</b></div><div class="pd-top" style="width:${w(b)}%"><b>${clock(b)}</b></div></div></div>`;
 		}
 		html += `<div class="pd-end">${p.laps.length === winner ? "Won with " + winner + " loops" : "DNF after loop " + p.laps.length}</div>`;
 		rows.innerHTML = html;

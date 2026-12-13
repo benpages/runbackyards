@@ -3,7 +3,8 @@ layout: base.njk
 ---
 {% set r = raceData[race.slug] | raceCards(race) %}
 {% set maxW = r.maxLoops + 1 %}
-<div class="mast"><div class="mast-race">{{ race.name }}</div><div class="mast-where">{{ race.place }} · {{ race.dateLabel }}</div></div>
+<div class="mast"><div class="mast-race">{{ race.name }}</div><div class="mast-where">{{ race.place }} · {{ race.dateLabel }}</div>
+  <div class="mast-facts">{{ r.facts.runners }} runners{% if r.facts.firstLoop %} · First loop {{ r.facts.firstLoop }}{% endif %} · {{ r.facts.loopKm }} km ({{ r.facts.loopMi.toFixed(3) }} mi) loop{% if r.facts.timer %} · {{ r.facts.timer }}{% endif %}</div></div>
 
 {# The result #}
 <section class="card" id="result"><div class="c">
@@ -19,15 +20,7 @@ layout: base.njk
   </div>
   {% include "card-foot.njk" %}
 </div></section>
-{% set shareId = "result" %}{% set shareName = race.slug + "-result" %}{% include "share.njk" %}
 
-{# Race facts #}
-<dl class="facts">
-  <div><dt>Runners</dt><dd>{{ r.facts.runners }}</dd></div>
-  {% if r.facts.firstLoop %}<div><dt>First loop</dt><dd>{{ r.facts.firstLoop }}</dd></div>{% endif %}
-  <div><dt>Loop</dt><dd>{{ r.facts.loopKm }} km <span>({{ r.facts.loopMi.toFixed(3) }} mi)</span></dd></div>
-  {% if r.facts.timer %}<div><dt>Timing</dt><dd>{{ r.facts.timer }}</dd></div>{% endif %}
-</dl>
 
 {# Shout-outs: an occasional, race-specific section. Hidden until a race has a reason for one. #}
 {% if race.shoutouts %}
@@ -43,7 +36,6 @@ layout: base.njk
   </dl>
   {% include "card-foot.njk" %}
 </div></section>
-{% set shareId = "shout" %}{% set shareName = race.slug + "-shout-outs" %}{% include "share.njk" %}
 
 {% endif %}
 
@@ -55,7 +47,7 @@ layout: base.njk
   <div class="x-only"><div class="c-race">{{ race.name }}</div></div>
   <h2 class="sec-h">DNFs loop by loop</h2>
   <div class="hg{% if r.histMax <= 5 %} hg-small{% endif %}">
-    <div class="hg-cols">{% for h in r.hist %}<i class="{% if r.topSet.has(h.loop) %}big{% endif %}{% if h.loop == r.maxLoops %} win{% endif %}" style="height:{{ (h.n / r.histMax * 100) if h.n else 0 }}%">{% if r.topSet.has(h.loop) %}<b style="--lift:{{ r.lift[h.loop] }}">{{ h.n }}</b>{% endif %}</i>{% endfor %}</div>
+    <div class="hg-cols">{% for h in r.hist %}<i class="{% if r.topStops.length and h.loop == r.topStops[0].loop %}big{% endif %}" style="height:{{ (h.n / r.histMax * 100) if h.n else 0 }}%">{% if r.topStops.length and h.loop == r.topStops[0].loop %}<b>{{ h.n }}</b>{% endif %}</i>{% endfor %}</div>
     <div class="hg-x">{% for d in r.days %}<span style="left:{{ (d.from - 1) / r.maxLoops * 100 }}%">{{ d.from }}</span>{% endfor %}<span class="end" style="right:0">{{ r.maxLoops }}</span></div>
   </div>
   {% if r.topStops.length %}
@@ -63,7 +55,6 @@ layout: base.njk
   {% endif %}
   {% include "card-foot.njk" %}
 </div></section>
-{% set shareId = "stops" %}{% set shareName = race.slug + "-stops" %}{% include "share.njk" %}
 
 {# Check your pacing: average loop time per six-loop block, next to the top 5 #}
 <section class="card" id="pace"><div class="c">
@@ -83,7 +74,6 @@ layout: base.njk
 </div></section>
 <script id="pace-data" type="application/json">{{ r.pacing | dump | safe }}</script>
 <script src="/js/pacing.js"></script>
-{% set shareId = "pace" %}{% set shareName = race.slug + "-pacing" %}{% include "share.njk" %}
 
 {# Every runner, with a search. Small fields already show everyone in the result card. #}
 {% if r.runners.length > r.top.length %}
@@ -91,10 +81,9 @@ layout: base.njk
   <h2 class="sec-h-plain">All {{ r.runners.length }} runners</h2>
   {% if r.runners.length > 25 %}<input class="find" id="find" type="search" placeholder="Find a runner" autocomplete="off">{% endif %}
   <div class="all-head"><span></span><span></span><span>Loops</span><span>{{ r.unit }}</span></div>
-  <ol class="all-list" id="all-list">{% for p in r.runners %}<li{% if loop.index > 25 %} hidden{% endif %}><span>{{ p.place }}</span><a href="/athletes/{{ r.slug(p.name) }}/">{{ p.name }}</a><b>{{ p.loops }}</b><em>{{ r.dist(p.loops) | one }}</em></li>{% endfor %}</ol>
+  <ol class="all-list" id="all-list">{% for p in r.runners %}<li{% if loop.index <= r.top.length %} class="in-top" hidden{% elif loop.index > r.top.length + 25 %} hidden{% endif %}><span>{{ p.place }}</span><a href="/athletes/{{ r.slug(p.name) }}/">{{ p.name }}</a><b>{{ p.loops }}</b><em>{{ r.dist(p.loops) | one }}</em></li>{% endfor %}</ol>
   {% if r.runners.length > 25 %}<button class="more" id="more" type="button">Show all {{ r.runners.length }}</button>{% endif %}
 </section>
 <script src="/js/find.js"></script>
 {% endif %}
 
-<footer class="page-foot">Results from {{ race.timer }}</footer>
