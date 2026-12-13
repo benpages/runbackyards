@@ -331,3 +331,12 @@ main > .card, .fight, .all { margin-top: 64px; }
 #result .c-sub { margin-top: 0; }
 #result .c { padding-top: 20px; }
 .dnf-head { margin-top: 0; font-size: 20px; }
+.faq { max-width: 540px; margin: 64px auto 0; padding: 0 26px; }
+.faq-i { padding: 14px 0; border-top: 1px solid var(--line); }
+.faq-i:first-of-type { margin-top: 16px; }
+.faq h3 { font-size: 15px; font-weight: 700; }
+.faq p { font-size: 15px; line-height: 1.4; margin-top: 4px; color: #3A3732; }
+.years { max-width: 540px; margin: 48px auto 0; padding: 0 26px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: baseline; }
+.years h2 { width: 100%; }
+.years a { color: var(--ink); font-weight: 600; }
+.page-foot { margin-top: 48px; padding: 16px 26px 40px; font-size: 12px; }

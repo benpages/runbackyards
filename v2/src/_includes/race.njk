@@ -4,7 +4,7 @@ layout: base.njk
 {% set r = raceData[race.slug] | raceCards(race) %}
 {% set maxW = r.maxLoops + 1 %}
 <div class="mast"><h1 class="mast-h1">{{ race.h1 or (race.name + " Results") }}</h1><div class="mast-where">{{ race.place }} · {{ race.dateLabel }}</div>
-  <div class="mast-facts">{{ r.facts.runners }} runners{% if r.facts.firstLoop %} · First loop {{ r.facts.firstLoop }}{% endif %}{% if r.facts.timer %} · {{ r.facts.timer }}{% endif %}</div></div>
+  <div class="mast-facts">{{ r.facts.runners }} runners{% if r.facts.firstLoop %} · First loop {{ r.facts.firstLoop }}{% endif %} · {{ r.facts.loopKm }} km ({{ r.facts.loopMi.toFixed(3) }} mi) loop</div></div>
 
 {# The result #}
 <section class="card" id="result"><div class="c">
@@ -14,7 +14,7 @@ layout: base.njk
   <div class="life">
     <div class="life-mi-h">{{ r.unit }}</div><div class="life-days">{% for d in r.days %}{% if d.day > 1 %}<span style="left:{{ (d.from - 1) / maxW * 100 }}%">{{ d.from - 1 }}</span>{% endif %}{% endfor %}</div>
     {% for p in r.top %}
-    <div class="life-row {{ p.role }}{% if r.assist and p.place == r.assist.place %} assist{% endif %}"><div class="life-rank">{{ p.place }}</div><a class="life-name" href="/athletes/{{ r.slug(p.name) }}/">{{ p.name }}</a><div class="life-track"><div class="life-line" style="width:{{ p.loops / maxW * 100 }}%"></div><span class="life-n" style="left:{{ p.loops / maxW * 100 }}%">{{ p.loops }}</span></div><div class="life-mi">{{ p.d | one }}</div></div>
+    <div class="life-row {{ p.role }}{% if r.assist and p.place == r.assist.place %} assist{% endif %}"><div class="life-rank">{{ p.place }}</div><span class="life-name">{{ p.name }}</span><div class="life-track"><div class="life-line" style="width:{{ p.loops / maxW * 100 }}%"></div><span class="life-n" style="left:{{ p.loops / maxW * 100 }}%">{{ p.loops }}</span></div><div class="life-mi">{{ p.d | one }}</div></div>
     {% endfor %}
   </div>
   {% include "card-foot.njk" %}
@@ -27,11 +27,11 @@ layout: base.njk
   <div class="x-only"><div class="c-race">{{ race.name }}</div></div>
   <h2 class="sec-h">Shout-outs</h2>
   <dl class="shout">
-    {% if r.assist %}<div><dt>The assist</dt><dd><a href="/athletes/{{ r.slug(r.assist.name) }}/">{{ r.assist.name }}</a></dd><dd class="n">{{ r.assist.loops }} loops</dd></div>{% endif %}
+    {% if r.assist %}<div><dt>The assist</dt><dd>{{ r.assist.name }}</dd><dd class="n">{{ r.assist.loops }} loops</dd></div>{% endif %}
     {% if r.lastTwo %}<div><dt>Last two</dt><dd>{{ r.lastTwo.a.name }} and {{ r.lastTwo.b.name }}</dd><dd class="n">{{ r.lastTwo.loops }} loops alone</dd></div>{% endif %}
-    {% if r.lastWoman %}<div><dt>Last woman standing</dt><dd><a href="/athletes/{{ r.slug(r.lastWoman.name) }}/">{{ r.lastWoman.name }}</a></dd><dd class="n">{{ r.lastWoman.loops }} loops</dd></div>{% endif %}
-    {% if r.youngest %}<div><dt>Youngest</dt><dd><a href="/athletes/{{ r.slug(r.youngest.name) }}/">{{ r.youngest.name }}</a>, {{ r.youngest.age }}</dd><dd class="n">{{ r.youngest.loops }} loops</dd></div>{% endif %}
-    {% if r.oldest %}<div><dt>Oldest</dt><dd><a href="/athletes/{{ r.slug(r.oldest.name) }}/">{{ r.oldest.name }}</a>, {{ r.oldest.age }}</dd><dd class="n">{{ r.oldest.loops }} loops</dd></div>{% endif %}
+    {% if r.lastWoman %}<div><dt>Last woman standing</dt><dd>{{ r.lastWoman.name }}</dd><dd class="n">{{ r.lastWoman.loops }} loops</dd></div>{% endif %}
+    {% if r.youngest %}<div><dt>Youngest</dt><dd>{{ r.youngest.name }}, {{ r.youngest.age }}</dd><dd class="n">{{ r.youngest.loops }} loops</dd></div>{% endif %}
+    {% if r.oldest %}<div><dt>Oldest</dt><dd>{{ r.oldest.name }}, {{ r.oldest.age }}</dd><dd class="n">{{ r.oldest.loops }} loops</dd></div>{% endif %}
   </dl>
   {% include "card-foot.njk" %}
 </div></section>
@@ -84,9 +84,22 @@ layout: base.njk
   <h2 class="sec-h-plain">All {{ r.runners.length }} runners</h2>
   {% if r.runners.length > 25 %}<input class="find" id="find" type="search" placeholder="Find a runner" autocomplete="off">{% endif %}
   <div class="all-head"><span></span><span></span><span>Loops</span><span>{{ r.unit }}</span></div>
-  <ol class="all-list" id="all-list">{% for p in r.runners %}<li{% if loop.index <= r.top.length %} class="in-top" hidden{% elif loop.index > r.top.length + 25 %} hidden{% endif %}><span>{{ p.place }}</span><a href="/athletes/{{ r.slug(p.name) }}/">{{ p.name }}</a><b>{{ p.loops }}</b><em>{{ r.dist(p.loops) | one }}</em></li>{% endfor %}</ol>
+  <ol class="all-list" id="all-list">{% for p in r.runners %}<li{% if loop.index <= r.top.length %} class="in-top" hidden{% elif loop.index > r.top.length + 25 %} hidden{% endif %}><span>{{ p.place }}</span>{{ p.name }}<b>{{ p.loops }}</b><em>{{ r.dist(p.loops) | one }}</em></li>{% endfor %}</ol>
   {% if r.runners.length > 25 %}<button class="more" id="more" type="button">Show all {{ r.runners.length }}</button>{% endif %}
 </section>
 <script src="/js/find.js"></script>
 {% endif %}
+
+{# FAQ: the plain facts people search for, last on the page #}
+<section class="faq">
+  <h2 class="sec-h-plain">{{ race.name }} FAQ</h2>
+  {% for f in r.faq %}<div class="faq-i"><h3>{{ f.q }}</h3><p>{{ f.a }}</p></div>{% endfor %}
+</section>
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": r.faq | faqLd} | dump | safe }}</script>
+
+{% if race.otherYears and race.otherYears.length %}
+<nav class="years"><h2 class="sec-h-plain">Other years</h2>{% for y in race.otherYears %}<a href="{{ y.url }}">{{ y.label }}</a>{% endfor %}</nav>
+{% endif %}
+
+{% if race.timer %}<footer class="page-foot">Timing: {{ race.timer }}</footer>{% endif %}
 

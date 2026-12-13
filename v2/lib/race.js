@@ -160,6 +160,20 @@ function raceCards(data, race) {
 		targets = { half, top10 };
 	}
 
+	// FAQ for search, most useful first. Answers come straight from the data.
+	const one = (n) => n.toFixed(1);
+	const alias = race.aliases && race.aliases.length ? ` (also called ${race.aliases.join(" or ")})` : "";
+	const faq = [];
+	faq.push({ q: `Who won ${race.name}?`, a: `${winner.name} won with ${winner.loops} loops, ${one(dist(winner.loops))} ${unit}.` });
+	if (runners[1]) faq.push({ q: `Who came second and third?`, a: `${runners[1].name} was ${assist ? "the assist" : "second"} with ${runners[1].loops} loops.${runners[2] ? ` ${runners[2].name} was third with ${runners[2].loops} loops.` : ""}` });
+	if (lastWoman && lastWoman !== winner) faq.push({ q: `Who was the last woman standing?`, a: `${lastWoman.name}, with ${lastWoman.loops} loops.` });
+	faq.push({ q: `How many runners started?`, a: `${runners.length}.` });
+	faq.push({ q: `How long was the loop at ${race.name}?`, a: `${race.loopKm} km (${loopMi.toFixed(3)} miles).` });
+	if (race.firstLoop) faq.push({ q: `When did the first loop start?`, a: `${race.firstLoop} on ${race.dateLabel}${race.year ? ", " + race.year : ""}.` });
+	if (race.place) faq.push({ q: `Where is ${race.name} held?`, a: `${race.place}.${race.aliases && race.aliases.length ? ` It's also called ${race.aliases.join(" or ")}.` : ""}` });
+
+	const meta = `${race.name} results${alias}: ${winner.name} won with ${winner.loops} loops (${one(dist(winner.loops))} ${unit}).${assist ? ` ${assist.name} was the assist.` : ""} ${runners.length} runners.`;
+
 	const facts = {
 		runners: runners.length,
 		firstLoop: race.firstLoop,
@@ -179,6 +193,8 @@ function raceCards(data, race) {
 		lift,
 		hot: hot ? hot.name : runners[0].name,
 		facts,
+		faq,
+		meta,
 		dnfHead,
 		milestones,
 		milestoneRows: rowEnd.length,
