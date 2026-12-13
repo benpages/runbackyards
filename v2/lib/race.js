@@ -23,6 +23,7 @@ function tape(r, info = {}) {
 		age: info.age,
 		nation: info.nation || r.nation,
 		ig: info.ig,
+		photo: info.photo,
 		firstBackyard: info.firstBackyard,
 		fast: { time: clock(fast), loop: laps.indexOf(fast) + 1 },
 		slow: { time: clock(slow), loop: laps.indexOf(slow) + 1 },
@@ -103,7 +104,20 @@ function raceCards(data, race) {
 	const hist = Array.from({ length: winner.loops }, (_, i) => ({ loop: i + 1, n: (byLoop[i + 1] || []).length }));
 	const histMax = Math.max(5, ...hist.map((h) => h.n));
 	const topStops = hist.filter((h) => h.n > 1).sort((a, b) => b.n - a.n || a.loop - b.loop).slice(0, 5).map((h) => ({ ...h, dist: dist(h.loop) }));
-	const labelSet = new Set(topStops.slice(0, 3).map((h) => h.loop));
+	// Every dark bar gets its count. Labels of close bars are lifted so they never overlap.
+	const lift = {};
+	const step = histMax * 0.1;
+	const placed = [];
+	[...topStops].sort((a, b) => a.loop - b.loop).forEach((h) => {
+		let y = Math.max(...hist.filter((x) => Math.abs(x.loop - h.loop) <= 1).map((x) => x.n));
+		let moved = true;
+		while (moved) {
+			moved = false;
+			for (const p of placed) if (Math.abs(p.loop - h.loop) <= 3 && Math.abs(p.y - y) < step) { y = p.y + step * 1.001; moved = true; }
+		}
+		placed.push({ loop: h.loop, y });
+		lift[h.loop] = (y - h.n) / histMax;
+	});
 	const topSet = new Set(topStops.map((h) => h.loop));
 
 	// Pacing: open on the runner who came out hottest against the top 5 over the first 6 loops.
@@ -127,7 +141,7 @@ function raceCards(data, race) {
 		histMax,
 		topStops,
 		topSet,
-		labelSet,
+		lift,
 		hot: hot ? hot.name : runners[0].name,
 		facts,
 		top: runners.slice(0, 15).map((r) => ({ ...r, d: dist(r.loops), role: r === winner ? "winner" : r === lastWoman ? "lastWoman" : r === assist ? "assist" : "" })),

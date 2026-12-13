@@ -223,3 +223,18 @@ main > .card:first-of-type, #result { margin-top: 0; }
 .more { margin-top: 12px; font: 600 13px Inter, sans-serif; background: none; border: 0; padding: 6px 0; color: var(--ink); cursor: pointer; }
 .more[hidden] { display: none; }
 .hg-small .hg-cols { height: calc(var(--u) * 160); }
+.hg { padding-top: calc(var(--u) * 40); }
+.hg-cols i b { margin-bottom: calc(var(--u) * 420 * var(--lift, 0)); }
+.hg-cols i b::after { content: ""; position: absolute; left: 50%; top: 100%; height: calc(var(--u) * 420 * var(--lift, 0)); border-left: calc(var(--u) * 2) solid var(--ink); }
+.all-head { display: grid; grid-template-columns: 36px 1fr 40px 56px; margin-top: 14px; font-size: 11px; color: var(--quiet); text-align: right; }
+.all-head + .all-list { margin-top: 2px; }
+.f-who { display: flex; justify-content: space-between; align-items: flex-start; gap: calc(var(--u) * 24); margin-top: calc(var(--u) * 72); }
+.f-who .f-name { margin-top: 0; }
+.f-photo { width: calc(var(--u) * 150); height: calc(var(--u) * 150); border-radius: 50%; object-fit: cover; flex: none; border: calc(var(--u) * 4) solid var(--hue); }
+.fight .c, .export.fight .c { aspect-ratio: auto; }
+.f-tape { margin-top: calc(var(--u) * 56); }
+.f-ig { display: inline-flex; align-items: center; gap: calc(var(--u) * 10); margin-top: calc(var(--u) * 22); font-size: calc(var(--u) * 26); color: #D9D5CC; text-decoration: none; align-self: flex-start; }
+.f-ig svg { width: calc(var(--u) * 30); height: calc(var(--u) * 30); }
+.f-photo { width: calc(var(--u) * 190); height: calc(var(--u) * 190); }
+.f-site { margin-left: 0; }
+.f-foot { justify-content: flex-start; }
