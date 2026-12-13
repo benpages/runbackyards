@@ -6,10 +6,15 @@ description: "Backyard ultra results for Big's, Sydney and more. Who won, where 
 ---
 {% set races = collections.race | raceList(raceData) %}
 {% set latest = races[0] %}
-<div class="home-top">
-  <h1 class="mast-h1">Backyard ultra results loop by loop</h1>
-  <p class="home-sub">Every loop of every race in plain words</p>
+<div class="hero">
+  <img class="hero-img" src="/assets/hero-dawn.webp" alt="Runners waiting in the start corral at dawn" width="800" height="1200" fetchpriority="high">
+  <canvas class="hero-fx" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <h1 class="mast-h1">Backyard ultra results loop by loop</h1>
+    <p class="home-sub">Every loop of every race in plain words</p>
+  </div>
 </div>
+<script src="/js/hero.js" defer></script>
 
 {# Latest race #}
 <a class="latest" href="{{ latest.url }}">
