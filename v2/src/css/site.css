@@ -325,3 +325,9 @@ main > .card, .fight, .all { margin-top: 64px; }
 .hg-m span, .hg-m span.lo { top: calc(var(--row) * 18px); height: calc(var(--row) * 18px + 16px); padding-top: calc(var(--row) * 18px); margin-top: calc(var(--row) * -18px); line-height: 16px; }
 .hg-x s { position: absolute; top: 0; height: 6px; border-left: 1.5px solid var(--quiet); }
 .hg-m span, .hg-m span.lo { top: calc(var(--row) * 18px); height: 16px; padding-top: 0; margin-top: 0; line-height: 16px; border-left: 1.5px solid var(--quiet); }
+.mast-h1 { font-size: max(30px, calc(var(--u) * 84)); font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.mast-where { margin-top: 10px; font-size: 13px; }
+.mast { padding-top: 24px; }
+#result .c-sub { margin-top: 0; }
+#result .c { padding-top: 20px; }
+.dnf-head { margin-top: 0; font-size: 20px; }
