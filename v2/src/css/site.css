@@ -552,3 +552,5 @@ main > .card, .fight, .all { margin-top: 64px; }
 .pc-races { padding: 0; }
 .roster { gap: 16px 8px; }
 .r-ph { width: 84px; height: 84px; }
+.pc-pb { margin-top: 20px; font-size: 14px; color: #A39E93; }
+.pc .pc-loops { margin-top: 2px; }
