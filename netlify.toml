@@ -1,4 +1,5 @@
-# v2 branch only: build the new site in v2/. main has no netlify.toml and keeps its own settings.
+# Production: the old site builds first (public/), then the new v2 site builds on top of it.
+# v2 replaces the home page and the race pages at the same URLs. Every other old page stays.
 [build]
-  command = "npx eleventy --config=v2/eleventy.config.js"
-  publish = "v2/_site"
+  command = "npx eleventy && npx eleventy --config=v2/eleventy.config.js && cp -R v2/_site/. public/"
+  publish = "public"

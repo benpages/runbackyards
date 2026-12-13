@@ -3,6 +3,9 @@ const { raceCards } = require("./lib/race");
 const { playerStats } = require("./lib/player");
 
 module.exports = function (config) {
+	// Runner pages are parked: kept in the repo, left out of the build.
+	config.ignores.add("v2/src/athletes/**");
+	config.ignores.add("v2/src/athletes-all.njk");
 	config.addPassthroughCopy({ "v2/src/css": "css", "v2/src/js": "js", "v2/src/assets": "assets" });
 	// Every race page needs its committed snapshot. A missing one stops the build and names the race.
 	const cards = (data, race) => {
