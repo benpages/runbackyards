@@ -515,3 +515,5 @@ main > .card, .fight, .all { margin-top: 64px; }
 .hd-bar b { font-style: normal; position: absolute; bottom: 100%; left: 0; right: 0; padding-bottom: 4px; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
 .hd-c span { display: block; margin-top: 6px; font-weight: 600; color: var(--ink); }
 .hd-c small { display: block; font-size: 12px; font-variant-numeric: tabular-nums; }
+.mast { padding-top: 48px; }
+@media (min-width: 720px) { .mast { padding-top: 72px; } }
