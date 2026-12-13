@@ -1,3 +1,7 @@
+// Country codes as runners know them from results boards (GER, NED, SUI), not ISO (DEU, NLD, CHE).
+const IOC = { DEU: "GER", NLD: "NED", CHE: "SUI", DNK: "DEN", PRT: "POR", GRC: "GRE", HRV: "CRO", SVN: "SLO", LVA: "LAT", BGR: "BUL", ZAF: "RSA", CHL: "CHI", URY: "URU", PRY: "PAR", MYS: "MAS", IDN: "INA", PHL: "PHI", VNM: "VIE", IRN: "IRI", SAU: "KSA", ARE: "UAE", NPL: "NEP", LKA: "SRI", MNG: "MGL", CRI: "CRC", GTM: "GUA", HND: "HON", SLV: "ESA", KWT: "KUW", LBN: "LIB", OMN: "OMA", TWN: "TPE", PRI: "PUR", ZWE: "ZIM", ZMB: "ZAM", MDG: "MAD", NGA: "NGR", DZA: "ALG", TZA: "TAN", BHS: "BAH" };
+const country = (c) => (c ? IOC[c] || c : c);
+
 // "47:35" from seconds.
 const clock = (t) => { t = Math.round(t); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
 
@@ -21,7 +25,7 @@ function tape(r, info = {}) {
 		last: rest.join(" "),
 		loops: r.loops,
 		age: info.age,
-		nation: info.nation || r.nation,
+		nation: country(info.nation || r.nation),
 		ig: info.ig,
 		fb: info.fb,
 		photo: info.photo,

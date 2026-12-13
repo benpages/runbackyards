@@ -10,7 +10,7 @@ description: "Every backyard ultra on backyards.run, newest first. Who won, how 
 <div class="mast"><h1 class="mast-h1">All races</h1></div>
 <section class="races">
   {% for g in hs.years %}
-  <h2 class="yr">{{ g.year }}</h2>
+  <div class="yr">{{ g.year }}</div>
   <ul class="race-list">{% for x in g.races %}
     <li><a href="{{ x.url }}"><span class="rl-name">{{ x.race.name }}</span><span class="rl-where">{{ x.race.place }} · {{ x.race.dateLabel }}</span><span class="rl-win">{{ x.r.winner.name }}, {{ x.r.winner.loops }} loops · {{ x.r.runners.length }} runners</span></a></li>
   {% endfor %}</ul>

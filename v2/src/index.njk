@@ -35,7 +35,7 @@ description: "Backyard ultra results for Big's, Sydney and more. Who won, where 
 <section class="races" id="races">
   <h2 class="sec-h-plain">Races</h2>
   {% for g in hs.years %}
-  <h3 class="yr">{{ g.year }}</h3>
+  <div class="yr">{{ g.year }}</div>
   <ul class="race-list">{% for x in g.races %}
     <li><a href="{{ x.url }}"><span class="rl-name">{{ x.race.name }}</span><span class="rl-where">{{ x.race.place }} · {{ x.race.dateLabel }}</span><span class="rl-win">{{ x.r.winner.name }}, {{ x.r.winner.loops }} loops · {{ x.r.runners.length }} runners</span></a></li>
   {% endfor %}</ul>
