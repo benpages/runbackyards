@@ -9,14 +9,16 @@ race:
   place: "Bell Buckle, Tennessee"
   dateLabel: "October 17"
   loopKm: 6.7056
+  timer: "MCM Timing"
 ---
 {% set r = raceData[race.slug] | raceCards(race) %}
 {% set maxW = r.maxLoops + 1 %}
+<div class="mast"><div class="mast-race">{{ race.name }}</div><div class="mast-where">{{ race.place }} · {{ race.dateLabel }}</div></div>
 
 {# Card 1: the result #}
 <section class="card" id="result"><div class="c">
-  <div class="c-race">{{ race.name }}</div>
-  <div class="c-where">{{ race.place }} · {{ race.dateLabel }}</div>
+  <div class="x-only"><div class="c-race">{{ race.name }}</div>
+  <div class="c-where">{{ race.place }} · {{ race.dateLabel }}</div></div>
   <h1 class="c-head">{{ r.winner.name }} wins with {{ r.winner.loops }} loops.</h1>
   <p class="c-sub">{% if r.assist %}{{ r.assist.name }} was the assist. {% endif %}{% if r.lastWoman %}{{ r.lastWoman.name }} was last woman standing with {{ r.lastWoman.loops }} loops.{% endif %}</p>
   <div class="bars">
@@ -31,15 +33,16 @@ race:
 
 {# Card 2: when they stopped, one row per day #}
 <section class="card" id="stops"><div class="c">
-  <div class="c-race">{{ race.name }}</div>
-  <div class="c-where">{{ race.place }} · {{ race.dateLabel }}</div>
+  <div class="x-only"><div class="c-race">{{ race.name }}</div>
+  <div class="c-where">{{ race.place }} · {{ race.dateLabel }}</div></div>
   <h2 class="c-head c-head-s">Nobody stopped for the first {{ r.firstStop }} hours.</h2>
   <div class="days">
+    <div class="day"><div></div><div class="hours"><span style="grid-column:1">1</span><span style="grid-column:6">6</span><span style="grid-column:12">12</span><span style="grid-column:18">18</span><span style="grid-column:24">24</span></div></div>
     {% for d in r.days %}
     <div class="day">
       <div class="day-label">Day {{ d.day }}</div>
       <div class="day-cells">{% for c in d.cells %}<i class="{{ c }}"></i>{% endfor %}</div>
-      <div class="day-names">{% if d.stops.length %}{% for s in d.stops %}<span>{{ s.name }} <b>{{ s.loops }}</b></span>{% endfor %}{% elif d.to == r.maxLoops %}{% else %}<span class="none">Nobody stopped</span>{% endif %}{% if d.to == r.maxLoops %}<span class="won">{{ r.winner.name }} wins <b>{{ r.winner.loops }}</b></span>{% endif %}</div>
+      <div class="day-names">{% if d.stops.length %}{% for s in d.stops %}<span>{{ s.name }} <b>{{ s.loops }}</b></span>{% endfor %}{% endif %}{% if d.to == r.maxLoops %}<span class="won">{{ r.winner.name }} wins <b>{{ r.winner.loops }}</b></span>{% endif %}</div>
     </div>
     {% endfor %}
   </div>
@@ -49,8 +52,8 @@ race:
 
 {# Card 3: full results #}
 <section class="card card-auto" id="results"><div class="c">
-  <div class="c-race">{{ race.name }}</div>
-  <div class="c-where">{{ race.place }} · {{ race.dateLabel }}</div>
+  <div class="x-only"><div class="c-race">{{ race.name }}</div>
+  <div class="c-where">{{ race.place }} · {{ race.dateLabel }}</div></div>
   <h2 class="c-head c-head-s">Results</h2>
   <table class="res">
     <thead><tr><th></th><th>Runner</th><th>Loops</th><th>Miles</th></tr></thead>
@@ -59,3 +62,4 @@ race:
   {% include "card-foot.njk" %}
 </div></section>
 {% set shareId = "results" %}{% set shareName = race.slug + "-results" %}{% include "share.njk" %}
+<footer class="page-foot"><img src="/assets/b-mark.svg" alt="">backyards.run · Results from {{ race.timer }}</footer>

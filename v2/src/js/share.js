@@ -5,6 +5,7 @@
 		const holder = document.createElement("div");
 		holder.style.cssText = `position:fixed;left:-${W * 2}px;top:0;width:${W}px;`;
 		const clone = card.cloneNode(true);
+		clone.classList.add("export");
 		clone.style.width = W + "px";
 		holder.appendChild(clone);
 		document.body.appendChild(holder);
