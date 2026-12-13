@@ -6,8 +6,7 @@ description: "Backyard ultra results for Big's, Sydney and more. Who won, where 
 ---
 {% set races = collections.race | raceList(raceData) %}
 {% set latest = races[0] %}
-{% set lt = latest.r.pacing.top.slice(0, 24) %}{% set lavg = (lt | sum) / lt.length %}
-{% set ns = races | homeStats %}
+{% set hs = races | homeStats %}
 
 <div class="hero">
   <img class="hero-img" src="/assets/hero-dawn.webp" srcset="/assets/hero-dawn.webp 800w, /assets/hero-dawn-964.webp 964w" sizes="100vw" alt="Runners waiting in the start corral at dawn" width="800" height="1200" fetchpriority="high">
@@ -22,53 +21,38 @@ description: "Backyard ultra results for Big's, Sydney and more. Who won, where 
   </div>
 </div>
 
-{# Three doors: swipe on phones, side by side on desktop #}
-<div class="doors">
-  <a class="door" href="{{ latest.url }}">
-    <div class="d-kick">Latest · {{ latest.race.dateLabel }}</div>
-    <h2 class="d-h">{{ latest.race.name }}</h2>
-    <div class="latest-bars">{% for p in latest.r.top.slice(0, 5) %}<div class="lb {{ p.role }}{% if latest.r.assist and p.place == latest.r.assist.place %} assist{% endif %}"><span>{{ p.name }}</span><i style="width:{{ p.loops / latest.r.maxLoops * 100 }}%"></i><b>{{ p.loops }}</b></div>{% endfor %}</div>
-    <div class="d-go">See the full race</div>
-  </a>
-  <a class="door" href="#pace">
-    <div class="d-kick">Pacing</div>
-    <div class="d-big">{{ lavg | clock }}<small> a loop</small></div>
-    <p class="d-p">Top 5 over the first 24 loops at {{ latest.race.name | replace(" Backyard Ultra", "") }}</p>
-    <div class="d-go">Every race</div>
-  </a>
-  <a class="door" href="#races">
-    <div class="d-kick">Races</div>
-    <div class="d-big">{{ races.length }}<small> races · {{ ns.n }} runners</small></div>
-    <div class="d-go">All races</div>
-  </a>
+<div class="h-col">
+{# Latest race #}
+<a class="latest" href="{{ latest.url }}">
+  <div class="latest-kick">Latest · {{ latest.race.dateLabel }}</div>
+  <h2 class="latest-name">{{ latest.race.name }}</h2>
+  <p class="latest-sub">{{ latest.r.winner.name }} wins with {{ latest.r.winner.loops }} loops.{% if latest.r.lastWoman %} {{ latest.r.lastWoman.name }} was last woman standing with {{ latest.r.lastWoman.loops }}.{% endif %}</p>
+  <div class="latest-bars">{% for p in latest.r.top.slice(0, 5) %}<div class="lb {{ p.role }}{% if latest.r.assist and p.place == latest.r.assist.place %} assist{% endif %}"><span>{{ p.name }}</span><i style="width:{{ p.loops / latest.r.maxLoops * 100 }}%"></i><b>{{ p.loops }}</b></div>{% endfor %}</div>
+  <div class="latest-go">See the full race</div>
+</a>
+
+{# Races: newest six by year. The rest are one search away, and on /races once it exists. #}
+<section class="races" id="races">
+  <h2 class="sec-h-plain">Races</h2>
+  {% for g in hs.years %}
+  <h3 class="yr">{{ g.year }}</h3>
+  <ul class="race-list">{% for x in g.races %}
+    <li><a href="{{ x.url }}"><span class="rl-name">{{ x.race.name }}</span><span class="rl-where">{{ x.race.place }} · {{ x.race.dateLabel }}</span><span class="rl-win">{{ x.r.winner.name }}, {{ x.r.winner.loops }} loops · {{ x.r.runners.length }} runners</span></a></li>
+  {% endfor %}</ul>
+  {% endfor %}
+  {% if hs.more %}<a class="more-link" href="/races/">All {{ races.length }} races</a>{% endif %}
+</section>
+
+{# What pace? One answer, then the fastest races #}
+<section class="pace-q" id="pace">
+  <h2 class="sec-h-plain">What pace for a backyard ultra?</h2>
+  <p class="home-sub">The top 5 usually run {{ hs.lo }} to {{ hs.hi }} minutes a loop for the first 24 loops.</p>
+  <ul class="pq-list">{% for p in hs.pace %}
+    <li><a href="{{ p.x.url }}#pace"><span class="rl-name">{{ p.x.race.name }}</span><b>{{ p.avg | clock }} a loop</b><em>{{ p.km | clock }}/km · {{ p.mi | clock }}/mi</em></a></li>
+  {% endfor %}</ul>
+  {% if hs.paceMore %}<a class="more-link" href="/races/">Pace at all {{ races.length }} races</a>{% endif %}
+</section>
 </div>
-
-{# Every race as a tile #}
-<section class="h-sec" id="races">
-  <h2 class="h-h">Races</h2>
-  <ul class="tiles">{% for x in races %}
-    <li><a class="tile" href="{{ x.url }}">
-      <span class="t-date">{{ x.race.dateLabel }} {{ x.race.year }}</span>
-      <span class="t-name">{{ x.race.name }}</span>
-      <span class="t-where">{{ x.race.place }} · {{ x.r.runners.length }} runners</span>
-      <span class="t-bar"><i style="width:{{ x.r.winner.loops / ns.max * 100 }}%"></i></span>
-      <span class="t-win">{{ x.r.winner.name }} <b>{{ x.r.winner.loops }}</b></span>
-    </a></li>
-  {% endfor %}</ul>
-</section>
-
-{# What pace? Answered from our own races #}
-<section class="h-sec" id="pace">
-  <h2 class="h-h">What pace for a backyard ultra?</h2>
-  <p class="h-p">What the top 5 ran over the first 24 loops</p>
-  <ul class="tiles">{% for x in races %}{% set t = x.r.pacing.top.slice(0, 24) %}{% set avg = (t | sum) / t.length %}
-    <li><a class="tile" href="{{ x.url }}#pace">
-      <span class="t-name">{{ x.race.name }}</span>
-      <span class="t-big">{{ avg | clock }} <small>a loop</small></span>
-      <span class="t-where">{{ (avg / x.race.loopKm) | clock }}/km · {{ (avg / (x.race.loopKm / 1.609344)) | clock }}/mi</span>
-    </a></li>
-  {% endfor %}</ul>
-</section>
 
 {# About: Ben's why. Links to Work with Ben once that page exists. #}
 <section class="about-band"><div class="ab-in">
