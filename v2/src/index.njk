@@ -1,0 +1,38 @@
+---
+layout: base.njk
+permalink: /
+title: "Backyard Ultra Results, Loop by Loop | backyards.run"
+description: "Backyard ultra results for Big's, Sydney and more. Who won, where people DNFed, and how the top runners paced."
+---
+{% set races = collections.race | raceList(raceData) %}
+{% set latest = races[0] %}
+<div class="home-top">
+  <h1 class="mast-h1">Backyard ultra results, loop by loop</h1>
+  <p class="home-sub">Who won, where people DNFed, and how the top runners paced.</p>
+</div>
+
+{# Latest race #}
+<a class="latest" href="{{ latest.url }}">
+  <div class="latest-kick">Latest · {{ latest.race.dateLabel }}</div>
+  <h2 class="latest-name">{{ latest.race.name }}</h2>
+  <p class="latest-sub">{{ latest.r.winner.name }} wins with {{ latest.r.winner.loops }} loops.{% if latest.r.lastWoman %} {{ latest.r.lastWoman.name }} was last woman standing with {{ latest.r.lastWoman.loops }}.{% endif %}</p>
+  <div class="latest-bars">{% for p in latest.r.top.slice(0, 5) %}<div class="lb {{ p.role }}{% if latest.r.assist and p.place == latest.r.assist.place %} assist{% endif %}"><span>{{ p.name }}</span><i style="width:{{ p.loops / latest.r.maxLoops * 100 }}%"></i><b>{{ p.loops }}</b></div>{% endfor %}</div>
+  <div class="latest-go">See the full race</div>
+</a>
+
+{# Every race #}
+<section class="races" id="races">
+  <h2 class="sec-h-plain">Races</h2>
+  <ul class="race-list">{% for x in races %}
+    <li><a href="{{ x.url }}"><span class="rl-name">{{ x.race.name }}</span><span class="rl-where">{{ x.race.place }} · {{ x.race.dateLabel }}</span><span class="rl-win">{{ x.r.winner.name }}, {{ x.r.winner.loops }} loops · {{ x.r.runners.length }} runners</span></a></li>
+  {% endfor %}</ul>
+</section>
+
+{# What pace? Answered from our own races #}
+<section class="pace-q">
+  <h2 class="sec-h-plain">What pace for a backyard ultra?</h2>
+  <p class="home-sub">Here's what the top 5 ran over the first 24 loops.</p>
+  <ul class="pq-list">{% for x in races %}{% set t = x.r.pacing.top.slice(0, 24) %}{% set avg = (t | sum) / t.length %}
+    <li><a href="{{ x.url }}#pace"><span class="rl-name">{{ x.race.name }}</span><b>{{ avg | clock }} a loop</b><em>{{ (avg / x.race.loopKm) | clock }}/km · {{ (avg / (x.race.loopKm / 1.609344)) | clock }}/mi</em></a></li>
+  {% endfor %}</ul>
+</section>

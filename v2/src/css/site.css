@@ -349,3 +349,33 @@ main > .card, .fight, .all { margin-top: 64px; }
 .page-foot p + p { margin-top: 6px; }
 .tag-me { font-size: 14px; color: var(--ink); }
 .tag-me a { color: var(--ink); font-weight: 600; }
+/* Header nav */
+.top { display: flex; align-items: center; justify-content: space-between; padding-right: 26px; }
+.nav a { font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
+/* Home */
+.home-top { max-width: 540px; margin: 0 auto; padding: 24px 26px 0; }
+.home-sub { font-size: 16px; line-height: 1.4; margin-top: 10px; color: #3A3732; }
+.latest { display: block; max-width: 540px; margin: 32px auto 0; padding: 28px 26px; background: var(--ink); color: var(--paper); text-decoration: none; }
+@media (min-width: 541px) { .latest { border-radius: 4px; } }
+.latest-kick { font-size: 12px; font-weight: 700; color: var(--accent-soft); }
+.latest-name { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-top: 8px; line-height: 1.1; }
+.latest-sub { font-size: 15px; line-height: 1.4; margin-top: 10px; color: #D9D5CC; }
+.latest-bars { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.lb { display: grid; grid-template-columns: 120px 1fr 34px; align-items: center; gap: 10px; font-size: 13px; color: #D9D5CC; }
+.lb span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb i { display: block; height: 8px; background: #4A4740; }
+.lb.winner i { background: var(--accent); }
+.lb.winner span, .lb.winner b { color: #fff; font-weight: 700; }
+.lb.assist i { background: #8A8478; }
+.lb.lastWoman i { background: #6F8CA6; }
+.lb b { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+.latest-go { margin-top: 22px; font-size: 14px; font-weight: 700; color: #fff; }
+.latest-go::after { content: " →"; }
+.races, .pace-q { max-width: 540px; margin: 64px auto 0; padding: 0 26px; }
+.race-list, .pq-list { list-style: none; padding: 0; margin-top: 16px; }
+.race-list li, .pq-list li { border-top: 1px solid var(--line); }
+.race-list a, .pq-list a { display: grid; gap: 2px; padding: 14px 0; color: var(--ink); text-decoration: none; }
+.rl-name { font-size: 16px; font-weight: 700; }
+.rl-where, .rl-win { font-size: 13px; color: var(--quiet); }
+.pq-list b { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.pq-list em { font-style: normal; font-size: 13px; color: var(--quiet); font-variant-numeric: tabular-nums; }
