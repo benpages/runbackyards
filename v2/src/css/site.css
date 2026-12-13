@@ -1,0 +1,63 @@
+/* backyards.run v2. Phone first. Every card is a 4:5 post. */
+:root { --paper: #F3F0E8; --page: #E7E2D7; --ink: #151515; --quiet: #6B665C; --line: #D8D2C4; --bar: #C9C3B6; --accent: #D9481F; --accent-soft: #EDB59F; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--ink); font-family: Inter, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.top { padding: 14px 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none; }
+.brand img { border-radius: 7px; }
+main { max-width: 540px; margin: 0 auto; padding: 0 0 48px; }
+
+/* The card. All sizes are in --u: 1 unit = 1 pixel of the 1080 wide post. */
+.card { container-type: inline-size; margin: 0 auto; }
+.c { --u: calc(100cqw / 1080); aspect-ratio: 4 / 5; background: var(--paper); padding: calc(var(--u) * 72) calc(var(--u) * 72) calc(var(--u) * 56); display: flex; flex-direction: column; overflow: hidden; }
+.card-auto .c { aspect-ratio: auto; min-height: calc(100cqw * 1.25); }
+.c-race { font-size: calc(var(--u) * 34); font-weight: 700; }
+.c-where { font-size: calc(var(--u) * 28); color: var(--quiet); margin-top: calc(var(--u) * 8); }
+.c-head { font-size: calc(var(--u) * 84); line-height: 1.02; text-wrap: balance; letter-spacing: -0.02em; font-weight: 800; margin-top: calc(var(--u) * 44); }
+.c-head-s { font-size: calc(var(--u) * 64); }
+.c-sub { font-size: calc(var(--u) * 34); line-height: 1.3; margin-top: calc(var(--u) * 18); }
+.c-foot { display: flex; align-items: center; gap: calc(var(--u) * 18); font-size: calc(var(--u) * 26); margin-top: auto; padding-top: calc(var(--u) * 24); }
+.c-foot img { width: calc(var(--u) * 56); height: calc(var(--u) * 56); border-radius: calc(var(--u) * 12); }
+.c-foot span { margin-left: auto; color: var(--quiet); }
+
+/* Result bars */
+.bars { position: relative; margin-top: calc(var(--u) * 72); }
+.bars-grid { position: absolute; left: calc(var(--u) * 330); right: calc(var(--u) * 40); top: calc(var(--u) * -40); bottom: 0; pointer-events: none; }
+.bars-grid span { position: absolute; top: 0; bottom: 0; border-left: calc(var(--u) * 2) dashed var(--line); padding-left: calc(var(--u) * 6); font-size: calc(var(--u) * 20); color: #8A8478; white-space: nowrap; }
+.bar-row { display: grid; grid-template-columns: calc(var(--u) * 330) 1fr; align-items: center; height: calc(var(--u) * 42); position: relative; }
+.bar-name { font-size: calc(var(--u) * 25); white-space: nowrap; }
+.bar-track { position: relative; height: 100%; margin-right: calc(var(--u) * 40); }
+.bar { position: absolute; left: 0; top: calc(var(--u) * 9); height: calc(var(--u) * 24); background: var(--bar); border-radius: 0 calc(var(--u) * 3) calc(var(--u) * 3) 0; }
+.bar em { position: absolute; right: calc(var(--u) * 12); top: 0; line-height: calc(var(--u) * 24); font-size: calc(var(--u) * 18); font-weight: 700; font-style: normal; color: #fff; white-space: nowrap; }
+.bar-n { position: absolute; top: calc(var(--u) * 7); margin-left: calc(var(--u) * 10); font-size: calc(var(--u) * 22); color: var(--quiet); }
+.winner .bar-name, .lastWoman .bar-name { font-weight: 700; }
+.winner .bar { background: var(--accent); }
+.winner .bar-n { color: var(--accent); font-weight: 700; }
+.lastWoman .bar { background: var(--accent-soft); }
+.lastWoman .bar-n { color: #B8401C; font-weight: 700; }
+
+/* When they stopped: one row per day, one cell per loop */
+.days { margin-top: calc(var(--u) * 64); display: flex; flex-direction: column; gap: calc(var(--u) * 46); }
+.day { display: grid; grid-template-columns: calc(var(--u) * 110) 1fr; row-gap: calc(var(--u) * 10); align-items: center; }
+.day-label { font-size: calc(var(--u) * 26); font-weight: 700; }
+.day-cells { display: grid; grid-template-columns: repeat(24, 1fr); gap: calc(var(--u) * 5); }
+.day-cells i { display: block; height: calc(var(--u) * 34); background: var(--bar); border-radius: calc(var(--u) * 3); }
+.day-cells i.hit { background: var(--ink); }
+.day-cells i.win { background: var(--accent); }
+.day-cells i.off { background: none; }
+.day-names { grid-column: 2; display: flex; flex-wrap: wrap; gap: calc(var(--u) * 4) calc(var(--u) * 22); font-size: calc(var(--u) * 22); }
+.day-names .none { color: var(--quiet); }
+.day-names .won b { color: var(--accent); }
+
+/* Results table */
+.res { width: 100%; border-collapse: collapse; margin-top: calc(var(--u) * 40); font-size: calc(var(--u) * 27); }
+.res th { text-align: left; font-weight: 500; color: var(--quiet); font-size: calc(var(--u) * 22); padding-bottom: calc(var(--u) * 10); }
+.res td { padding: calc(var(--u) * 10) 0; border-top: calc(var(--u) * 2) solid var(--line); }
+.res td:first-child { width: calc(var(--u) * 60); color: var(--quiet); }
+.res th:nth-child(n+3), .res td:nth-child(n+3) { text-align: right; width: calc(var(--u) * 140); }
+.res tr.winner td { font-weight: 700; color: var(--accent); }
+.res tr.lastWoman td { font-weight: 700; }
+
+/* Share */
+.share { display: flex; justify-content: flex-end; padding: 10px 16px 28px; }
+.share button { font: 600 15px Inter, sans-serif; color: var(--ink); background: none; border: 1.5px solid var(--ink); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
