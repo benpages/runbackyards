@@ -340,3 +340,8 @@ main > .card, .fight, .all { margin-top: 64px; }
 .years h2 { width: 100%; }
 .years a { color: var(--ink); font-weight: 600; }
 .page-foot { margin-top: 48px; padding: 16px 26px 40px; font-size: 12px; }
+/* The two runner cards are one dark band: the people. A hairline splits them. */
+.fights { margin-top: 64px; background: var(--ink); }
+.fights .fight { margin-top: 0; }
+.fights .fight + .fight .c { border-top: 1px solid #34322E; }
+.fights .fight .c { padding-top: 40px; padding-bottom: 40px; }

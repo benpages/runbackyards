@@ -38,8 +38,10 @@ layout: base.njk
 
 {% endif %}
 
+<div class="fights">
 {% set t = r.tapeWinner %}{% set tid = "fight-winner" %}{% set tkind = "winner" %}{% set tlabel = "Last man standing" %}{% include "fight-card.njk" %}
 {% if r.tapeWoman %}{% set t = r.tapeWoman %}{% set tid = "fight-woman" %}{% set tkind = "woman" %}{% set tlabel = "Last woman standing" %}{% include "fight-card.njk" %}{% endif %}
+</div>
 
 {# DNFs loop by loop: one column per loop, the biggest ones named #}
 <section class="card" id="stops"><div class="c">
