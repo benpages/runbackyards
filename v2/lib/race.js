@@ -1,5 +1,5 @@
 // "47:35" from seconds.
-const clock = (t) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
+const clock = (t) => { t = Math.round(t); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
 
 // Fight card stats for one runner. Loops are timed in seconds; the clock gives 3600 per loop.
 function tape(r, info = {}) {
@@ -95,7 +95,42 @@ function raceCards(data, race) {
 	});
 	const pacing = { top: topAvg, runners: runners.map((r) => ({ name: r.name, place: r.place, laps: r.laps || [] })) };
 
+	// Distance in the race's own unit (km for most of the world, miles in the US).
+	const unit = race.units || "mi";
+	const dist = (loops) => (unit === "km" ? loops * race.loopKm : miles(loops));
+
+	// Stops per loop, for the whole race, and the five loops with the most stops.
+	const hist = Array.from({ length: winner.loops }, (_, i) => ({ loop: i + 1, n: (byLoop[i + 1] || []).length }));
+	const histMax = Math.max(5, ...hist.map((h) => h.n));
+	const topStops = hist.filter((h) => h.n > 1).sort((a, b) => b.n - a.n || a.loop - b.loop).slice(0, 5).map((h) => ({ ...h, dist: dist(h.loop) }));
+	const labelSet = new Set(topStops.slice(0, 3).map((h) => h.loop));
+	const topSet = new Set(topStops.map((h) => h.loop));
+
+	// Pacing: open on the runner who came out hottest against the top 5 over the first 6 loops.
+	const first6 = (laps) => laps.slice(0, 6).reduce((a, b) => a + b, 0) / Math.min(6, laps.length);
+	const topFirst6 = first6(topAvg);
+	const hot = runners.slice(5).filter((r) => (r.laps || []).length >= Math.min(24, Math.floor(winner.loops / 2))).sort((a, b) => first6(a.laps) - first6(b.laps))[0];
+
+	const facts = {
+		runners: runners.length,
+		firstLoop: race.firstLoop,
+		loopKm: race.loopKm,
+		loopMi: loopMi,
+		loopsRun: runners.reduce((a, r) => a + r.loops, 0),
+		timer: race.timer,
+	};
+
 	return {
+		unit,
+		dist,
+		hist,
+		histMax,
+		topStops,
+		topSet,
+		labelSet,
+		hot: hot ? hot.name : runners[0].name,
+		facts,
+		top: runners.slice(0, 15).map((r) => ({ ...r, d: dist(r.loops), role: r === winner ? "winner" : r === lastWoman ? "lastWoman" : r === assist ? "assist" : "" })),
 		slug,
 		busyLoops,
 		lastTwo,
