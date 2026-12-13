@@ -42,7 +42,8 @@ function raceCards(data, race) {
 
 	const winner = runners[0];
 	const assist = runners[1] && runners[1].loops === winner.loops - 1 ? runners[1] : null;
-	const lastWoman = runners.find((r) => r.sex === "F") || null;
+	// Some timers publish no gender. Then the race page names the last woman standing in front matter (lastWoman: "Name").
+	const lastWoman = runners.find((r) => r.sex === "F") || (race && race.lastWoman && runners.find((r) => r.name === race.lastWoman)) || null;
 
 	// Everyone but the winner stopped. "loops" is loops completed.
 	const stops = runners.filter((r) => r !== winner);
