@@ -1,14 +1,14 @@
 ---
 layout: base.njk
 permalink: /
-title: "Backyard Ultra Results, Loop by Loop | backyards.run"
+title: "Backyard Ultra Results Loop by Loop | backyards.run"
 description: "Backyard ultra results for Big's, Sydney and more. Who won, where people DNFed, and how the top runners paced."
 ---
 {% set races = collections.race | raceList(raceData) %}
 {% set latest = races[0] %}
 <div class="home-top">
-  <h1 class="mast-h1">Backyard ultra results, loop by loop</h1>
-  <p class="home-sub">Who won, where people DNFed, and how the top runners paced.</p>
+  <h1 class="mast-h1">Backyard ultra results loop by loop</h1>
+  <p class="home-sub">Every loop of every race in plain words</p>
 </div>
 
 {# Latest race #}
@@ -35,4 +35,11 @@ description: "Backyard ultra results for Big's, Sydney and more. Who won, where 
   <ul class="pq-list">{% for x in races %}{% set t = x.r.pacing.top.slice(0, 24) %}{% set avg = (t | sum) / t.length %}
     <li><a href="{{ x.url }}#pace"><span class="rl-name">{{ x.race.name }}</span><b>{{ avg | clock }} a loop</b><em>{{ (avg / x.race.loopKm) | clock }}/km · {{ (avg / (x.race.loopKm / 1.609344)) | clock }}/mi</em></a></li>
   {% endfor %}</ul>
+</section>
+
+{# About: Ben's why. Links to Work with Ben once that page exists. #}
+<section class="about">
+  <img class="about-photo" src="/assets/ben.webp" alt="Ben" width="240" height="240">
+  <p>I crew and hang out at backyards. This sport is growing fast and I want more people to understand it, run it better and feel part of it.</p>
+  <p class="about-sign">Ben</p>
 </section>

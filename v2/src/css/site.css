@@ -379,3 +379,19 @@ main > .card, .fight, .all { margin-top: 64px; }
 .rl-where, .rl-win { font-size: 13px; color: var(--quiet); }
 .pq-list b { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin-top: 4px; }
 .pq-list em { font-style: normal; font-size: 13px; color: var(--quiet); font-variant-numeric: tabular-nums; }
+/* Latest race: light, like every non-people block */
+.latest { background: none; color: var(--ink); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); margin: 32px 26px 0; padding: 20px 0 22px; }
+@media (min-width: 593px) { .latest { margin: 32px auto 0; } }
+.latest-kick { color: var(--accent); }
+.latest-sub { color: #3A3732; }
+.lb { color: var(--ink); }
+.lb i { background: #CFCAC0; height: 10px; }
+.lb.winner span, .lb.winner b { color: var(--ink); }
+.lb.lastWoman i { background: #6F8CA6; }
+.latest-go { color: var(--ink); }
+/* About band */
+.about { max-width: 540px; margin: 64px auto 0; padding: 0 26px; }
+.about-photo { width: 64px; height: 64px; border-radius: 50%; background: #DCD7CC; }
+.about p { font-size: 17px; line-height: 1.45; margin-top: 16px; }
+.about .about-sign { font-weight: 700; margin-top: 10px; }
+.about-photo { object-fit: cover; display: block; }
