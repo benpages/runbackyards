@@ -43,7 +43,7 @@ navLabel: "Pacing Strategy"
 			</div>
 		</div>
 		<div class="pa-methodology" id="pa-methodology">
-			<strong>Methodology.</strong> Each athlete's lap times were cleaned with IQR filtering, removing sleep sprints and anomalous slow laps. The per-athlete median was then computed individually. The ideal pace window is the interquartile range across the individual medians of the top-five finishers from all six races, loaded live from race results on page load.
+			<strong>Methodology.</strong> Each athlete's lap times were cleaned with IQR filtering, removing sleep sprints and anomalous slow laps. The per-athlete median was then computed individually. The ideal pace window is the interquartile range across the individual medians of the top-five finishers from all six races.
 		</div>
 	</div>
 
@@ -85,10 +85,13 @@ navLabel: "Pacing Strategy"
 				</div>
 				<div class="pa-bar-range">50:06 &ndash; 52:39 <span class="pa-bar-range-med">med 51:24</span></div>
 			</div>
-			<div class="pa-course-row" id="pa-course-sydney">
+			<div class="pa-course-row">
 				<div class="pa-course-label">Sydney 2026<span class="pa-course-date">Apr 2026 &middot; Australia</span></div>
-				<div class="pa-bar-track"></div>
-				<div class="pa-bar-range" style="color:#bbb">Loading&hellip;</div>
+				<div class="pa-bar-track">
+					<div class="pa-bar-fill" style="left:26.0%;width:30.7%"></div>
+					<div class="pa-bar-median" style="left:40.0%"></div>
+				</div>
+				<div class="pa-bar-range">46:23 &ndash; 50:22 <span class="pa-bar-range-med">med 48:12</span></div>
 			</div>
 			<div class="pa-course-row">
 				<div class="pa-course-label">Legends 2026<span class="pa-course-date">Apr 2026 &middot; Belgium</span></div>
@@ -99,7 +102,7 @@ navLabel: "Pacing Strategy"
 				<div class="pa-bar-range">44:52 &ndash; 49:38 <span class="pa-bar-range-med">med 47:37</span></div>
 			</div>
 		</div>
-		<p class="section-note">Each bar shows the Q1 to Q3 pace range across the top-five finishers for that race. The vertical line marks the median. All bars are plotted on a shared scale from 43:00 to 56:00 so courses are directly comparable. Sydney 2026 data loads live from race results.</p>
+		<p class="section-note">Each bar shows the Q1 to Q3 pace range across the top-five finishers for that race. The vertical line marks the median. All bars are plotted on a shared scale from 43:00 to 56:00 so courses are directly comparable.</p>
 	</div>
 
 	<div class="page-section">
@@ -266,6 +269,7 @@ navLabel: "Pacing Strategy"
 			{
 				id: "gore",
 				name: "Phil Gore",
+				fileName: "Gore Phil",
 				initials: "PG",
 				rank: "1",
 				races: [
@@ -284,8 +288,7 @@ navLabel: "Pacing Strategy"
 						startHour: 7,
 						nightStart: 19,
 						nightEnd: 7,
-						loopNote: "Day loop · Night loop (7pm–7am)",
-						storedName: "Gore Phil"
+						loopNote: "Day loop · Night loop (7pm–7am)"
 					}, {
 						label: "Big's 2025",
 						loops: 114,
@@ -297,19 +300,12 @@ navLabel: "Pacing Strategy"
 							pace: "7:00/km"
 						},
 						api: {
-							id: "Bigs_2025",
-							eventId: "364272",
-							host: "my2",
-							apiKey: "e35ba6322adb153e157d76e69096f692",
-							listname: "Result Lists|Lap Details",
-							page: "results",
-							startHour: 7,
-							extraParams: "&contest=0&r=all&l=0"
+							dataUrl: "/races/bigs-2025/laps.json",
+							startHour: 7
 						},
 						nightStart: 19,
 						nightEnd: 7,
-						loopNote: "Day loop: trail · Night loop: road (7pm–7am)",
-						storedName: "Gore Phil"
+						loopNote: "Day loop: trail · Night loop: road (7pm–7am)"
 					}, {
 						label: "Big's 2023",
 						loops: 100,
@@ -325,13 +321,13 @@ navLabel: "Pacing Strategy"
 						startHour: 7,
 						nightStart: 19,
 						nightEnd: 7,
-						loopNote: "Day loop: trail · Night loop: road (7pm–7am)",
-						storedName: "Gore Phil"
+						loopNote: "Day loop: trail · Night loop: road (7pm–7am)"
 					}
 				]
 			}, {
 				id: "wrobel",
 				name: "Łukasz Wróbel",
+				fileName: "Wróbel Łukasz",
 				initials: "ŁW",
 				rank: "3",
 				races: [
@@ -350,8 +346,7 @@ navLabel: "Pacing Strategy"
 						startHour: 10,
 						nightStart: 19,
 						nightEnd: 7,
-						loopNote: "Day loop: technical trail · Night loop: flat road (7pm–7am)",
-						storedName: "Wróbel Łukasz"
+						loopNote: "Day loop: technical trail · Night loop: flat road (7pm–7am)"
 					}, {
 						label: "Legends 2026",
 						loops: 114,
@@ -367,13 +362,13 @@ navLabel: "Pacing Strategy"
 						startHour: 10,
 						nightStart: 19,
 						nightEnd: 7,
-						loopNote: "Day loop: technical trail · Night loop: flat road (7pm–7am)",
-						storedName: "Wróbel Łukasz"
+						loopNote: "Day loop: technical trail · Night loop: flat road (7pm–7am)"
 					}
 				]
 			}, {
 				id: "steyaert",
 				name: "Ivo Steyaert",
+				fileName: "Steyaert Ivo",
 				initials: "IS",
 				rank: "7",
 				races: [
@@ -388,48 +383,18 @@ navLabel: "Pacing Strategy"
 							pace: null
 						},
 						api: {
-							id: "Bigs_2025",
-							eventId: "364272",
-							host: "my2",
-							apiKey: "e35ba6322adb153e157d76e69096f692",
-							listname: "Result Lists|Lap Details",
-							page: "results",
-							startHour: 7,
-							extraParams: "&contest=0&r=all&l=0"
+							dataUrl: "/races/bigs-2025/laps.json",
+							startHour: 7
 						},
 						nightStart: 19,
 						nightEnd: 7,
-						loopNote: "Day loop: trail · Night loop: road (7pm–7am)",
-						storedName: "Steyaert Ivo"
-					}, {
-						label: "Legends 2026",
-						loops: 84,
-						stat: {
-							median: null,
-							q1: null,
-							q3: null,
-							cs: null,
-							pace: null
-						},
-						api: {
-							id: "Legends_2026",
-							eventId: "387219",
-							host: "my1",
-							apiKey: "a15c39a3af787ed11ce45bff82407380",
-							listname: "Result Lists|Lap Details",
-							page: "details0",
-							startHour: 10,
-							extraParams: "&r=all&l=0"
-						},
-						nightStart: 19,
-						nightEnd: 7,
-						loopNote: "Day loop: technical trail · Night loop: flat road (7pm–7am)",
-						storedName: "Steyaert Ivo"
+						loopNote: "Day loop: trail · Night loop: road (7pm–7am)"
 					}
 				]
 			}, {
 				id: "noll",
 				name: "Jon Noll",
+				fileName: "Noll Jon",
 				initials: "JN",
 				rank: "9",
 				races: [
@@ -444,24 +409,18 @@ navLabel: "Pacing Strategy"
 							pace: "8:14/km"
 						},
 						api: {
-							id: "Bigs_2025",
-							eventId: "364272",
-							host: "my2",
-							apiKey: "e35ba6322adb153e157d76e69096f692",
-							listname: "Result Lists|Lap Details",
-							page: "results",
-							startHour: 7,
-							extraParams: "&contest=0&r=all&l=0"
+							dataUrl: "/races/bigs-2025/laps.json",
+							startHour: 7
 						},
 						nightStart: 19,
 						nightEnd: 7,
-						loopNote: "Day loop: trail · Night loop: road (7pm–7am)",
-						storedName: "Noll Jon"
+						loopNote: "Day loop: trail · Night loop: road (7pm–7am)"
 					}
 				]
 			}, {
 				id: "lewis",
 				name: "Harvey Lewis",
+				fileName: "Lewis Harvey",
 				initials: "HL",
 				rank: "9",
 				races: [
@@ -476,19 +435,12 @@ navLabel: "Pacing Strategy"
 							pace: null
 						},
 						api: {
-							id: "Bigs_2025",
-							eventId: "364272",
-							host: "my2",
-							apiKey: "e35ba6322adb153e157d76e69096f692",
-							listname: "Result Lists|Lap Details",
-							page: "results",
-							startHour: 7,
-							extraParams: "&contest=0&r=all&l=0"
+							dataUrl: "/races/bigs-2025/laps.json",
+							startHour: 7
 						},
 						nightStart: 19,
 						nightEnd: 7,
-						loopNote: "Day loop: trail · Night loop: road (7pm–7am)",
-						storedName: "Lewis Harvey"
+						loopNote: "Day loop: trail · Night loop: road (7pm–7am)"
 					}, {
 						label: "G1M 2026",
 						loops: 58,
@@ -500,20 +452,15 @@ navLabel: "Pacing Strategy"
 							pace: "7:36/km"
 						},
 						api: {
-							id: "G1M_2026",
-							eventId: "390956",
-							host: "my4",
-							apiKey: "f545f563e8d28831fb09508cd63b1365",
-							listname: "Lists|Detail List",
-							page: "details1",
+							dataUrl: "/races/g1m-2026/laps.json",
 							startHour: 12
 						},
-						storedName: "Lewis Harvey"
 					}
 				]
 			}, {
 				id: "geerts",
 				name: "Merijn Geerts",
+				fileName: "Geerts Merijn",
 				initials: "MG",
 				rank: "11",
 				races: [
@@ -532,13 +479,13 @@ navLabel: "Pacing Strategy"
 						startHour: 7,
 						nightStart: 19,
 						nightEnd: 7,
-						loopNote: "Day loop: trail · Night loop: road (7pm–7am)",
-						storedName: "Geerts Merijn"
+						loopNote: "Day loop: trail · Night loop: road (7pm–7am)"
 					}
 				]
 			}, {
 				id: "kacprzak",
 				name: "Tim Kacprzak",
+				fileName: "Kacprzak Tim",
 				initials: "TK",
 				rank: "85",
 				races: [
@@ -553,20 +500,15 @@ navLabel: "Pacing Strategy"
 							pace: null
 						},
 						api: {
-							id: "Sydney_2026",
-							eventId: "392622",
-							host: "my2",
-							apiKey: "0a739b84b363738d6c6639ee30acd51e",
-							listname: "Laps",
-							page: "details1",
+							dataUrl: "/races/sydney-2026-apr/laps.json",
 							startHour: 8
 						},
-						storedName: "Kacprzak Tim"
 					}
 				]
 			}, {
 				id: "dowdle",
 				name: "Mark Dowdle",
+				fileName: "Dowdle Mark",
 				initials: "MD",
 				rank: "161",
 				races: [
@@ -581,15 +523,9 @@ navLabel: "Pacing Strategy"
 							pace: null
 						},
 						api: {
-							id: "G1M_2026",
-							eventId: "390956",
-							host: "my4",
-							apiKey: "f545f563e8d28831fb09508cd63b1365",
-							listname: "Lists|Detail List",
-							page: "details1",
+							dataUrl: "/races/g1m-2026/laps.json",
 							startHour: 12
 						},
-						storedName: "Dowdle Mark"
 					}
 				]
 			}
@@ -686,11 +622,6 @@ navLabel: "Pacing Strategy"
 			};
 		}
 
-		function buildUrl(api) {
-			var extra = api.extraParams || "";
-			return "https://" + api.host + ".raceresult.com/" + api.eventId + "/" + api.page + "/list?key=" + api.apiKey + "&listname=" + encodeURIComponent(api.listname) + "&page=" + api.page + extra;
-		}
-
 		function toLapMin(t) {
 			if (!t) 
 				return null;
@@ -704,25 +635,20 @@ navLabel: "Pacing Strategy"
 			return p[0] + p[1] / 60;
 		}
 
-		async function fetchAllRows(api) {
-			var key = api.id;
+		// Lap times come from our own race files, so a timer taking a results
+		// page down cannot break these charts.
+		async function fetchAthleteLaps(api, name) {
+			var key = api.dataUrl;
 			if (!raceCache[key]) {
-				var resp = await fetch(buildUrl(api));
+				var resp = await fetch(key);
 				if (!resp.ok) 
 					throw new Error("HTTP " + resp.status);
-				var json = await resp.json();
-				if (!json.data) 
-					throw new Error("no data");
-				raceCache[key] = BackyardCharts.parseRaceresultData(json.data, api);
+				raceCache[key] = await resp.json();
 			}
-			return raceCache[key];
-		}
-
-		async function fetchAthleteRows(api, storedName) {
-			var rows = await fetchAllRows(api);
-			return rows.filter(function (r) {
-				return r.athlete === storedName;
+			var runner = raceCache[key].runners.find(function (r) {
+				return r.n === name;
 			});
+			return runner ? runner.l.map(toLapMin) : [];
 		}
 
 		function renderChart(canvasEl, lapMins, medianMin, startHour, nightStart, nightEnd) {
@@ -1053,27 +979,11 @@ navLabel: "Pacing Strategy"
 			}
 
 			try {
-				var rows = await fetchAthleteRows(race.api, race.storedName);
+				var lapMins = await fetchAthleteLaps(race.api, athlete.fileName);
 				if (token !== loadToken) 
 					return; // stale — user moved on
-				if (!rows.length) 
+				if (!lapMins.length) 
 					throw new Error("athlete not found");
-				
-				var maxLap = Math
-					.max
-					.apply(null, rows.map(function (r) {
-						return parseInt(r.lap.replace(/\D/g, ""), 10);
-					}));
-				var lapMins = [];
-				for (var i = 1; i <= maxLap; i++) {
-					var row = rows.find(function (r) {
-						return parseInt(r.lap.replace(/\D/g, ""), 10) === i;
-					});
-					lapMins.push(
-						row
-						? toLapMin(row.finish_time)
-						: null);
-				}
 
 				// If no pre-computed Q1/Q3, derive from live laps
 				var q1Draw = q1m,
@@ -1114,179 +1024,6 @@ navLabel: "Pacing Strategy"
 					statusEl2.textContent = "Chart unavailable for this race.";
 				}
 			}
-
-		/* ── Shared helper: group rows by athlete, return sorted top-N ─────────── */
-		function topNByLaps(rows, n) {
-			var byAthlete = {};
-			rows.forEach(function (r) {
-				if (!byAthlete[r.athlete]) 
-					byAthlete[r.athlete] = {
-						total: 0,
-						laps: []
-					};
-				byAthlete[r.athlete].total = Math.max(byAthlete[r.athlete].total, r.total_laps);
-				var m = toLapMin(r.finish_time);
-				if (m != null) 
-					byAthlete[r.athlete]
-						.laps
-						.push(m);
-				}
-			);
-			return Object
-				.values(byAthlete)
-				.sort(function (a, b) {
-					return b.total - a.total;
-				})
-				.slice(0, n);
-		}
-
-		/* ── Sydney 2026 course bar (dynamic) ─────────────────────────────────── */
-		var SYD_API = {
-			id: "Sydney_2026",
-			eventId: "392622",
-			host: "my2",
-			apiKey: "0a739b84b363738d6c6639ee30acd51e",
-			listname: "Laps",
-			page: "details1"
-		};
-
-		(async function loadSydneyBar() {
-			var COURSE_MIN = 43,
-				COURSE_RANGE = 13;
-			function cPct(m) {
-				return Math.max(0, Math.min(100, (m - COURSE_MIN) / COURSE_RANGE * 100));
-			}
-			try {
-				var allRows = await fetchAllRows(SYD_API);
-				var top5 = topNByLaps(allRows, 5);
-				var pooled = [];
-				top5.forEach(function (a) {
-					pooled = pooled.concat(a.laps);
-				});
-				var stats = computeStats(pooled);
-				if (!stats) 
-					throw new Error("stats failed");
-				
-				var q1Pct = cPct(stats.q1).toFixed(1);
-				var wPct = (cPct(stats.q3) - cPct(stats.q1)).toFixed(1);
-				var medPct = cPct(stats.median).toFixed(1);
-
-				var rowEl = document.getElementById("pa-course-sydney");
-				if (!rowEl) 
-					return;
-				rowEl
-					.querySelector(".pa-bar-track")
-					.innerHTML = '<div class="pa-bar-fill" style="left:' + q1Pct + '%;width:' + wPct + '%"></div>' + '<div class="pa-bar-median" style="left:' + medPct + '%"></div>';
-				rowEl
-					.querySelector(".pa-bar-range")
-					.innerHTML = fmtMin(stats.q1) + ' &ndash; ' + fmtMin(stats.q3) + ' <span class="pa-bar-range-med">med ' + fmtMin(stats.median) + '</span>';
-				rowEl
-					.querySelector(".pa-bar-range")
-					.removeAttribute("style");
-			} catch (e) {
-				var rowEl2 = document.getElementById("pa-course-sydney");
-				if (rowEl2) 
-					rowEl2
-						.querySelector(".pa-bar-range")
-						.textContent = "Data unavailable";
-				}
-			})();
-
-		/* ── Pace window: dynamic recompute across all six races ───────────────── */
-		(async function computeAndRenderPaceWindow() {
-			var allMedians = [];
-
-			// All six race APIs — lap-detail format, r=all for full pulls
-			var LIVE_APIS = [
-				{
-					id: "Bigs_2023",
-					eventId: "266852",
-					host: "my2",
-					apiKey: "c32693b41c83792c4af8a8bcf61c4aa0",
-					listname: "Result Lists|Lap Details",
-					page: "F6E602",
-					extraParams: "&r=all&l=0"
-				}, {
-					id: "Legends_2025",
-					eventId: "337369",
-					host: "my2",
-					apiKey: "07708f8146716bea0992945f49ba2ead",
-					listname: "Online|Ronden Details",
-					page: "4A0932",
-					extraParams: "&r=all&l=0"
-				}, {
-					id: "Bigs_2025",
-					eventId: "364272",
-					host: "my2",
-					apiKey: "e35ba6322adb153e157d76e69096f692",
-					listname: "Result Lists|Lap Details",
-					page: "results",
-					extraParams: "&contest=0&r=all&l=0"
-				}, {
-					id: "Legends_2026",
-					eventId: "387219",
-					host: "my1",
-					apiKey: "a15c39a3af787ed11ce45bff82407380",
-					listname: "Result Lists|Lap Details",
-					page: "details0",
-					extraParams: "&r=all&l=0"
-				}, {
-					id: "G1M_2026",
-					eventId: "390956",
-					host: "my4",
-					apiKey: "f545f563e8d28831fb09508cd63b1365",
-					listname: "Lists|Detail List",
-					page: "details1"
-				},
-				SYD_API
-			];
-
-			await Promise.all(LIVE_APIS.map(async function (api) {
-				try {
-					var rows = await fetchAllRows(api);
-					topNByLaps(rows, 5).forEach(function (a) {
-						var s = computeStats(a.laps);
-						if (s) 
-							allMedians.push(s.median);
-						}
-					);
-				} catch (e) {}
-			}));
-
-			if (allMedians.length < 4) 
-				return;
-			
-			// IQR of the individual medians = the pace window
-			var sorted = allMedians
-				.slice()
-				.sort(function (a, b) {
-					return a - b;
-				});
-			function pct(arr, p) {
-				var i = p / 100 * (arr.length - 1);
-				var lo = Math.floor(i),
-					hi = Math.ceil(i);
-				return arr[lo] + (arr[hi] - arr[lo]) * (i - lo);
-			}
-			var winQ1 = pct(sorted, 25);
-			var winMed = pct(sorted, 50);
-			var winQ3 = pct(sorted, 75);
-
-			var winEl = document.getElementById("pa-stat-window");
-			var medEl = document.getElementById("pa-stat-median");
-			if (winEl) 
-				winEl.innerHTML = fmtMin(winQ1) + "&nbsp;&ndash;&nbsp;" + fmtMin(winQ3);
-			if (medEl) 
-				medEl.textContent = fmtMin(winMed);
-			
-			var proseWin = document.getElementById("pa-prose-window");
-			var proseMed = document.getElementById("pa-prose-median");
-			if (proseWin) 
-				proseWin.textContent = fmtMin(winQ1) + " and " + fmtMin(winQ3);
-			if (proseMed) 
-				proseMed.textContent = fmtMin(winMed);
-			}
-		)();
 
 	})();
 </script>
