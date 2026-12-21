@@ -535,20 +535,34 @@ main {
 }
 
 /* ── Footer ────────────────────────────────────────────────────────────── */
-footer {
-	text-align: center;
-	padding: 2.5rem 2rem 3rem;
-	font-size: 0.75rem;
-	color: var(--ink-3);
+/* Same footer as v2/src/css/site.css: change both. */
+.site-foot {
 	border-top: 1px solid var(--line);
+	padding: 28px 26px 48px;
 	background: var(--paper);
 }
-footer a {
-	color: var(--ink-2);
-	text-decoration: none;
+.sf-in {
+	max-width: 720px;
+	margin: 0 auto;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 24px;
 }
-footer a:hover {
-	color: var(--accent);
+.sf-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 20px;
+}
+.site-foot .brand-b {
+	font-size: 13px;
+	letter-spacing: 0;
+}
+.sf-nav a {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ink);
+	text-decoration: none;
 }
 
 /* ── Homepage ──────────────────────────────────────────────────────────────

@@ -346,8 +346,6 @@ main > .card, .fight, .all { margin-top: 64px; }
 .fights .fight .c { padding-top: 40px; padding-bottom: 40px; }
 .page-foot { display: block; }
 .page-foot p + p { margin-top: 6px; }
-.tag-me { font-size: 14px; color: var(--ink); }
-.tag-me a { color: var(--ink); font-weight: 600; }
 /* Home */
 .home-top { max-width: 540px; margin: 0 auto; padding: 24px 26px 0; }
 .home-sub { font-size: 16px; line-height: 1.4; margin-top: 10px; color: #3A3732; }
@@ -446,9 +444,7 @@ main > .card, .fight, .all { margin-top: 64px; }
 .site-foot { border-top: 1px solid var(--line); padding: 28px 26px 48px; }
 .home .site-foot { border-top: 0; }
 .sf-in { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-.sf-nav { display: flex; gap: 20px; }
 .sf-nav a { font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
-.site-foot .tag-me { flex-basis: 100%; }
 @media (min-width: 900px) {
   .hero { height: min(680px, 78vh); }
   .hero-copy { left: max(26px, calc((100% - 1080px) / 2 + 26px)); right: auto; width: min(560px, 60%); bottom: 48px; }
