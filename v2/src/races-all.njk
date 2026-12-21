@@ -3,7 +3,7 @@ layout: base.njk
 permalink: /races/
 title: "Backyard Ultra Results Loop by Loop | backyards.run"
 description: "Backyard ultra results for Big's, Go One More, Last Soul Ultra, Sydney and more. Who won, where people DNFed, and how the top runners paced."
-bodyClass: home
+bodyClass: home races-page
 ---
 {% set races = collections.race | raceList(raceData) %}
 {% set latest = races[0] %}
@@ -40,8 +40,10 @@ bodyClass: home
     <li><a href="{{ x.url }}"><span class="rl-name">{{ x.race.name }}</span><span class="rl-where">{{ x.race.place }} · {{ x.race.dateLabel }}</span><span class="rl-win">{{ x.r.winner.name }}, {{ x.r.winner.loops }} loops · {{ x.r.runners.length }} runners</span></a></li>
   {% endfor %}</ul>
   {% endfor %}
-  <a class="more-link" href="/records/">Backyard ultra records</a><br>
-  <a class="more-link" href="/learn/pacing-strategy/">What pace for a backyard ultra?</a>
+  <div class="yr">Records</div>
+  <ul class="race-list">
+    <li><a href="/records/"><span class="rl-name">Backyard ultra records</span><span class="rl-where">The most loops ever completed, men and women</span></a></li>
+  </ul>
 </section>
 </div>
 <script src="/js/hero.js" defer></script>

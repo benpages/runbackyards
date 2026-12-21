@@ -443,8 +443,9 @@ main > .card, .fight, .all { margin-top: 64px; }
 .ab-p { font-size: 18px; line-height: 1.45; margin-top: 6px; }
 .site-foot { border-top: 1px solid var(--line); padding: 28px 26px 48px; }
 .home .site-foot { border-top: 0; }
+.races-page .site-foot { border-top: 1px solid var(--line); margin-top: 88px; }
 .sf-in { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-.sf-nav a { font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.sf-nav a { font-size: 14px; font-weight: 500; color: var(--quiet); text-decoration: none; }
 @media (min-width: 900px) {
   .hero { height: min(680px, 78vh); }
   .hero-copy { left: max(26px, calc((100% - 1080px) / 2 + 26px)); right: auto; width: min(560px, 60%); bottom: 48px; }
@@ -474,6 +475,7 @@ main > .card, .fight, .all { margin-top: 64px; }
 .h-col .latest { max-width: none; margin: 32px 26px 0; }
 .h-col .races { max-width: none; }
 .yr { font-size: 13px; font-weight: 700; color: var(--quiet); margin-top: 20px; }
+.race-list + .yr { margin-top: 40px; }
 .yr + .race-list { margin-top: 8px; }
 .more-link { display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none; }
 .more-link::after { content: " →"; }
