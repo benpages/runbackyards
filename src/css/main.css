@@ -110,6 +110,9 @@ blockquote::before {
 	color: var(--ink);
 	flex-shrink: 0;
 }
+.brand img {
+	border-radius: 5px;
+}
 .brand-b {
 	font-size: 1.15rem;
 	font-weight: 700;
