@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title }}</title>
 {% if race %}{% set rm = raceData[race.slug] | raceCards(race) %}<meta name="description" content="{{ rm.meta }}">{% else %}<meta name="description" content="{{ description }}">{% endif %}
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+{% if image %}<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="https://backyards.run{{ page.url }}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ image }}">
+{% endif %}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,12 +25,12 @@ if (/^(www\.)?backyards\.run$/.test(location.hostname)) {
 }
 </script>
 </head>
-<body{% if page.url == "/" %} class="home"{% endif %}>
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
 {% include "nav.njk" %}
 <main>{{ content | safe }}</main>
 <footer class="site-foot"><div class="sf-in">
   <a href="/" class="brand"><img src="/assets/b-mark.svg" alt="" width="22" height="22">backyards.run</a>
-  <nav class="sf-nav"><a href="/races/">Races</a><a href="/learn/">Learn</a><a href="/#pace">Pacing</a><a href="/pace-tool/">Pace chart</a><a href="/backyard-ultra-finder/">Race finder</a><a href="/records/">Records</a><a href="/backyard-ultra-crew/">Hire a crew</a></nav>
+  <nav class="sf-nav"><a href="/races/">Races</a><a href="/learn/">Guides</a><a href="/races/#pace">Pacing</a><a href="/pace-tool/">Pace chart</a><a href="/backyard-ultra-finder/">Race finder</a><a href="/records/">Records</a><a href="/backyard-ultra-crew/">Get me on your crew</a></nav>
   <p class="tag-me">Sharing a screenshot? Tag <a href="https://www.instagram.com/benpages/" target="_blank" rel="noopener">@benpages</a></p>
 </div></footer>
 </body>
