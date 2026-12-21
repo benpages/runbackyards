@@ -2824,53 +2824,6 @@ p.first-detail {
 	}
 }
 
-/* ── Crew cards ────────────────────────────────────────────────────────── */
-.crew-grid {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 1.25rem;
-	margin-top: 2rem;
-}
-.crew-card {
-	background: var(--tint);
-	border: 1px solid var(--line);
-	border-radius: 10px;
-	overflow: hidden;
-}
-.crew-card-photo {
-	margin: 0;
-	aspect-ratio: 1 / 1;
-	background: var(--line);
-}
-.crew-card-photo img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	display: block;
-}
-.crew-card .crew-card-name {
-	font-family: var(--font-display);
-	font-weight: var(--display-weight);
-	font-size: calc(1.75rem * var(--display-scale));
-	line-height: 1;
-	color: var(--ink);
-	margin: 1.5rem 1.5rem 0.4rem;
-	letter-spacing: var(--display-tracking);
-}
-.crew-card .crew-card-role {
-	font-size: 0.65rem;
-	text-transform: uppercase;
-	letter-spacing: 0.1em;
-	color: var(--ink-3);
-	margin: 0 1.5rem 1rem;
-}
-.crew-card p:last-child {
-	font-size: 0.92rem;
-	line-height: 1.65;
-	color: var(--ink);
-	margin: 0 1.5rem 1.75rem;
-}
-
 /* ── Crew hero ─────────────────────────────────────────────────────────── */
 .crew-hero {
 	display: grid;
@@ -2894,6 +2847,15 @@ p.first-detail {
 	height: auto;
 	aspect-ratio: 3 / 4;
 	object-fit: cover;
+}
+
+/* Button row under hero copy and in page sections. Scoped so it beats .page-section p. */
+.crew-hero .crew-cta-row,
+.page-section .crew-cta-row {
+	margin-top: 1.75rem;
+}
+.page-section .crew-note {
+	margin-top: 1.5rem;
 }
 
 /* ── Crew steps ────────────────────────────────────────────────────────── */
@@ -2978,6 +2940,9 @@ p.first-detail {
 	resize: vertical;
 	min-height: 120px;
 }
+.page-form .page-form-honeypot {
+	display: none;
+}
 .page-form-btn {
 	align-self: flex-start;
 	border: none;
@@ -2996,12 +2961,6 @@ p.first-detail {
 }
 
 @media (max-width: 760px) {
-	.crew-grid {
-		grid-template-columns: 1fr;
-	}
-	.crew-card-photo {
-		aspect-ratio: 4 / 3;
-	}
 	.page-form-row {
 		grid-template-columns: 1fr;
 	}

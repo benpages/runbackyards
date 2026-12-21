@@ -4,7 +4,8 @@
 	"main": "index.js",
 	"scripts": {
 		"start": "eleventy --serve",
-		"build": "eleventy"
+		"build": "eleventy",
+		"preview": "eleventy && eleventy --config=v2/eleventy.config.js && cp -R v2/_site/. public/ && eleventy-dev-server --dir=public --port=8080"
 	},
 	"keywords": [],
 	"author": "",
