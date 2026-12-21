@@ -40,14 +40,8 @@ bodyClass: home
     <li><a href="{{ x.url }}"><span class="rl-name">{{ x.race.name }}</span><span class="rl-where">{{ x.race.place }} · {{ x.race.dateLabel }}</span><span class="rl-win">{{ x.r.winner.name }}, {{ x.r.winner.loops }} loops · {{ x.r.runners.length }} runners</span></a></li>
   {% endfor %}</ul>
   {% endfor %}
-  <a class="more-link" href="/records/">Backyard ultra records</a>
-</section>
-<section class="pace-q" id="pace">
-  <h2 class="sec-h-plain">What pace for a backyard ultra?</h2>
-  <p class="home-sub">The top 5 usually run {{ hs.lo }} to {{ hs.hi }} minutes a loop for the first 24 loops.</p>
-  <ul class="pq-list">{% for p in hs.paceAll %}
-    <li><a href="{{ p.x.url }}#pace"><span class="rl-name">{{ p.x.race.name }}</span><b>{{ p.avg | clock }} a loop</b><em>{{ p.km | clock }}/km · {{ p.mi | clock }}/mi</em></a></li>
-  {% endfor %}</ul>
+  <a class="more-link" href="/records/">Backyard ultra records</a><br>
+  <a class="more-link" href="/learn/pacing-strategy/">What pace for a backyard ultra?</a>
 </section>
 </div>
 <script src="/js/hero.js" defer></script>

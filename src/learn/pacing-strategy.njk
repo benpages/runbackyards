@@ -12,6 +12,16 @@ navLabel: "Pacing Strategy"
 		<p class="page-lede">We looked at 26 elite runners across six races to find the ideal loop pace.</p>
 	</header>
 
+	{# Built from the race data: src/_data/paceByRace.js. New races appear by themselves. #}
+	<div class="page-section" id="pace">
+		<h2>What pace for a backyard ultra?</h2>
+		<p>The top 5 usually run <strong>{{ paceByRace.lo }} to {{ paceByRace.hi }} minutes a loop</strong> for the first 24 loops.</p>
+		<ul class="pq-list">{% for p in paceByRace.list %}
+			<li><a href="{{ p.url }}#pace"><span>{{ p.name }}</span><b>{{ p.avg | clock }}</b><em>{{ p.km | clock }}/km · {{ p.mi | clock }}/mi</em></a></li>
+		{% endfor %}</ul>
+		<p>Want to see a single runner? <a href="/pace-tool/">Compare lap times in the pacing tool</a>.</p>
+	</div>
+
 	<div class="page-section">
 		<h2>The question</h2>
 		<p>Backyard ultra pacing comes down to one real question: do you run fast, finish loops early, and bank more recovery time in your tent? Or do you run conservatively, sacrifice that buffer, but preserve more energy for the loops ahead?</p>

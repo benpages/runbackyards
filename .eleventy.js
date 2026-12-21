@@ -16,6 +16,9 @@ module.exports = function (eleventyConfig) {
 		Number(value).toFixed(places),
 	);
 
+	// Seconds as m:ss, e.g. 2891 -> 48:11.
+	eleventyConfig.addFilter("clock", (t) => { t = Math.round(t); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); });
+
 	// Women vs men numbers for the shared race-gender include.
 	// Usage: {% set gender = someRaceLaps | genderSummary({ loopDistance: 6.7056, distanceUnit: "km" }) %}
 	eleventyConfig.addFilter("genderSummary", (payload, opts) => genderSummary(payload, opts));

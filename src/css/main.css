@@ -3670,3 +3670,15 @@ p.first-detail {
 	color: var(--ink-2);
 	line-height: 1.6;
 }
+
+/* Pacing guide: top 5 pace per race. Name and loop time on one line, pace under it. */
+.page-section ul.pq-list { list-style: none; padding: 0; margin: 1rem 0 1.25rem; }
+.page-section ul.pq-list li { padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.page-section ul.pq-list li::before { content: none; }
+.page-section ul.pq-list a { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: baseline; padding: 0.75rem 0; color: var(--ink); text-decoration: none; }
+.page-section ul.pq-list span { font-weight: 600; }
+.page-section ul.pq-list b { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.page-section ul.pq-list em { grid-column: 1 / -1; font-style: normal; font-size: 0.85rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* Nav on very small phones. Same rule as in v2/src/css/site.css. */
+@media (max-width: 370px) { .site-nav .nav-right { flex-wrap: wrap; } }

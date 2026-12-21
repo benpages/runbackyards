@@ -20,7 +20,7 @@ module.exports = function (config) {
 	config.addFilter("raceList", (pages, raceData) => pages
 		.map((p) => ({ url: p.url, race: p.data.race, r: cards(raceData[p.data.race.slug], p.data.race) }))
 		.sort((a, b) => String(b.race.date).localeCompare(String(a.race.date))));
-	// Home: races grouped by year (newest six), and the pace answer that holds at any number of races.
+	// Home: races grouped by year (newest six).
 	config.addFilter("homeStats", (races, show = 6) => {
 		const years = [];
 		for (const x of races.slice(0, show)) {
@@ -28,12 +28,7 @@ module.exports = function (config) {
 			if (!years.length || years[years.length - 1].year !== y) years.push({ year: y, races: [] });
 			years[years.length - 1].races.push(x);
 		}
-		const pace = races.map((x) => { const t = x.r.pacing.top.slice(0, 24); const avg = t.reduce((a, b) => a + b, 0) / t.length;
-			return { x, avg, km: avg / x.race.loopKm, mi: avg / (x.race.loopKm / 1.609344) }; }).sort((a, b) => a.avg - b.avg);
-		// Under 4 races: the full range. From 4 on: the middle half, so one odd race doesn't stretch it.
-		const q = (f) => pace[Math.round(f * (pace.length - 1))].avg;
-		const lo = pace.length < 4 ? pace[0].avg : q(0.25), hi = pace.length < 4 ? pace[pace.length - 1].avg : q(0.75);
-		return { years, more: races.length > show, pace: pace.slice(0, 5), paceAll: pace, paceMore: pace.length > 5, lo: Math.floor(lo / 60), hi: Math.ceil(hi / 60) };
+		return { years, more: races.length > show };
 	});
 	config.addFilter("clock", (t) => { t = Math.round(t); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); });
 	config.addFilter("playerStats", (name, raceData, pages) => playerStats(name, raceData, pages));

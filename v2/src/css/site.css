@@ -170,7 +170,7 @@ main > .card:first-of-type, #result { margin-top: 0; }
 .busy li { display: flex; gap: calc(var(--u) * 20); align-items: baseline; padding: calc(var(--u) * 16) 0; border-top: calc(var(--u) * 2) solid #E3E0D8; font-size: max(12px, calc(var(--u) * 30)); }
 .busy em { margin-left: auto; font-style: normal; color: var(--quiet); }
 .pace-pick { margin-top: calc(var(--u) * 24); width: 100%; font: 600 16px Inter, sans-serif; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; }
-.export .pace-pick { display: none; }
+.export .pace-pick, .export .pace-guide { display: none; }
 .pace-name { font-size: calc(var(--u) * 36); font-weight: 700; margin-top: calc(var(--u) * 20); }
 .export .pace-name { display: block; }
 .pace-stats { display: flex; gap: calc(var(--u) * 60); margin-top: calc(var(--u) * 28); }
@@ -367,14 +367,12 @@ main > .card, .fight, .all { margin-top: 64px; }
 .lb b { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
 .latest-go { margin-top: 22px; font-size: 14px; font-weight: 700; color: #fff; }
 .latest-go::after { content: " →"; }
-.races, .pace-q { max-width: 540px; margin: 64px auto 0; padding: 0 26px; }
-.race-list, .pq-list { list-style: none; padding: 0; margin-top: 16px; }
-.race-list li, .pq-list li { border-top: 1px solid var(--line); }
-.race-list a, .pq-list a { display: grid; gap: 2px; padding: 14px 0; color: var(--ink); text-decoration: none; }
+.races { max-width: 540px; margin: 64px auto 0; padding: 0 26px; }
+.race-list { list-style: none; padding: 0; margin-top: 16px; }
+.race-list li { border-top: 1px solid var(--line); }
+.race-list a { display: grid; gap: 2px; padding: 14px 0; color: var(--ink); text-decoration: none; }
 .rl-name { font-size: 16px; font-weight: 700; }
 .rl-where, .rl-win { font-size: 13px; color: var(--quiet); }
-.pq-list b { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin-top: 4px; }
-.pq-list em { font-style: normal; font-size: 13px; color: var(--quiet); font-variant-numeric: tabular-nums; }
 /* Latest race: light, like every non-people block */
 .latest { background: none; color: var(--ink); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); margin: 32px 26px 0; padding: 20px 0 22px; }
 @media (min-width: 593px) { .latest { margin: 32px auto 0; } }
@@ -478,7 +476,7 @@ main > .card, .fight, .all { margin-top: 64px; }
 /* Home v4: one readable column under the hero. */
 .h-col { max-width: 720px; margin: 0 auto; }
 .h-col .latest { max-width: none; margin: 32px 26px 0; }
-.h-col .races, .h-col .pace-q { max-width: none; }
+.h-col .races { max-width: none; }
 .yr { font-size: 13px; font-weight: 700; color: var(--quiet); margin-top: 20px; }
 .yr + .race-list { margin-top: 8px; }
 .more-link { display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none; }
