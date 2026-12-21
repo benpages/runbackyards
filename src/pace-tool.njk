@@ -39,37 +39,16 @@ eleventyExcludeFromCollections: true
 
 {% include "chart-scripts.njk" %}
 <script>
+  // Every race on /races/, newest first. Laps come from our own files, so a race keeps working
+  // after raceresult takes its feed down. New race: add a line here.
   const RACES = [
-    {
-      id: "Sydney_2026",
-      label: "Sydney Backyard Ultra 2026",
-      eventId: "392622",
-      host: "my2",
-      apiKey: "0a739b84b363738d6c6639ee30acd51e",
-      listname: "Laps",
-      page: "details1",
-      startHour: 8,
-      extraParams: "&r=all"
-    }, {
-      id: "G1M_2026",
-      label: "Go One More 2026",
-      eventId: "390956",
-      host: "my4",
-      apiKey: "f545f563e8d28831fb09508cd63b1365",
-      listname: "Lists|Detail List",
-      page: "details1",
-      startHour: 12
-    }, {
-      id: "Bigs_2025",
-      label: "Big's Backyard Ultra 2025",
-      eventId: "364272",
-      host: "my2",
-      apiKey: "e35ba6322adb153e157d76e69096f692",
-      listname: "Result Lists|Lap Details",
-      page: "results",
-      startHour: 7,
-      extraParams: "&contest=0&r=all&l=0"
-    }
+    { id: "bigs-2026", label: "Big's Backyard Ultra 2026", dataUrl: "/races/bigs-2026/laps.json", startHour: 7 },
+    { id: "sydney-2026-sept", label: "Sydney's Backyard Ultra September 2026", dataUrl: "/races/sydney-2026-sept/laps.json", startHour: 8 },
+    { id: "last-soul-2026", label: "Last Soul Ultra 2026", dataUrl: "/races/last-soul-2026/laps.json", startHour: 14 },
+    { id: "sydney-2026-apr", label: "Sydney's Backyard Ultra April 2026", dataUrl: "/races/sydney-2026-apr/laps.json", startHour: 8 },
+    { id: "g1m-2026", label: "Go One More Ultra 2026", dataUrl: "/races/g1m-2026/laps.json", startHour: 12 },
+    { id: "bigs-2025", label: "Big's Backyard Ultra 2025", dataUrl: "/races/bigs-2025/laps.json", startHour: 7 },
+    { id: "legends-2025", label: "Legends Backyard Ultra 2025", dataUrl: "/races/legends-2025/laps.json", startHour: 10 }
   ];
 
   window

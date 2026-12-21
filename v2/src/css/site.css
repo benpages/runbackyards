@@ -170,7 +170,7 @@ main > .card:first-of-type, #result { margin-top: 0; }
 .busy li { display: flex; gap: calc(var(--u) * 20); align-items: baseline; padding: calc(var(--u) * 16) 0; border-top: calc(var(--u) * 2) solid #E3E0D8; font-size: max(12px, calc(var(--u) * 30)); }
 .busy em { margin-left: auto; font-style: normal; color: var(--quiet); }
 .pace-pick { margin-top: calc(var(--u) * 24); width: 100%; font: 600 16px Inter, sans-serif; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; }
-.export .pace-pick { display: none; }
+.export .pace-pick, .export .pace-guide { display: none; }
 .pace-name { font-size: calc(var(--u) * 36); font-weight: 700; margin-top: calc(var(--u) * 20); }
 .export .pace-name { display: block; }
 .pace-stats { display: flex; gap: calc(var(--u) * 60); margin-top: calc(var(--u) * 28); }
@@ -346,8 +346,6 @@ main > .card, .fight, .all { margin-top: 64px; }
 .fights .fight .c { padding-top: 40px; padding-bottom: 40px; }
 .page-foot { display: block; }
 .page-foot p + p { margin-top: 6px; }
-.tag-me { font-size: 14px; color: var(--ink); }
-.tag-me a { color: var(--ink); font-weight: 600; }
 /* Home */
 .home-top { max-width: 540px; margin: 0 auto; padding: 24px 26px 0; }
 .home-sub { font-size: 16px; line-height: 1.4; margin-top: 10px; color: #3A3732; }
@@ -367,14 +365,12 @@ main > .card, .fight, .all { margin-top: 64px; }
 .lb b { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
 .latest-go { margin-top: 22px; font-size: 14px; font-weight: 700; color: #fff; }
 .latest-go::after { content: " →"; }
-.races, .pace-q { max-width: 540px; margin: 64px auto 0; padding: 0 26px; }
-.race-list, .pq-list { list-style: none; padding: 0; margin-top: 16px; }
-.race-list li, .pq-list li { border-top: 1px solid var(--line); }
-.race-list a, .pq-list a { display: grid; gap: 2px; padding: 14px 0; color: var(--ink); text-decoration: none; }
+.races { max-width: 540px; margin: 64px auto 0; padding: 0 26px; }
+.race-list { list-style: none; padding: 0; margin-top: 16px; }
+.race-list li { border-top: 1px solid var(--line); }
+.race-list a { display: grid; gap: 2px; padding: 14px 0; color: var(--ink); text-decoration: none; }
 .rl-name { font-size: 16px; font-weight: 700; }
 .rl-where, .rl-win { font-size: 13px; color: var(--quiet); }
-.pq-list b { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin-top: 4px; }
-.pq-list em { font-style: normal; font-size: 13px; color: var(--quiet); font-variant-numeric: tabular-nums; }
 /* Latest race: light, like every non-people block */
 .latest { background: none; color: var(--ink); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); margin: 32px 26px 0; padding: 20px 0 22px; }
 @media (min-width: 593px) { .latest { margin: 32px auto 0; } }
@@ -447,10 +443,9 @@ main > .card, .fight, .all { margin-top: 64px; }
 .ab-p { font-size: 18px; line-height: 1.45; margin-top: 6px; }
 .site-foot { border-top: 1px solid var(--line); padding: 28px 26px 48px; }
 .home .site-foot { border-top: 0; }
+.races-page .site-foot { border-top: 1px solid var(--line); margin-top: 88px; }
 .sf-in { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-.sf-nav { display: flex; gap: 20px; }
-.sf-nav a { font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
-.site-foot .tag-me { flex-basis: 100%; }
+.sf-nav a { font-size: 14px; font-weight: 500; color: var(--quiet); text-decoration: none; }
 @media (min-width: 900px) {
   .hero { height: min(680px, 78vh); }
   .hero-copy { left: max(26px, calc((100% - 1080px) / 2 + 26px)); right: auto; width: min(560px, 60%); bottom: 48px; }
@@ -478,8 +473,9 @@ main > .card, .fight, .all { margin-top: 64px; }
 /* Home v4: one readable column under the hero. */
 .h-col { max-width: 720px; margin: 0 auto; }
 .h-col .latest { max-width: none; margin: 32px 26px 0; }
-.h-col .races, .h-col .pace-q { max-width: none; }
+.h-col .races { max-width: none; }
 .yr { font-size: 13px; font-weight: 700; color: var(--quiet); margin-top: 20px; }
+.race-list + .yr { margin-top: 40px; }
 .yr + .race-list { margin-top: 8px; }
 .more-link { display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none; }
 .more-link::after { content: " →"; }
@@ -572,3 +568,55 @@ main h3, .faq h3, .pc-lesson h3 { font-size: 17px; font-weight: 700; line-height
   .site-nav .nav-right a { font-size: 0.9rem; }
   .site-nav .nav-right a.nav-cta { padding: 0.4rem 0.8rem; }
 }
+
+/* Crewing home. Phone first: photo with the ask on top of it, then one column. */
+.ch { position: relative; height: max(560px, 82svh); overflow: hidden; background: var(--ink); color: var(--paper); --btn: var(--paper); --btn-text: var(--ink); }
+.ch .mast-h1 { text-wrap: pretty; }
+.ch-img { position: absolute; inset: 0 0 auto; width: 100%; height: auto; max-height: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 30%; }
+.ch::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--ink) 27%, rgba(21,21,21,0) 65%); }
+.ch-copy { position: absolute; z-index: 1; left: 26px; right: 26px; bottom: 28px; }
+.ch-sub { font-size: 16px; line-height: 1.4; margin-top: 10px; color: #E9E2D6; }
+.cta { display: grid; gap: 10px; margin-top: 20px; }
+.btn { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: 8px; border: 1px solid var(--btn, var(--ink)); background: var(--btn, var(--ink)); color: var(--btn-text, var(--paper)); font-size: 16px; font-weight: 700; text-decoration: none; }
+.btn-2 { background: none; color: var(--btn, var(--ink)); }
+.creds { list-style: none; padding: 0; margin-top: 8px; }
+.creds a { display: grid; gap: 4px; padding: 16px 0 18px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.creds b { font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.creds span { font-size: 16px; line-height: 1.4; }
+.creds .cr-race { font-weight: 700; }
+.hb { padding: 0 26px; margin-top: 56px; scroll-margin-top: 16px; }
+.hb .sec-h-plain, .ask .sec-h-plain { text-wrap: balance; }
+.hb-p { font-size: 17px; line-height: 1.5; margin-top: 12px; }
+.hb-note { font-size: 13px; line-height: 1.5; margin-top: 12px; color: var(--quiet); }
+.hb-note a { color: inherit; }
+.hb-img { display: block; width: 100%; height: auto; margin-top: 18px; border-radius: 8px; aspect-ratio: 4 / 5; object-fit: cover; }
+.hb-img.hb-sq { aspect-ratio: 1; }
+.vid { margin: 18px -26px 0; aspect-ratio: 16 / 9; background: var(--ink); }
+.vid iframe { display: block; width: 100%; height: 100%; border: 0; }
+.ticks { list-style: none; padding: 0; margin-top: 16px; }
+.ticks li { padding: 13px 0; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.4; }
+.ticks li:first-child { border-top: 0; }
+.res-l { list-style: none; padding: 0; margin-top: 8px; }
+.res-l a { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.res-l b { font-size: 17px; }
+.res-l span { grid-column: 1; font-size: 15px; line-height: 1.4; color: var(--quiet); }
+.res-l a::after { content: "→"; grid-column: 2; grid-row: 1 / 3; align-self: center; font-weight: 700; }
+.ask { margin-top: 56px; padding: 44px 26px; background: var(--page); }
+.ask-in { max-width: 668px; margin: 0 auto; }
+.ask .hb-note { margin-top: 28px; }
+@media (min-width: 772px) {
+  .vid { margin-left: 0; margin-right: 0; border-radius: 8px; overflow: hidden; }
+  .cta { display: flex; }
+  .hb-img { float: right; width: 260px; margin: 6px 0 16px 32px; }
+  .hb { display: flow-root; }
+}
+@media (min-width: 900px) {
+  .ch { display: grid; grid-template-columns: 1fr min(42vw, 520px); height: auto; min-height: 640px; background: none; color: var(--ink); --btn: var(--ink); --btn-text: var(--paper); }
+  .ch::after { display: none; }
+  .ch-img { position: static; order: 2; height: 100%; max-height: 720px; }
+  .ch-copy { position: static; align-self: center; padding: 48px 48px 48px max(26px, calc((100vw - 1080px) / 2)); }
+  .ch-sub { font-size: 20px; max-width: 34ch; color: #3A3732; }
+}
+@media (max-width: 370px) { .site-nav .nav-right { flex-wrap: wrap; } }
+@media (min-width: 600px) { .creds { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; } }
+.hb.creds-s { margin-top: 36px; }

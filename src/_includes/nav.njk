@@ -5,10 +5,9 @@
     <span class="brand-b">backyards.run</span>
   </a>
   <div class="nav-right">
-    <a href="/races/"{% if u.startsWith("/races/") %} aria-current="page"{% endif %}>Races</a>
-    <a href="/learn/"{% if u.startsWith("/learn/") %} aria-current="page"{% endif %}>Learn</a>
-    <a href="/backyard-ultra-finder/"{% if u.startsWith("/backyard-ultra-finder/") or u.startsWith("/races-near-you/") %} aria-current="page"{% endif %}>Race finder</a>
-    <a href="/records/"{% if u.startsWith("/records/") %} aria-current="page"{% endif %}>Records</a>
-    <a href="/backyard-ultra-crew/" class="nav-cta"{% if u.startsWith("/backyard-ultra-crew/") %} aria-current="page"{% endif %}>Hire a crew</a>
+    <a href="/races/"{% if u.startsWith("/races/") or u.startsWith("/records/") %} aria-current="page"{% endif %}>Races</a>
+    <a href="/learn/"{% if u.startsWith("/learn/") %} aria-current="page"{% endif %}>Guides</a>
+    <a href="/#my-story">My story</a>
+    <a href="/backyard-ultra-crew/" class="nav-cta"{% if u.startsWith("/backyard-ultra-crew/") %} aria-current="page"{% endif %}>Get me on your crew</a>
   </div>
 </nav>
