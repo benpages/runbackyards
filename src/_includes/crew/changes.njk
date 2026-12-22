@@ -1,0 +1,5 @@
+{% import "components.njk" as ui with context %}
+{% call ui.section("What changes when I'm on your crew", id="changes", img="/assets/crew-race-box.webp", alt="Ben handing A.P.L. the race box between loops") %}
+  {% include "crew-promises.njk" %}
+  {{ ui.crewButtons("home", "middle") }}
+{% endcall %}

@@ -1,55 +1,55 @@
-const { DateTime } = require("luxon");
-const { genderSummary } = require("./lib/gender");
-const { lapFile, raceModel } = require("./lib/race");
+// backyards.run: one build. Pages in src/, shared pieces in src/_includes/, numbers worked out in lib/.
+const fs = require("fs");
+const { raceCards, raceList, racesByYear, raceLinks, paceToolRaces, lapFile, clock } = require("./lib/race");
+const { paceStats } = require("./lib/pace");
+const { playerStats } = require("./lib/player");
 
 module.exports = function (eleventyConfig) {
-	eleventyConfig.addPassthroughCopy("./src/css");
-	eleventyConfig.addPassthroughCopy("./src/js");
-	eleventyConfig.addPassthroughCopy("./src/assets");
+	// Start each build with an empty public/, so a deleted page or file can't linger on the site.
+	let cleaned = false;
+	eleventyConfig.on("eleventy.before", ({ directories }) => {
+		if (cleaned) return; // once, not on every save while npm start runs
+		cleaned = true;
+		fs.rmSync(directories.output, { recursive: true, force: true });
+	});
+
+	eleventyConfig.addPassthroughCopy("src/css");
+	eleventyConfig.addPassthroughCopy("src/js");
+	eleventyConfig.addPassthroughCopy("src/assets");
 	eleventyConfig.addPassthroughCopy("src/_redirects");
-	eleventyConfig.addPassthroughCopy("src/favicon.svg");
 
-	eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
+	// Runner pages are parked: kept in the repo, left out of the build.
+	eleventyConfig.ignores.add("src/athletes/**");
+	eleventyConfig.ignores.add("src/athletes-all.njk");
+	// The crew page is parked too: its sections are on the homepage and src/_redirects sends people there.
+	eleventyConfig.ignores.add("src/backyard-ultra-crew.njk");
 
-	// Fixed decimal places, so numeric columns line up (536.0 km, not 536 km).
-	eleventyConfig.addFilter("fixed", (value, places = 1) =>
-		Number(value).toFixed(places),
-	);
+	eleventyConfig.addFilter("clock", clock); // 2891 -> 48:11
+	eleventyConfig.addFilter("one", (n) => Number(n).toFixed(1));
 
-	// Seconds as m:ss, e.g. 2891 -> 48:11.
-	eleventyConfig.addFilter("clock", (t) => { t = Math.round(t); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); });
+	// Races. Every number a page prints comes from lib/, never from the template.
+	eleventyConfig.addFilter("raceCards", raceCards);
+	eleventyConfig.addFilter("raceList", raceList);
+	eleventyConfig.addFilter("racesByYear", racesByYear);
+	eleventyConfig.addFilter("raceLinks", raceLinks);
+	eleventyConfig.addFilter("paceToolRaces", paceToolRaces);
+	eleventyConfig.addFilter("lapFile", lapFile);
+	eleventyConfig.addFilter("paceStats", paceStats);
+	eleventyConfig.addFilter("playerStats", playerStats);
 
-	// Women vs men numbers for the shared race-gender include.
-	// Usage: {% set gender = someRaceLaps | genderSummary({ loopDistance: 6.7056, distanceUnit: "km" }) %}
-	eleventyConfig.addFilter("genderSummary", (payload, opts) => genderSummary(payload, opts));
-
-	// The race page model (lib/race.js). Used by _includes/race-page.njk:
-	// {% set r = raceData[race.slug] | raceModel(race) %}
-	eleventyConfig.addFilter("raceModel", (data, race) => raceModel(data, race));
-
-	// Compact per-race lap file for the charts (src/race-laps.njk).
-	eleventyConfig.addFilter("lapFile", (data) => lapFile(data));
-
-	eleventyConfig.addFilter("postDate", (dateObj) => {
-		return DateTime.fromJSDate(dateObj).toLocaleString(DateTime.DATE_MED);
-	});
-
-	// Add a filter to format dates for structured data
-	eleventyConfig.addFilter("isoDate", function (date) {
-		return date.toISOString();
-	});
-
-	eleventyConfig.addFilter(
-		"excludeFromCollection",
-		(collection = [], pageUrl = this.ctx.page.url) => {
-			return collection.filter((post) => post.url !== pageUrl);
-		},
-	);
+	// Questions and answers as Google's FAQ data. Built from the same list the page shows.
+	eleventyConfig.addFilter("faqLd", (faq) => ({
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		mainEntity: faq.map((f) => ({
+			"@type": "Question",
+			name: f.q,
+			acceptedAnswer: { "@type": "Answer", text: f.a.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&") },
+		})),
+	}));
 
 	return {
-		dir: {
-			input: "src",
-			output: "public",
-		},
+		dir: { input: "src", output: "public" },
+		templateFormats: ["njk"],
 	};
 };

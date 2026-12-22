@@ -1,4 +1,17 @@
 {
-	"name": "Backyards",
-	"url": "https://backyards.run"
+	"name": "backyards.run",
+	"url": "https://backyards.run",
+	"nav": [
+		{ "label": "Races", "url": "/races/", "also": "/records/" },
+		{ "label": "Guides", "url": "/learn/" },
+		{ "label": "My story", "url": "/#my-story" }
+	],
+	"crew": { "label": "Get me on your crew", "url": "/#apply" },
+	"instagram": "https://www.instagram.com/benpages/",
+	"dm": "https://ig.me/m/benpages",
+	"photographers": [
+		{ "name": "Roman Lang", "url": "https://www.instagram.com/romanxlang/" },
+		{ "name": "Michel Böhmler", "url": "https://www.instagram.com/michelbmr/" },
+		{ "name": "Marvin Kuhr", "url": "https://www.instagram.com/karvinmuhr/" }
+	]
 }

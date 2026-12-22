@@ -1,105 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
-<?xml-stylesheet type="text/css" href="/css/main.css"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  
-    <url>
-      <loc>https://backyards.run/races/g1m-2026/</loc>
-      <lastmod>2026-09-09T08:02:29.926Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/races/legends-2025/</loc>
-      <lastmod>2026-09-09T08:27:04.519Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/races/bigs-2025/</loc>
-      <lastmod>2026-09-09T08:41:42.574Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/races/last-soul-2026/</loc>
-      <lastmod>2026-09-09T09:26:10.137Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/races/sydney-2026/</loc>
-      <lastmod>2026-09-22T08:50:43.624Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/races/bigs-2026/</loc>
-      <lastmod>2026-10-22T15:32:49.691Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/races/sydney-2026-sept/</loc>
-      <lastmod>2026-10-22T15:36:18.850Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/learn/what-is-backyard-ultra/</loc>
-      <lastmod>2026-10-22T15:49:44.310Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/learn/backyard-ultra-training/</loc>
-      <lastmod>2026-10-22T15:49:44.622Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/backyard-ultra-crew/</loc>
-      <lastmod>2026-10-22T15:49:44.930Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/feedback/</loc>
-      <lastmod>2026-10-22T15:49:45.222Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/list-your-event/</loc>
-      <lastmod>2026-10-22T15:49:45.561Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/races-near-you/</loc>
-      <lastmod>2026-10-22T15:49:45.944Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/backyard-ultra-finder/</loc>
-      <lastmod>2026-10-22T15:49:46.255Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/learn/</loc>
-      <lastmod>2026-10-22T15:49:46.563Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/learn/pacing-strategy/</loc>
-      <lastmod>2026-10-22T15:49:46.882Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/learn/crewing-tips/</loc>
-      <lastmod>2026-10-22T15:49:47.255Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/records/</loc>
-      <lastmod>2026-10-23T12:03:51.752Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/</loc>
-      <lastmod>2026-12-08T10:01:47.678Z</lastmod>
-    </url>
-  
-    <url>
-      <loc>https://backyards.run/races/longhorn-last-stand-2026-results/</loc>
-      <lastmod>2026-12-08T18:06:16.051Z</lastmod>
-    </url>
-  
+  <url>
+    <loc>https://backyards.run/races/g1m-2026/</loc>
+    <lastmod>2026-09-09T08:02:29.926Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/races/legends-2025/</loc>
+    <lastmod>2026-09-09T08:27:04.519Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/races/bigs-2025/</loc>
+    <lastmod>2026-09-09T08:41:42.574Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/races/last-soul-2026/</loc>
+    <lastmod>2026-09-09T09:26:10.137Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/races/bigs-2026/</loc>
+    <lastmod>2026-10-22T15:32:49.691Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/races/sydney-2026-sept/</loc>
+    <lastmod>2026-10-22T15:36:18.850Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/feedback/</loc>
+    <lastmod>2026-10-22T15:49:45.222Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/list-your-event/</loc>
+    <lastmod>2026-10-22T15:49:45.561Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/races-near-you/</loc>
+    <lastmod>2026-10-22T15:49:45.944Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/backyard-ultra-finder/</loc>
+    <lastmod>2026-10-22T15:49:46.255Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/learn/</loc>
+    <lastmod>2026-10-22T15:49:46.563Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/learn/crewing-tips/</loc>
+    <lastmod>2026-10-22T15:49:47.255Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/</loc>
+    <lastmod>2026-12-22T07:55:10.833Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/learn/backyard-ultra-training/</loc>
+    <lastmod>2026-12-22T07:55:10.834Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/learn/pacing-strategy/</loc>
+    <lastmod>2026-12-22T07:55:10.834Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/records/</loc>
+    <lastmod>2026-12-22T07:55:10.839Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/races/</loc>
+    <lastmod>2026-12-22T14:52:39.664Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/races/sydney-2026/</loc>
+    <lastmod>2026-12-22T14:52:39.674Z</lastmod>
+  </url>
+  <url>
+    <loc>https://backyards.run/learn/what-is-backyard-ultra/</loc>
+    <lastmod>2026-12-22T14:53:51.144Z</lastmod>
+  </url>
 </urlset>

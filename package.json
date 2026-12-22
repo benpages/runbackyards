@@ -1,16 +1,11 @@
 {
 	"name": "runbackyards",
 	"version": "1.0.0",
-	"main": "index.js",
 	"scripts": {
 		"start": "eleventy --serve",
-		"build": "eleventy",
-		"preview": "eleventy && eleventy --config=v2/eleventy.config.js && cp -R v2/_site/. public/ && eleventy-dev-server --dir=public --port=8080"
+		"build": "eleventy"
 	},
-	"keywords": [],
-	"author": "",
 	"license": "ISC",
-	"description": "",
 	"dependencies": {
 		"@11ty/eleventy": "^3.1.5"
 	}

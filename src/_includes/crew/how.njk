@@ -1,0 +1,9 @@
+{% import "components.njk" as ui with context %}
+{% call ui.section("How it works", id="how", flip=true, img="/assets/img/byu-tip-camp-night-scene-vertical.jpeg", alt="Ben handing A.P.L. gear from the race box at night, with Alyssa McClellan in front") %}
+  {{ ui.steps([
+    { title: "We talk", text: "You tell me about your race, your goal and your strategy so far." },
+    { title: "We meet before the race", text: "We get to know each other, shop for race food and tighten our gameplan (at least one day before, ideally a few)." },
+    { title: "We set up camp", text: "The rest of your crew and I set up and organize your tent while you rest and lock in." },
+    { title: "We dance", text: "Two, three, maybe four days. We go till you drop." }
+  ]) }}
+{% endcall %}

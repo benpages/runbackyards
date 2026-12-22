@@ -1,29 +1,45 @@
 # backyards.run — Project Memory
 
-## Race pages: the template and the playbook (Sep 2026)
+## Brand (Dec 2026)
 
-Every race results page is built on one template. Sydney Sept 2026 is the reference page.
-Older race pages (Last Soul, Big's, Legends, G1M, Sydney April) still use the old layout
-until they are migrated one at a time.
+backyards.run is a performance site. Everything we do takes performance apart to understand
+the sport and what makes winners. Gamifying it is welcome.
 
-**Pieces**
-- `src/_data/raceData/<slug>.json`: the race's data, one standard shape for every race:
-  `{ meta, runners: [{ place, bib, name, sex, nation, loops, time, laps: [seconds…] }] }`.
-  loops = loops COMPLETED. laps[i] = seconds for loop i + 1. sex F / M / X (X is left out of both groups).
-- `lib/race.js`: the race model. Every number the page prints is worked out here (hero,
-  standings, rest banked, dropouts, milestones, day vs night, lap times). `lib/gender.js` does women and men.
-- `src/_includes/race-page.njk`: the page. Fixed section order, most important first:
-  hero (last man / last woman standing: name, loops, distance; then a race facts line) →
-  contents chips → Results (table only, no commentary) → How the race ended → When runners
-  dropped out → Women and men → Day vs night → Lap times → How a backyard ultra works.
-  Sections without data do not render.
-- `src/race-laps.njk`: writes `/races/<slug>/laps.json` for every file in raceData (the charts read it).
-- `src/js/backyard-charts.js`: charts, results search/filter, sticky contents chips.
+We tell it as stories, because that is how good copy works. We never sound like nerds: break
+things down from first principles, in plain words with no jargon, for a lower secondary reading
+level. Every page, visual and feature should answer one question: what does this teach about
+how to run a backyard better, or why the winner won?
 
-**Section format (Smart Brevity):** standard H2 (same on every race, written for search) →
-one bold takeaway line (race-specific, front matter `race.takeaways`: ending, dropouts, women,
-daynight, laptimes) → chart → "By the numbers" (worked out from data) → a little commentary
-(page blocks with the same names). No commentary that repeats a table or the hero.
+Mobile first. Most traffic comes from Instagram, so design and check every page at phone
+width first, then desktop.
+
+## One component, one definition (Dec 2026)
+
+Ben's hard rule. Every button, heading, list, form, nav and card exists once. Change it once and
+every page that uses it changes.
+
+- **HTML** for shared components: `src/_includes/components.njk` (macros). Pages call them:
+  `{% import "components.njk" as ui with context %}`, then `{{ ui.button("Label", "/url/") }}` or
+  `{% call ui.section("Title") %}...{% endcall %}`. Nav and footer are partials used by `base.njk`.
+- **CSS**: `src/css/site.css` is the only stylesheet. Colors, font and spacing are variables at the top.
+- **Repeated facts** (menu, Instagram link, crew page, photographers): `src/_data/site.json`.
+- **Repeated blocks of copy**: a partial, such as `race-finder.njk` or the crew sections in `_includes/crew/`.
+
+Before adding anything, look in `components.njk`. If it is there, use it. If it is nearly there,
+extend it. Never write a second style for the same thing, a page-only button or font, a `<style>`
+block, or an inline style (except a value worked out from data, such as a bar width).
+
+## Race pages
+
+Every race page is only front matter. `src/_includes/race.njk` is the page for all of them.
+
+- `src/_data/raceData/<slug>.json`: the race's data, one standard shape:
+  `{ meta, runners: [{ place, bib, name, sex, nation, loops, time, laps: [seconds...] }] }`.
+  loops = loops COMPLETED. laps[i] = seconds for loop i + 1. sex F / M / X.
+- `lib/race.js`: works out every number a race page prints. `lib/pace.js`: the pacing guide's
+  numbers. `lib/player.js`: runner pages.
+- `src/race-laps.njk` writes `/races/<slug>/laps.json` for every data file. All charts read these,
+  never a live raceresult feed (most of those are dead).
 
 **Adding a race, in order**
 1. Fetch: write `scripts/fetch-<slug>.mjs` from `scripts/fetch-sydney-2026-sept.mjs`. It must write
@@ -31,10 +47,10 @@ daynight, laptimes) → chart → "By the numbers" (worked out from data) → a 
    (split counts match results, every runner has a place). Ask Ben to run it and paste the output.
 2. Check the data: loops completed (not started), duplicate names, unnamed chips, gender counts
    against the results site, and re-fetch before publishing (results stay "live" after a race).
-3. Page: `src/races/<slug>.njk` with `layout: base.njk`, `{% extends "race-page.njk" %}` and
-   `race:` front matter (slug, name, year, edition, date, dateLabel, location, startHour, loopKm,
-   loopLabel, unit, decimals, timer, timerUrl, takeaways). Ask Ben for the timer.
-4. Write the takeaways and commentary blocks. We are a story site, not a data site. Write like
+3. Page: copy `src/races/bigs-2026.njk` and change the front matter. The slug must match the data
+   file. The race list, search, pace tool, pacing guide and sitemap pick it up by themselves.
+   Ask Ben for the timer.
+4. Any story copy: we tell performance as stories (see Brand). Write like
    a friend in the community who knows these runners, the way people talk in Instagram comments
    and on the livestream:
    - For every fact, ask why a reader would care, and say it. Help them digest the number
@@ -47,53 +63,46 @@ daynight, laptimes) → chart → "By the numbers" (worked out from data) → a 
      why a moment mattered.
    - Notes for Ben (missing data, unpublished results, TODOs) go in chat or Nunjucks {# #}
      comments, never on the page or in HTML comments.
-   - Numbers must still be true to the data. Grade 4 reading level, no em dashes.
-5. Verify: build, check every number on the whole page against the data (both sides of every
-   loop boundary), render at 1440px and 390px, regression-check the other race pages.
-6. Add the race to the Race Results menu in `src/_includes/nav.njk`.
+   - Numbers must still be true to the data. Lower secondary reading level, no jargon, no em dashes.
+5. Verify: build, check every number on the page against the data, render at 390px and 1440px,
+   and check that the other race pages did not change.
 
 ## What this is
-A static site for backyard ultra race analysis at backyards.run. Per-race pages with live lap pacing charts + DNF distribution charts, plus a standalone multi-race pace comparison tool.
+A static site at backyards.run: Ben's crewing service, loop by loop race results, guides and a pace tool.
 
 ## Tech stack
-- **Eleventy 3.x** (SSG) — `npm start` to dev, `npm run build` to build
-- **Netlify** for hosting — auto-deploys from GitHub, pretty URLs (strips .html)
-- **Chart.js 4.4.1** + chartjs-plugin-annotation (night bands) + chartjs-plugin-datalabels (DNF bar counts)
-- **raceresult.com Simple API** — publicly accessible JSON, no auth needed
-- Live data fetched client-side on page load
+- **Eleventy 3.x**, one build: `npm start` serves the whole site with live reload, `npm run build` builds it
+- **Netlify** hosting: deploys from GitHub. Forms are read from the built HTML
+- **Chart.js 4.4.1** + chartjs-plugin-annotation (night bands), loaded only by `ui.chartScripts()`
+- **GoatCounter** for visits and button clicks (`event` on `ui.button`)
 
-## Eleventy structure
+## Structure
 ```
+.eleventy.js            the only build config
+lib/                    race, pace and player numbers
 src/
   _includes/
-    base.njk          — shared HTML shell (head, nav, footer)
-    nav.njk           — site nav with SVG logo mark + Races dropdown
-    footer.njk        — shared footer
-    race-analysis-charts.njk — shared chart HTML for race pages
-    chart-scripts.njk — shared Chart.js script loader
-  _data/
-    site.json         — site-wide config (url, name)
-  css/
-    main.css          — single consolidated stylesheet
-  js/
-    backyard-charts.js — all chart logic
-  races/
-    bigs-2025.njk
-    g1m-2026.njk
-  pace-tool.njk
-  index.njk
-public/               — Eleventy output (gitignored)
+    base.njk            page shell for every page (head, nav, footer)
+    components.njk      shared components (buttons, sections, forms, lists)
+    nav.njk footer.njk
+    crew/               the crew sections on the homepage (form, questions, how it works)
+    race.njk fight-card.njk   race results page
+    race-finder.njk     both finder pages
+    player.njk          runner pages (parked)
+  _data/                site.json, races.json (finder), raceData/<slug>.json
+  css/site.css          the only stylesheet
+  js/                   one file per tool
+  races/ learn/ ...     pages
+  athletes/             runner pages: parked, left out of the build in .eleventy.js
+  backyard-ultra-crew.njk   crew page: parked, merged into the homepage, old address redirects
+drafts/                 unpublished pages (Longhorn)
+design-lab/             old design experiments, not part of the site
+public/                 build output, emptied at the start of each build
 ```
 
-## Brand / visual theme
-- **Background:** `#EDEAE4` (warm cream)
-- **Cards / inputs / pills:** `#F7F4EF` background, `#E8E4DE` border
-- **Nav:** `#141414` dark background
-- **Accent / winner:** `#C0392B` red
-- **Display font:** Barlow Condensed (Google Fonts), weights 700–900, italic — used for hero headlines and race card titles via `.display` class (`font-style: italic; font-weight: 900; text-transform: uppercase`)
-- **Body font:** Inter (Google Fonts), weights 300–800
-- **Logo mark:** SVG arc on 20×20 viewBox, center (10,10), r=6.5, stroke-width=4, stroke-linecap=butt. Gap spans ~40°–70° from 12 o'clock (upper-right, ~1–2 o'clock). Path: `<path d="M16.11 7.78 A6.5 6.5 0 1 1 14.18 5.02" stroke="white" stroke-width="4" stroke-linecap="butt"/>` — 330° arc, flat ends at the gap.
-- **Wordmark:** `<span class="brand-b">Backyards</span><span class="brand-d">.run</span>` — bold + light weight
+## Look
+Set by the homepage. Inter everywhere (400, 500, 700, 800). Paper background, ink text, rust accent,
+8px corners. The exact values are the variables at the top of `site.css`.
 
 ## raceresult.com API
 Two key formats in use:
@@ -152,15 +161,9 @@ Parser auto-detects format by `key.includes(" /// ")`.
 ```
 
 ## Key chart details
-- Night bands: opt-in via `startHour` in race config; annotation boxes from `nightBands()` helper
-- Dynamic x-axis: max adjusts to visible runners' lap counts
-- Runner pills: `name.split(" ")[0]` = last name (works for both API formats after normalization)
-- LEGEND_INITIAL = 15, "show more" button reveals rest
-- DNF chart: winner bar = `#C0392B`, others = `rgba(26,26,26,0.75)`
-- Per-chart plugin registration for datalabels (not global)
+- Night bands use the race's first loop time from its front matter
+- `src/js/backyard-charts.js` holds the chart setup shared by the pace tool and the pacing guide
 
 ## Future ideas
-- Home/hub page (index.njk is currently just a placeholder)
 - Blog section
 - Cross-race DNF comparison tool
-- Add more races as Eleventy pages (just add a new .njk in src/races/)

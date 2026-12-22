@@ -2,56 +2,32 @@
 layout: base.njk
 title: "Backyard Ultra Pace Chart & Splits — backyards.run"
 description: "Compare lap-by-lap pacing across backyard ultra races. Analyze how winners like Phil Gore, Tim Kacprzak, and Mark Dowdle paced their loops."
-navLabel: "Splits"
 eleventyExcludeFromCollections: true
 ---
-
-<div class="controls">
-  <label for="raceSelect">Race</label>
-  <select id="raceSelect"></select>
-</div>
-
-<div id="status" class="status">Loading race data…</div>
-
-<main id="main" style="display: none">
-  <div class="stats" id="statsRow"></div>
-  <div class="card">
-    <div class="card-title">Lap finish time (min) · by loop number</div>
-    <div class="legend-bar">
-      <input
-						type="search"
-						id="runnerSearch"
-						placeholder="Find a runner…"
-						autocomplete="off"
-					/>
-      <div class="quick-btns">
-        <button class="qbtn" id="btnTop2">Top 2</button>
-        <button class="qbtn" id="btnAll">Show all</button>
-        <button class="qbtn" id="btnNone">Hide all</button>
+{% import "components.njk" as ui with context %}
+<div class="col col-full">
+<section class="sec">
+  {{ ui.field("Race", "race", type="select", id="raceSelect") }}
+  <p class="note" id="status">Loading race data…</p>
+  <div id="pace-main" hidden>
+    <div class="stats" id="statsRow"></div>
+    <div class="panel">
+    <p class="kick">Lap finish time (min) · by loop number</p>
+    <div class="filters">
+      <input class="input" type="search" id="runnerSearch" placeholder="Find a runner…" autocomplete="off" aria-label="Find a runner">
+      <div class="btns-s">
+        {{ ui.button("Top 2", type="button", second=true, small=true, id="btnTop2") }}
+        {{ ui.button("Show all", type="button", second=true, small=true, id="btnAll") }}
+        {{ ui.button("Hide all", type="button", second=true, small=true, id="btnNone") }}
       </div>
     </div>
-    <div id="legend"></div>
-    <div class="chart-wrap" style="margin-top: 1rem">
-      <canvas id="chart" role="img" aria-label="Line chart of lap finish time by loop number."></canvas>
+    <div class="legend" id="legend"></div>
+    <button class="text-btn" type="button" id="legend-more" hidden></button>
+    <div class="chart"><canvas id="chart" role="img" aria-label="Line chart of lap finish time by loop number."></canvas></div>
     </div>
   </div>
-</main>
-
-{% include "chart-scripts.njk" %}
-<script>
-  // Every race on /races/, newest first. Laps come from our own files, so a race keeps working
-  // after raceresult takes its feed down. New race: add a line here.
-  const RACES = [
-    { id: "bigs-2026", label: "Big's Backyard Ultra 2026", dataUrl: "/races/bigs-2026/laps.json", startHour: 7 },
-    { id: "sydney-2026-sept", label: "Sydney's Backyard Ultra September 2026", dataUrl: "/races/sydney-2026-sept/laps.json", startHour: 8 },
-    { id: "last-soul-2026", label: "Last Soul Ultra 2026", dataUrl: "/races/last-soul-2026/laps.json", startHour: 14 },
-    { id: "sydney-2026-apr", label: "Sydney's Backyard Ultra April 2026", dataUrl: "/races/sydney-2026-apr/laps.json", startHour: 8 },
-    { id: "g1m-2026", label: "Go One More Ultra 2026", dataUrl: "/races/g1m-2026/laps.json", startHour: 12 },
-    { id: "bigs-2025", label: "Big's Backyard Ultra 2025", dataUrl: "/races/bigs-2025/laps.json", startHour: 7 },
-    { id: "legends-2025", label: "Legends Backyard Ultra 2025", dataUrl: "/races/legends-2025/laps.json", startHour: 10 }
-  ];
-
-  window
-    .BackyardCharts
-    .createPaceTool({races: RACES});
-</script>
+</section>
+</div>
+{{ ui.chartScripts() }}
+{# Races come from the race pages. A new race shows up here by itself. #}
+<script>window.BackyardCharts.createPaceTool({ races: {{ collections.race | raceList(raceData) | paceToolRaces | dump | safe }} });</script>

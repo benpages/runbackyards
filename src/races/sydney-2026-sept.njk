@@ -1,51 +1,20 @@
 ---
-layout: base.njk
-title: "Sydney's Backyard Ultra 2026 Results (September) | backyards.run"
-description: "Full results and lap-by-lap pacing for Sydney's Backyard Ultra, Sep 19 2026, St Ives Showground, Australia. Justin Makhlouf won with 66 loops, 442.6 km, over 631 starters."
-navLabel: "Sydney's Backyard Ultra (Sept 2026)"
+layout: race.njk
+permalink: /races/sydney-2026-sept/
+title: "Sydney's Backyard Ultra September 2026 Results | backyards.run"
+description: "Sydney's Backyard Ultra, September 2026. Justin Makhlouf won with 66 loops. 631 runners."
 race:
   slug: sydney-2026-sept
-  name: "Sydney's Backyard Ultra"
+  name: "Sydney's Backyard Ultra September 2026"
   year: 2026
-  edition: "September"
+  place: "St Ives Showground, Sydney"
   date: "2026-09-19"
-  dateLabel: "September 19, 2026"
-  location: "St Ives Showground, Sydney, Australia"
-  startHour: 8
+  dateLabel: "September 19"
+  firstLoop: "8 am"
+  units: km
   loopKm: 6.7056
-  loopLabel: "6.7056 km (4.167 miles)"
-  unit: km
-  decimals: 1
   timer: "Ticker Timing Sports"
-  takeaways:
-    ending: "Makhlouf and Warren were dead even until Makhlouf ran one fast loop. Warren never recovered."
-    dropouts: "More than half the field was gone before the first night."
-    women: "The women started slower. The ones who made it to the second morning ran faster than the men."
-    daynight: "The night was no harder than the day."
-    laptimes: "Find any runner and see every loop they ran."
+  athletes:
+    "Justin Makhlouf": { age: 35, ig: "justinmakhlouf", photo: "/assets/athletes/justin-makhlouf.webp" }
+    "Kim Lueck": { age: 38, ig: "kalueck", photo: "/assets/athletes/kim-lueck.webp" }
 ---
-{% extends "race-page.njk" %}
-
-{% block ending %}
-	<p>From loop 60, only Makhlouf and Warren were left. On loops 60 to 62 they finished within two seconds of each other.</p>
-	<p>Loop 63 split them. Makhlouf ran 45:25. Warren ran 52:33.</p>
-	<p>Warren ran 54:59 on loop 64. Then 55:21 on loop 65, his slowest loop of the race. That left him 4 minutes 39 seconds of rest.</p>
-	<p>He started loop 66 and did not finish it in time. Makhlouf ran it alone, in 47:21, and won.</p>
-{% endblock %}
-
-{% block dropouts %}
-	<p>Four loops took far more runners than the loops next to them. Each one lines up with a distance every runner already knows: a marathon, 50 miles, 100 km and 100 miles.</p>
-	<p>100 miles took 17. That may not sound like a lot. But only 64 runners got that far, so more than one in four stopped right there.</p>
-{% endblock %}
-
-{% block women %}
-	<p>On loop 1, the women's middle time was 48:59. The men's was 48:58. One second apart.</p>
-	<p>From loop 2 to loop 18, the women's middle time was slower on every loop. On 12 of those 17 loops, it was slower by a minute or more.</p>
-	<p>Loop 19 flipped it. Eleven women finished that loop. Their middle time was 19 seconds faster than the men's.</p>
-	<p>The second morning began with loop 25. Only five women were still running. From there, their middle time was faster than the men's on ten loops in a row.</p>
-{% endblock %}
-
-{% block daynight %}
-	<p>The first day took out more runners than the first night: 348 against 217.</p>
-	<p>Across the whole race, day loops took almost twice as many runners as night loops. But there were almost twice as many day hours too. Spread the stops across the hours, and day and night come out close to even.</p>
-{% endblock %}

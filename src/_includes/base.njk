@@ -1,27 +1,39 @@
+{# The one page shell. Every page on the site uses it.
+   Front matter: title, description, image (optional), bodyClass (optional). #}
+{%- if race %}{% set description = (raceData[race.slug] | raceCards(race)).meta %}{% endif -%}
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>{{ title }}</title>
-    <meta name="description" content="{{ description }}"/>
-    <meta property="og:title" content="{{ title }}"/>
-    <meta property="og:description" content="{{ description }}"/>
-    <meta property="og:url" content="{{ site.url }}{{ page.url | url }}"/>
-    <meta property="og:type" content="website"/>
-    <meta property="og:image" content="{% if image %}{{ image }}{% else %}{{ site.url }}/assets/img/backyardsrun-og-image.jpeg{% endif %}"/>
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"/>
-    <link rel="stylesheet" href="/css/main.css"/>
-    <script data-goatcounter="https://backyards.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  </head>
-  <body>
-    {% include "nav.njk" %}
-    {{ content | safe }}
-    {% include "race-credit.njk" %}
-    {% include "footer.njk" %}
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ image or (site.url + '/assets/img/backyardsrun-og-image.jpeg') }}">
+{# Changed the icon? Raise ?v= so browsers drop the old one they saved. #}
+<link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+// GoatCounter: only the live domain counts. Local and preview builds don't.
+if (/^(www\.)?backyards\.run$/.test(location.hostname)) {
+	const s = document.createElement("script");
+	s.async = true; s.src = "//gc.zgo.at/count.js"; s.dataset.goatcounter = "https://backyards.goatcounter.com/count";
+	document.head.appendChild(s);
+}
+</script>
+</head>
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+{% include "nav.njk" %}
+<main>
+{{ content | safe }}
+</main>
+{% include "footer.njk" %}
+</body>
 </html>

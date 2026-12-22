@@ -1,0 +1,38 @@
+---
+layout: base.njk
+tags: player
+---
+{% import "components.njk" as ui with context %}
+{% set p = player %}
+{% set s = p.name | playerStats(raceData, collections.race) %}
+{% set first = p.name.split(" ")[0] %}
+<div class="col col-race">
+<section class="card fight pc"><div class="c">
+  <div class="f-top"><span>Player card</span><span>backyards.run</span></div>
+  <div class="f-who"><h1 class="f-name"><span>{{ first }}</span>{{ p.name.split(" ").slice(1).join(" ") }}</h1>{% if p.photo %}<img class="f-photo" src="{{ p.photo }}" alt="" width="240" height="240">{% endif %}</div>
+  {% if p.ig %}{{ ui.social("ig", p.ig) }}{% endif %}
+  <div class="pc-pb">Personal best</div>
+  <div class="f-loops pc-loops"><b>{{ s.best }}</b>loops</div>
+  {% if p.streak %}<p class="pc-streak">{{ p.streak }}</p>{% endif %}
+  <div class="pc-stats">
+    <div><dt>Usual loop</dt><dd>{{ s.usual }}</dd></div>
+    <div><dt>Loops in {{ s.usual }}</dt><dd><span class="pc-bar"><i style="width:{{ s.steady }}%"></i></span>{{ s.steady }}%</dd></div>
+    <div><dt>Wins</dt><dd>{{ s.wins }} of {{ s.races.length }}</dd></div>
+  </div>
+  <dl class="f-tape pc-load">
+    {% for l in p.loadout %}<div><dt>{{ l.k }}</dt><dd>{{ l.v }}</dd></div>{% endfor %}
+  </dl>
+  {% if p.mantra %}<p class="pc-mantra">“{{ p.mantra }}”</p>{% endif %}
+</div></section>
+
+<section class="sec">
+    <h2>{{ first }}'s races</h2>
+    <ol class="pc-races">{% for r in s.races %}<li><a href="{{ r.url }}">{{ r.name }}</a><span>{{ r.loops }} loops{% if r.place == 1 %} · Win{% endif %}</span><em>Usual {{ r.usual }}</em></li>{% endfor %}</ol>
+  </section>
+  {% if p.lessons %}
+  <section class="sec">
+    <h2>Copy his game</h2>
+    {% for l in p.lessons %}<div class="pc-lesson"><h3>{{ l.t }}</h3><p>{{ l.d }}</p><small>{{ l.src }}</small></div>{% endfor %}
+  </section>
+  {% endif %}
+</div>

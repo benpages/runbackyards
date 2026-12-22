@@ -1,5 +1,3 @@
-# Production: the old site builds first (public/), then the new v2 site builds on top of it.
-# v2 replaces the home page and the race pages at the same URLs. Every other old page stays.
 [build]
-  command = "npx eleventy && npx eleventy --config=v2/eleventy.config.js && cp -R v2/_site/. public/"
+  command = "npm run build"
   publish = "public"

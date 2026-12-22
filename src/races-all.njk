@@ -1,0 +1,41 @@
+---
+layout: base.njk
+permalink: /races/
+title: "Backyard Ultra Results Loop by Loop | backyards.run"
+description: "Backyard ultra results for Big's, Go One More, Last Soul Ultra, Sydney and more. Who won, where people DNFed, and how the top runners paced."
+---
+{% import "components.njk" as ui with context %}
+{% set races = collections.race | raceList(raceData) %}
+{% set latest = races[0] %}
+
+<header class="hero">
+  <img class="hero-img" src="/assets/hero-dawn.webp" srcset="/assets/hero-dawn.webp 800w, /assets/hero-dawn-964.webp 964w" sizes="100vw" alt="Runners waiting in the start corral at dawn" width="800" height="1200" fetchpriority="high">
+  <canvas class="hero-fx" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <h1>Backyard ultra results loop by loop</h1>
+    <p class="lede">Every loop of every race in plain words</p>
+    <form role="search" action="/races/">{{ ui.searchBox("hs-q", "hs-res", "Find a race or runner", "Find a race or runner") }}</form>
+  </div>
+</header>
+
+<div class="col">
+{# Latest race #}
+<a class="latest" href="{{ latest.url }}">
+  <div class="kick">Latest · {{ latest.race.dateLabel }}</div>
+  <h2>{{ latest.race.name }}</h2>
+  <p class="latest-sub">{{ latest.r.winner.name }} wins with {{ latest.r.winner.loops }} loops.{% if latest.r.lastWoman %} {{ latest.r.lastWoman.name }} was last woman standing with {{ latest.r.lastWoman.loops }}.{% endif %}</p>
+  <div class="latest-bars">{% for p in latest.r.top.slice(0, 5) %}<div class="lb {{ p.role }}{% if latest.r.assist and p.place == latest.r.assist.place %} assist{% endif %}"><span>{{ p.name }}</span><i style="width:{{ p.loops / latest.r.maxLoops * 100 }}%"></i><b>{{ p.loops }}</b></div>{% endfor %}</div>
+  <div class="latest-go">See the full race</div>
+</a>
+
+{% call ui.section("All races", id="races") %}
+  {% for g in races | racesByYear %}
+  <h3 class="yr">{{ g.year }}</h3>
+  {{ ui.links(g.races | raceLinks) }}
+  {% endfor %}
+  <h3 class="yr">Records</h3>
+  {{ ui.links([{ url: "/records/", title: "Backyard ultra records", text: "The most loops ever completed, men and women" }]) }}
+{% endcall %}
+</div>
+<script src="/js/hero.js" defer></script>
+<script src="/js/home-search.js" defer></script>

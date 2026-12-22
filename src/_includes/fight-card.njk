@@ -1,0 +1,16 @@
+<section class="card fight {{ tkind }}" id="{{ tid }}"><div class="c">
+  <div class="f-top"><span>{{ tlabel }}</span><span>{{ race.name }}</span></div>
+  <div class="f-who"><div class="f-name"><span>{{ t.first }}</span>{{ t.last }}</div>{% if t.photo %}<img class="f-photo" src="{{ t.photo }}" alt="" width="240" height="240">{% endif %}</div>
+  {% if t.ig %}{{ ui.social("ig", t.ig) }}{% endif %}
+  {% if t.fb %}{{ ui.social("fb", t.fb) }}{% endif %}
+  <div class="f-loops"><b>{{ t.loops }}</b>loops</div>
+  <dl class="f-tape">
+    {% if t.age %}<div><dt>Age</dt><dd>{{ t.age }}</dd></div>{% endif %}
+    {% if t.nation %}<div><dt>From</dt><dd>{{ t.nation }}</dd></div>{% endif %}
+    <div><dt>Fastest loop</dt><dd>{{ t.fast.time }}<small>Loop {{ t.fast.loop }}</small></dd></div>
+    <div><dt>Slowest loop</dt><dd>{{ t.slow.time }}<small>Loop {{ t.slow.loop }}</small></dd></div>
+    <div><dt>Usual loop</dt><dd>{{ t.usual }}</dd></div>
+    {% if t.close.length %}<div><dt>Close {{ "call" if t.close.length == 1 else "calls" }}</dt><dd>{% for l in t.close %}Loop {{ l }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+    {% if t.firstBackyard !== undefined %}<div><dt>First backyard</dt><dd>{{ "Yes" if t.firstBackyard else "No" }}</dd></div>{% endif %}
+  </dl>
+</div></section>

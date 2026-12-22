@@ -1,58 +1,21 @@
 ---
-layout: base.njk
-title: "BPN Go One More Ultra 2026 Results | backyards.run"
-description: "Full results and lap-by-lap pacing for BPN Go One More Ultra 2026 (Apr 10, Liberty Hill, TX). Mark Dowdle won with 73 loops, 304 miles."
-navLabel: "Go One More Ultra 2026"
-timer: "DoMore Races"
-timerUrl: "https://www.domoreresults.com"
+layout: race.njk
+permalink: /races/g1m-2026/
+title: "Go One More Ultra 2026 Results | backyards.run"
+race:
+  slug: g1m-2026
+  name: "Go One More Ultra 2026"
+  aliases: ["BPN Go One More", "G1M"]
+  year: 2026
+  place: "Liberty Hill, Texas"
+  date: "2026-04-10"
+  dateLabel: "April 10"
+  firstLoop: "12 pm"
+  units: mi
+  loopKm: 6.7056
+  timer: "DoMore Races"
+  lastWoman: "Bryony Keys"
+  athletes:
+    "Mark Dowdle": { age: 29, nation: "USA", ig: "mark.dowdle", photo: "/assets/athletes/mark-dowdle.webp" }
+    "Bryony Keys": { age: 34, nation: "GBR", ig: "coachbryony", photo: "/assets/athletes/bryony-keys.webp" }
 ---
-
-<div class="race-hero">
-	<p class="race-event">BPN &nbsp;·&nbsp; April 10, 2026 &nbsp;·&nbsp; Liberty Hill, TX</p>
-	<h1>Go One More<br>Backyard Ultra</h1>
-	<p class="race-tagline">4.167-mile loop &nbsp;·&nbsp; Last one standing wins &nbsp;·&nbsp; Start: 12 pm</p>
-	<div class="hero-stats">
-		<div>
-			<div class="hstat-val winner-val" id="heroWinner">—</div>
-			<div class="hstat-label">Winner</div>
-		</div>
-		<div>
-			<div class="hstat-val" id="heroLoops">—</div>
-			<div class="hstat-label">Winning loops</div>
-		</div>
-		<div>
-			<div class="hstat-val" id="heroDist">—</div>
-			<div class="hstat-label">Winning distance</div>
-		</div>
-		<div>
-			<div class="hstat-val" id="heroRunners">—</div>
-			<div class="hstat-label">Runners</div>
-		</div>
-	</div>
-</div>
-
-<!-- ── Static description (indexed by Google) ─────────────────────────────── -->
-<p class="race-desc">
-			BPN Go One More Backyard Ultra 2026 results, organized by Bare Performance Nutrition, brought together 145 runners in Liberty Hill, TX. One 4.167-mile loop per hour, repeated until only one runner remains. Mark Dowdle outlasted the field, completing 73 loops and covering over 304 miles. Below are the full results, lap pacing, and DNF breakdown, sourced live from raceresult.com.
-		</p>
-
-{% include "race-analysis-charts.njk" %}
-
-{% set includeDatalabels = true %}
-{% include "chart-scripts.njk" %}
-<script>
-	window
-		.BackyardCharts
-		.createRacePage({
-			race: {
-				id: "G1M_2026",
-				label: "Go One More 2026",
-				eventId: "390956",
-				host: "my4",
-				apiKey: "f545f563e8d28831fb09508cd63b1365",
-				listname: "Lists|Detail List",
-				page: "details1",
-				startHour: 12
-			}
-		});
-</script>

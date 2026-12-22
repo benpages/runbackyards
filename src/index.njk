@@ -1,111 +1,56 @@
 ---
 layout: base.njk
-title: "backyards.run | Every Loop Tells a Story"
-description: "A site dedicated to backyard ultras. Learn about rules, pacing strategies, world records, crewing, gear, and much more. All in one place."
+permalink: /
+title: "Ben, Backyard Ultra Crew | backyards.run"
+description: "I'm Ben. I crew backyard ultra runners. Racing Go One More or the Last Soul Ultra? Let's talk."
+image: "https://backyards.run/assets/img/crew-hero.jpeg"
 ---
+{% import "components.njk" as ui with context %}
+{{ ui.crewHero("I'm Ben. I crew backyard ultra runners.", "Racing Go One More or the Last Soul Ultra? Let's talk.", "home") }}
 
-<!-- ── Hero ─────────────────────────────────────────────────────────────── -->
-<section class="h-hero h-wrap">
-	<div class="h-hero-text">
-		<h1 class="h-headline">Every loop tells a story.</h1>
-		<p class="h-sub">4.167 miles. Every hour. Until one remains.<br>Built for the people who keep going.</p>
-	</div>
-	<figure class="h-hero-photo">
-		<img src="/assets/img/byu-tip-camp-night-scene-vertical.jpeg" alt="A runner with a headlamp walks back through camp at night, crew around her" width="600" height="750">
-		<figcaption>Photo by <a href="https://www.instagram.com/romanxlang/" target="_blank" rel="nofollow noopener noreferrer">Roman Lang</a></figcaption>
-	</figure>
-</section>
+<div class="col col-wide">
+{% call ui.section("How far my runners went") %}
+  {{ ui.bigNumbers([
+    { url: "/races/last-soul-2026/", label: "Last Soul Ultra 2026", value: "48 loops", lines: ["Completed by Aaron Feeney. 48 hours, 200 miles."] },
+    { url: "/races/g1m-2026/", label: "Go One More 2026", value: "37 loops", lines: ["Completed by A.P.L. 37 hours, 154 miles."] }
+  ]) }}
+{% endcall %}
 
-<!-- ── Featured ──────────────────────────────────────────────────────────── -->
-<section class="h-featured h-wrap">
-	<a href="/learn/backyard-ultra-training/" class="h-feat" data-goatcounter-click="training-plan-cta-home" data-goatcounter-title="Training plan card (homepage)">
-		<h2 class="h-feat-title">Backyard ultra training plan</h2>
-		<p class="h-feat-desc">A free 2-week plan built with ultrarunner and coach Alyssa McClellan. For your first backyard.</p>
-	</a>
-	<a href="/learn/pacing-strategy/" class="h-feat">
-		<h2 class="h-feat-title">How to pace a backyard ultra</h2>
-		<p class="h-feat-desc">We tracked top finishers from six races to find the ideal loop time. The answer might surprise you.</p>
-	</a>
-	<a href="/learn/crewing-tips/" class="h-feat">
-		<h2 class="h-feat-title">Crewing tips</h2>
-		<p class="h-feat-desc">Ten minutes between loops. Here's how to make every one of them count.</p>
-	</a>
-</section>
+{# The crew sections are partials in src/_includes/crew/, so a separate crew page can use them again. #}
 
-<!-- ── Latest race ───────────────────────────────────────────────────────── -->
-<section class="h-latest h-wrap">
-	<div class="h-latest-text">
-		<p class="h-label">Latest race</p>
-		<h2 class="h-latest-headline">Longhorn Last Stand 2026</h2>
-		<p class="h-latest-meta">Kendall Picado Fallas won with 62 loops, 258.3 miles. December 2026, Dripping Springs, Texas.</p>
-		<a href="/races/longhorn-last-stand-2026-results/" class="h-latest-link">Read the race</a>
-	</div>
-	<figure class="hero-ring" data-hero-ring="Kendall Picado Fallas" hidden></figure>
-</section>
+{# Starts at 16:26: Ben and A.P.L. walk from the corral, then Ben's crew interview. #}
+{% call ui.section("Inside my crewing at Go One More") %}
+  <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/i77yHcGiUZQ?start=986&amp;playsinline=1&amp;rel=0" title="Changes, the rappid. documentary, from 16:26" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+{% endcall %}
 
-<!-- ── Races ─────────────────────────────────────────────────────────────── -->
-<section class="h-races h-wrap" id="races">
-	<p class="h-label">All races</p>
-	<ul class="h-race-list">
-			<li><a href="/races/longhorn-last-stand-2026-results/" class="h-race-row">
-				<span class="h-race-date">December 2026</span>
-				<span class="h-race-what"><span class="h-race-name">Longhorn Last Stand</span><span class="h-race-place">Dripping Springs, Texas</span></span>
-				<span class="h-race-winner">Kendall Picado Fallas<span class="h-race-loops">won with 62 loops</span></span>
-				<span class="h-race-arrow" aria-hidden="true">→</span>
-			</a></li>
-			<li><a href="/races/bigs-2026/" class="h-race-row">
-				<span class="h-race-date">October 2026</span>
-				<span class="h-race-what"><span class="h-race-name">Big's Backyard Ultra</span><span class="h-race-place">Bell Buckle, Tennessee · Team USA</span></span>
-				<span class="h-race-winner">Mark Dowdle<span class="h-race-loops">won with 107 loops</span></span>
-				<span class="h-race-arrow" aria-hidden="true">→</span>
-			</a></li>
-			<li><a href="/races/sydney-2026-sept/" class="h-race-row">
-				<span class="h-race-date">September 2026</span>
-				<span class="h-race-what"><span class="h-race-name">Sydney's Backyard Ultra</span><span class="h-race-place">St Ives, Australia</span></span>
-				<span class="h-race-winner">Justin Makhlouf<span class="h-race-loops">won with 66 loops</span></span>
-				<span class="h-race-arrow" aria-hidden="true">→</span>
-			</a></li>
-			<li><a href="/races/last-soul-2026/" class="h-race-row">
-				<span class="h-race-date">August 2026</span>
-				<span class="h-race-what"><span class="h-race-name">Last Soul Ultra</span><span class="h-race-place">Fürstenau, Germany</span></span>
-				<span class="h-race-winner">Mark Dowdle<span class="h-race-loops">won with 94 loops</span></span>
-				<span class="h-race-arrow" aria-hidden="true">→</span>
-			</a></li>
-			<li><a href="/races/sydney-2026/" class="h-race-row">
-				<span class="h-race-date">April 2026</span>
-				<span class="h-race-what"><span class="h-race-name">Sydney's Backyard Ultra</span><span class="h-race-place">St Ives, Australia</span></span>
-				<span class="h-race-winner">Tim Kacprzak<span class="h-race-loops">won with 75 loops</span></span>
-				<span class="h-race-arrow" aria-hidden="true">→</span>
-			</a></li>
-			<li><a href="/races/g1m-2026/" class="h-race-row">
-				<span class="h-race-date">April 2026</span>
-				<span class="h-race-what"><span class="h-race-name">Go One More Ultra</span><span class="h-race-place">Liberty Hill, Texas</span></span>
-				<span class="h-race-winner">Mark Dowdle<span class="h-race-loops">won with 73 loops</span></span>
-				<span class="h-race-arrow" aria-hidden="true">→</span>
-			</a></li>
-			<li><a href="/races/bigs-2025/" class="h-race-row">
-				<span class="h-race-date">October 2025</span>
-				<span class="h-race-what"><span class="h-race-name">Big's Backyard Ultra</span><span class="h-race-place">Bell Buckle, Tennessee</span></span>
-				<span class="h-race-winner">Phil Gore<span class="h-race-loops">won with 114 loops</span></span>
-				<span class="h-race-arrow" aria-hidden="true">→</span>
-			</a></li>
-			<li><a href="/races/legends-2025/" class="h-race-row">
-				<span class="h-race-date">April 2025</span>
-				<span class="h-race-what"><span class="h-race-name">Legends Backyard Ultra</span><span class="h-race-place">Retie, Belgium</span></span>
-				<span class="h-race-winner">Łukasz Wróbel<span class="h-race-loops">won with 116 loops</span></span>
-				<span class="h-race-arrow" aria-hidden="true">→</span>
-			</a></li>
-	</ul>
-</section>
+{# Inside the tent: the 4 million view clip goes here once Ben sends the original file. #}
 
-<!-- ── About + signup ─────────────────────────────────────────────────────── -->
-<section class="h-bottom h-wrap">
-	<div class="h-about">
-		<h2 class="h-about-h2">Built for<br>the obsessed.</h2>
-		<p class="h-about-body">Whether you're preparing for your first backyard ultra or you've already lost count of how many you've run, Backyards exists to help you go further.</p>
-		<p class="h-about-body">We're obsessed with what makes certain runners keep going when everyone else has stopped. This is everything we've learned from the best in the sport, built for ourselves first, and now for you.</p>
-	</div>
-</section>
+{% include "crew/wing-it.njk" %}
+{% include "crew/changes.njk" %}
+{% include "crew/how.njk" %}
 
-<script src="/js/hour-rings.js"></script>
-<script>window.HourRings.init({ dataUrl: "/races/longhorn-last-stand-2026-results/laps.json", startHour: 7, nightFrom: 18, nightTo: 7, raceLabel: "Longhorn Last Stand 2026" });</script>
+{# Quotes from A.P.L. and Aaron go here once Ben has them. #}
+
+{% call ui.section("How I went from 16 loops to 48 in a year", id="my-story", img="/assets/crew-ben.webp", alt="Ben crewing in the rain at a backyard ultra", shape="square") %}
+  <p>I first crewed a backyard in 2025, for A.P.L. at the first Last Soul Ultra. I was new to it, A.P.L. was too, and we made a lot of mistakes. A.P.L. completed 16 loops.</p>
+  <p>In April 2026 I crewed A.P.L. at Go One More in Texas. I shared a house with Kim Gottwald's crew and got to study the gear and systems they used. We went 37 loops at that event.</p>
+  <p>I joined Aaron Feeney's crew at the Last Soul Ultra 2026 in Germany a few months later and helped Aaron finish 48 loops.</p>
+  <p>I have also crewed at UTMB, TDS and the Grand Raid on Reunion Island.</p>
+  <p>I'm a certified mental performance coach.</p>
+{% endcall %}
+
+{% include "crew/who.njk" %}
+{% include "crew/apply.njk" %}
+{% include "crew/faq.njk" %}
+
+{% call ui.section("Resources") %}
+  {{ ui.links([
+    { url: "/races/", title: "Backyard ultra results", text: "Who won, where people DNFed and how the top runners paced." },
+    { url: "/pace-tool/", title: "Pacing tool", text: "Compare lap times from the big races." },
+    { url: "/learn/", title: "Guides", text: "How a backyard works, training, pacing and crewing tips." }
+  ]) }}
+{% endcall %}
+{% call ui.section() %}
+  {{ ui.photoCredit() }}
+{% endcall %}
+</div>

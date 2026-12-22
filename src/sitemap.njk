@@ -3,16 +3,11 @@ permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
-<?xml-stylesheet type="text/css" href="/css/main.css"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  {# /races/ is built by v2, so it is not in this collection. #}
-    <url>
-      <loc>{{ site.url }}/races/</loc>
-    </url>
-  {% for page in collections.all %}
-    <url>
-      <loc>{{ site.url }}{{ page.url | url }}</loc>
-      <lastmod>{{ page.date.toISOString() }}</lastmod>
-    </url>
-  {% endfor %}
+{%- for page in collections.all %}
+  <url>
+    <loc>{{ site.url }}{{ page.url }}</loc>
+    <lastmod>{{ page.date.toISOString() }}</lastmod>
+  </url>
+{%- endfor %}
 </urlset>

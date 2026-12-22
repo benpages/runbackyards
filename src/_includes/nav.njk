@@ -1,13 +1,11 @@
+{# Links come from src/_data/site.json, shared with the footer. #}
+{% import "components.njk" as ui with context %}
 {% set u = page.url or "" %}
 <nav class="site-nav">
-  <a href="/" class="brand">
-    <img src="/assets/b-mark.svg" alt="" width="22" height="22">
-    <span class="brand-b">backyards.run</span>
-  </a>
-  <div class="nav-right">
-    <a href="/races/"{% if u.startsWith("/races/") or u.startsWith("/records/") %} aria-current="page"{% endif %}>Races</a>
-    <a href="/learn/"{% if u.startsWith("/learn/") %} aria-current="page"{% endif %}>Guides</a>
-    <a href="/#my-story">My story</a>
-    <a href="/backyard-ultra-crew/" class="nav-cta"{% if u.startsWith("/backyard-ultra-crew/") %} aria-current="page"{% endif %}>Get me on your crew</a>
+  {{ ui.brand() }}
+  <div class="nav-links">
+    {% for l in site.nav %}<a href="{{ l.url }}"{% if u.startsWith(l.url) or (l.also and u.startsWith(l.also)) %} aria-current="page"{% endif %}>{{ l.label }}</a>
+    {% endfor %}
+    {{ ui.button(site.crew.label, site.crew.url, small=true) }}
   </div>
 </nav>

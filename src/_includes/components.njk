@@ -1,0 +1,183 @@
+{# Every shared component, once. Change it here (and its block in src/css/site.css) and every page follows.
+   In a page: {% import "components.njk" as ui with context %} then {{ ui.button("Label", "/url/") }}
+   Components that wrap content: {% call ui.section("Title") %} ... {% endcall %} #}
+
+{% macro brand() %}<a href="/" class="brand"><img src="/assets/b-mark.svg" alt="" width="22" height="22">{{ site.name }}</a>{% endmacro %}
+
+{# The one button. second: outlined. small: compact. event + eventTitle: counted in GoatCounter. Links off the site open in a new tab.
+   No url: a real <button> (type "submit" by default). #}
+{% macro button(label, url="", second=false, small=false, event="", eventTitle="", type="submit", id="") -%}
+{%- set cls = "btn" + (" btn-2" if second else "") + (" btn-s" if small else "") -%}
+{%- if url -%}
+<a class="{{ cls }}" href="{{ url }}"{% if url.startsWith("http") %} target="_blank" rel="noopener"{% endif %}{% if event %} data-goatcounter-click="{{ event }}" data-goatcounter-title="{{ eventTitle }}"{% endif %}>{{ label }}</a>
+{%- else -%}
+<button class="{{ cls }}" type="{{ type }}"{% if id %} id="{{ id }}"{% endif %}{% if event %} data-goatcounter-click="{{ event }}" data-goatcounter-title="{{ eventTitle }}"{% endif %}>{{ label }}</button>
+{%- endif -%}
+{%- endmacro %}
+
+{# The ask: Instagram first, form second. page + spot name the click, e.g. home-dm-top. #}
+{% macro crewButtons(page, spot) %}
+<div class="btns">
+  {{ button("Message me on Instagram", site.dm, event=page + "-dm-" + spot, eventTitle=(page | capitalize) + " DM (" + spot + ")") }}
+  {{ button("Fill out the form", site.crew.url, second=true, event=page + "-form-" + spot, eventTitle=(page | capitalize) + " form (" + spot + ")") }}
+</div>
+{% endmacro %}
+
+{# Photo hero for the homepage: words on the photo on phones, side by side on desktop. #}
+{% macro crewHero(title, lede, page) %}
+<header class="hero hero-split">
+  <img class="hero-img" src="/assets/crew-hero.webp" alt="Ben and A.P.L. walking Aaron Feeney back through camp at the Last Soul Ultra" width="900" height="1200" fetchpriority="high">
+  <div class="hero-copy">
+    <h1>{{ title }}</h1>
+    <p class="lede">{{ lede }}</p>
+    {{ crewButtons(page, "top") }}
+  </div>
+</header>
+{% endmacro %}
+
+{# Top of a page without a hero. Anything inside the call goes under the lede. #}
+{% macro pageHeader(title, lede="") %}
+<header class="page-head">
+  <h1>{{ title | safe }}</h1>
+  {% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
+  {% if caller %}{{ caller() }}{% endif %}
+</header>
+{% endmacro %}
+
+{# Jump links. items: [["#id", "Label"], ...] #}
+{% macro toc(items) %}
+<nav class="toc" aria-label="Contents"><span>Jump to</span>{% for i in items %}<a href="{{ i[0] }}">{{ i[1] }}</a>{% endfor %}</nav>
+{% endmacro %}
+
+{# One page section: heading, optional photo, content.
+   With img: photo and text side by side on desktop, photo on the right. flip: photo on the left. Stacked on phones.
+   num: big number above the heading. kick: small line above it. sub: small line under it. shape: "square" or "tall" photo. #}
+{% macro section(title="", id="", img="", alt="", flip=false, shape="", num="", kick="", sub="") %}
+<section class="sec{% if img %} split{% if flip %} split-flip{% endif %}{% endif %}"{% if id %} id="{{ id }}"{% endif %}>
+  {% if img %}<div class="split-head">{% endif %}
+  {% if num %}<div class="num">{{ num }}</div>{% endif %}
+  {% if kick %}<p class="kick">{{ kick }}</p>{% endif %}
+  {% if title %}<h2>{{ title | safe }}</h2>{% endif %}
+  {% if sub %}<p class="kick">{{ sub }}</p>{% endif %}
+  {% if img %}</div>
+  <img class="photo{% if shape %} photo-{{ shape }}{% endif %}" src="{{ img }}" alt="{{ alt }}" width="600" height="{{ { square: 600, tall: 1067 }[shape] or 750 }}" loading="lazy">
+  <div class="split-body">{% endif %}
+  {{ caller() }}
+  {% if img %}</div>{% endif %}
+</section>
+{% endmacro %}
+
+{# Opening of a long guide: the lead in bold, the story next to it on desktop. #}
+{% macro intro(lead) %}
+<section class="sec intro"><p><strong>{{ lead }}</strong></p><div class="split-body">{{ caller() }}</div></section>
+{% endmacro %}
+
+{# Full-width tinted band with an ask in it. #}
+{% macro band(title, kick="", id="") %}
+<section class="band"{% if id %} id="{{ id }}"{% endif %}><div class="band-in">
+  {% if kick %}<p class="kick">{{ kick }}</p>{% endif %}
+  <h2>{{ title | safe }}</h2>
+  {{ caller() }}
+</div></section>
+{% endmacro %}
+
+{# Rows that link somewhere. items: [{ url, title, text, tag, more }] #}
+{% macro links(items) %}
+<ul class="links">{% for i in items %}
+  <li><a href="{{ i.url }}">{% if i.tag %}<small>{{ i.tag }}</small>{% endif %}<b>{{ i.title }}</b><span>{{ i.text }}</span>{% if i.more %}<span>{{ i.more }}</span>{% endif %}</a></li>{% endfor %}
+</ul>
+{% endmacro %}
+
+{# Big numbers with a story. items: [{ label, value, lines, url }] #}
+{% macro bigNumbers(items) %}
+<ul class="bigs">{% for i in items %}
+  <li>{% if i.url %}<a href="{{ i.url }}">{% else %}<div>{% endif %}<span class="big-label">{{ i.label }}</span><b>{{ i.value }}</b>{% for l in i.lines %}<span>{{ l }}</span>{% endfor %}{% if i.url %}</a>{% else %}</div>{% endif %}</li>{% endfor %}
+</ul>
+{% endmacro %}
+
+{# A row of stat tiles. items: [["24", "loops = 100 miles", "optional", "more lines"], ...]. lead: first tile dark. #}
+{% macro stats(items, lead=false) %}
+<div class="stats{% if lead %} stats-lead{% endif %}">{% for i in items %}<div class="stat">{% for x in i %}{% if loop.first %}<b>{{ x | safe }}</b>{% else %}<span>{{ x }}</span>{% endif %}{% endfor %}</div>{% endfor %}</div>
+{% endmacro %}
+
+{# Steps, numbered by themselves. With a mark (a year) it becomes a list of dated moments.
+   items: [{ title, text, mark, label, tag }] #}
+{% macro steps(items) %}
+<ol class="steps">{% for i in items %}
+  <li{% if i.mark %} class="dated"{% endif %}><div class="step-mark">{{ i.mark or loop.index }}</div><div>{% if i.label %}<p class="kick">{{ i.label }}</p>{% endif %}<h3>{{ i.title }}{% if i.tag %} <span class="tag">{{ i.tag }}</span>{% endif %}</h3><p>{{ i.text }}</p></div></li>{% endfor %}
+</ol>
+{% endmacro %}
+
+{# Questions and answers, plus the same list as FAQ data for Google. items: [{ q, a }], a may hold links. #}
+{% macro faq(items, title="Common questions") %}
+<section class="sec" id="faq">
+  <h2>{{ title }}</h2>
+  {% for f in items %}<div class="faq-i"><h3>{{ f.q }}</h3><p>{{ f.a | safe }}</p></div>
+  {% endfor %}
+</section>
+<script type="application/ld+json">{{ items | faqLd | dump | safe }}</script>
+{% endmacro %}
+
+{# A runner's Instagram or Facebook link. #}
+{% macro social(kind, handle) %}
+{%- if kind == "ig" -%}
+<a class="f-ig" href="https://www.instagram.com/{{ handle }}/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>{{ handle }}</a>
+{%- else -%}
+<a class="f-ig" href="https://www.facebook.com/{{ handle }}/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.7-4.5 4.5V11H7v4h2.5v6h4v-6h3l.5-4h-3.5V8.8c0-.5.3-.8.8-.8z" fill="currentColor"/></svg>{{ handle }}</a>
+{%- endif -%}
+{% endmacro %}
+
+{# "Photos by ..." for the crew photos. Names live in site.json. #}
+{% macro photoCredit() %}
+<p class="note">Photos by {% for p in site.photographers %}<a href="{{ p.url }}" target="_blank" rel="nofollow noopener">{{ p.name }}</a>{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}.</p>
+{% endmacro %}
+
+{# Forms. Netlify reads them from the built page: keep form and field names as they are.
+   thanks: what people read once Netlify has accepted it. backUrl, backLabel: optional button under it.
+   Sending, the thank you and the error are in src/js/form.js. #}
+{% macro form(name, thanks, backUrl="", backLabel="") %}
+<form class="form" name="{{ name }}" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="{{ name }}">
+  <p hidden><label>Skip this: <input name="bot-field"></label></p>
+  {{ caller() }}
+  <p class="form-error" role="alert" hidden>Sorry, this didn't send. Your answers are still here. Try again, or <a href="{{ site.dm }}" target="_blank" rel="noopener">message me on Instagram</a>.</p>
+</form>
+<div class="fig form-done" role="status" tabindex="-1" hidden>
+  <h3>Got it.</h3>
+  <p>{{ thanks }}</p>
+  {% if backUrl %}<div class="btns">{{ button(backLabel, backUrl) }}</div>{% endif %}
+</div>
+<script src="/js/form.js" defer></script>
+{% endmacro %}
+
+{# One labelled field. type: text, email, date, time, number, url, textarea or select.
+   options (select): [["value", "Label"], ...]. prompt: the select's empty first line. #}
+{% macro field(label, name, type="text", required=false, placeholder="", hint="", options=[], prompt="", rows=5, autocomplete="", min="", step="", id="") %}
+{%- set fid = id or ("f-" + name) -%}
+<div class="field">
+  <label for="{{ fid }}">{{ label }}{% if hint %} <span>{{ hint }}</span>{% endif %}</label>
+  {% if type == "select" -%}
+  <select class="input" id="{{ fid }}" name="{{ name }}"{% if required %} required{% endif %}>
+    {% if prompt %}<option value="" disabled selected>{{ prompt }}</option>{% endif %}
+    {% for o in options %}<option value="{{ o[0] }}">{{ o[1] }}</option>
+    {% endfor %}
+  </select>
+  {%- elif type == "textarea" -%}
+  <textarea class="input" id="{{ fid }}" name="{{ name }}" rows="{{ rows }}"{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}{% if required %} required{% endif %}></textarea>
+  {%- else -%}
+  <input class="input" type="{{ type }}" id="{{ fid }}" name="{{ name }}"{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %}{% if min !== "" %} min="{{ min }}"{% endif %}{% if step %} step="{{ step }}"{% endif %}{% if required %} required{% endif %}>
+  {%- endif %}
+</div>
+{% endmacro %}
+
+{# Search box with a list that drops down under it. The page's script fills the list. #}
+{% macro searchBox(id, listId, label, placeholder, value="") %}
+<div class="search"><input class="input" id="{{ id }}" type="search" placeholder="{{ placeholder }}"{% if value %} value="{{ value }}"{% endif %} autocomplete="off" aria-label="{{ label }}"><ul class="drop" id="{{ listId }}" hidden></ul></div>
+{% endmacro %}
+
+{# Chart.js and the shared chart code (src/js/backyard-charts.js). #}
+{% macro chartScripts() %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
+<script src="/js/backyard-charts.js"></script>
+{% endmacro %}

@@ -1,2 +1,3 @@
-
-User-agent: * Allow: / Sitemap: https://backyards.run/sitemap.xml
+User-agent: *
+Allow: /
+Sitemap: https://backyards.run/sitemap.xml

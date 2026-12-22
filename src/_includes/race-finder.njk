@@ -1,0 +1,40 @@
+{# The race finder: /backyard-ultra-finder/ and /races-near-you/. Races come from src/_data/races.json.
+   Front matter on the page: tagline. Filters: src/js/race-finder.js. #}
+{% import "components.njk" as ui with context %}
+{# Hidden Netlify form for sold-out reports, read at build time. #}
+<form name="sold-out-report" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
+  <input name="race" type="text">
+  <input name="bot-field" type="text">
+</form>
+<div class="col col-wide">
+{% call ui.pageHeader("Find a Backyard<br>Ultra Near You", tagline) %}{% endcall %}
+<section class="sec">
+  <div class="filters finder-bar fig">
+    {{ ui.field("Country", "country", type="select", options=[["", "All countries"]]) }}
+    <div id="region-group" hidden>{{ ui.field("Region", "region", type="select", options=[["", "All regions"]]) }}</div>
+    <span class="note" id="finder-count"></span>
+    {{ ui.button("List your event", "/list-your-event/", small=true) }}
+  </div>
+  <div class="finder">
+    {% for race in races | sort(false, false, "date") %}
+    <div class="finder-row" data-country="{{ race.country }}" data-region="{{ race.region }}" data-date="{{ race.date }}">
+      <div>
+        <p class="kick">{{ race.dateDisplay }} · {{ race.city }}{% if race.region %}, {{ race.region }}{% endif %} · {{ race.country }}</p>
+        <h3>{{ race.name }}</h3>
+        {% for tag in race.tags %}{% if tag == "silver-ticket" %}<span class="tag">Silver Ticket</span>{% elif tag == "bronze-ticket" %}<span class="tag tag-hot">Bronze Ticket</span>{% endif %}{% endfor %}
+      </div>
+      <div class="finder-side">
+        <span>{{ race.price or "Price TBC" }}</span>
+        {% if race.registrationUrl and race.status != "sold-out" %}
+        {{ ui.button("Register →", race.registrationUrl + ("&" if "?" in race.registrationUrl else "?") + "utm_source=backyards.run&utm_medium=race-finder&utm_campaign=" + race.id, small=true, event="outbound-" + race.id, eventTitle=race.name) }}
+        {% else %}<span class="note">Registration closed</span>{% endif %}
+        {% if race.status != "sold-out" %}<button class="text-btn" type="button" data-report="{{ race.name }}">Sold out? Report it</button>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="note" id="finder-empty" hidden>No races match your filters. <button class="text-btn" id="finder-reset" type="button">Clear filters</button></p>
+</section>
+</div>
+<script src="/js/form.js" defer></script>
+<script src="/js/race-finder.js" defer></script>
