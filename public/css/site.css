@@ -8,7 +8,7 @@
   --paper: #F6F5F1; --page: #EDEBE5; --white: #fff;
   --ink: #151515; --ink-2: #3A3732; --quiet: #6B665C;
   --line: #D8D2C4; --bar: #C9C3B6; --assist: #8A8478;
-  --accent: #A95A15; --blue: #6F8CA6; --blue-light: #8FB0CC;
+  --accent: #A95A15; --blue: #6F8CA6; --blue-light: #8FB0CC; --green: #2F7D4F;
   /* On the dark cards */
   --night-text: #D9D5CC; --night-quiet: #A39E93; --night-line: #34322E;
   --gutter: 26px; --gap: 64px; --col: 788px; /* page column, gutters included */ --radius: 8px;
@@ -98,9 +98,12 @@ main > .col { padding-bottom: var(--gap); }
 .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .btns { display: grid; gap: 10px; }
 :where(.sec, .split-body, .band-in, .hero-copy, .page-head) > .btns { margin-top: 20px; }
+/* A text link under the button. The padding gives it a full-size tap area. */
+.btns-or { width: 100%; margin-top: -10px; text-align: center; }
+.btns-or a { display: inline-block; padding: 10px 0; font-weight: 700; }
 .btns-s { display: flex; flex-wrap: wrap; gap: 8px; }
 .text-btn { padding: 6px 0; border: 0; background: none; color: var(--ink); font: 700 14px var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-@media (min-width: 720px) { .btns { display: flex; flex-wrap: wrap; } }
+@media (min-width: 720px) { .btns { display: flex; flex-wrap: wrap; } .btns-or { text-align: left; } }
 
 /* Small text */
 .lede { font-size: 17px; line-height: 1.45; margin-top: 12px; color: var(--ink-2); }
@@ -241,6 +244,10 @@ input.input { -webkit-appearance: none; appearance: none; }
 textarea.input { resize: vertical; }
 .form-error { font-weight: 700; color: var(--accent); }
 .form-done:focus { outline: none; }
+.form-done h3 { margin-top: 12px; font-size: 22px; font-weight: 800; }
+.form-done p { margin-top: 6px; }
+.form-done .btns { margin-top: 20px; }
+.form-check { display: block; width: 44px; height: 44px; border-radius: 50%; background: var(--green); fill: none; stroke: var(--white); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .btn:disabled { opacity: .6; cursor: default; }
 .check { display: flex; align-items: center; gap: 8px; font-size: 16px; }
 .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; }

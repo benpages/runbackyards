@@ -15,11 +15,11 @@
 {%- endif -%}
 {%- endmacro %}
 
-{# The ask: the form first, Instagram second. page + spot name the click, e.g. home-dm-top. #}
+{# The ask: a button to the form, with a DM link under it. page + spot name the click, e.g. home-dm-top. #}
 {% macro crewButtons(page, spot) %}
 <div class="btns">
   {{ button(site.crew.label, site.crew.url, event=page + "-form-" + spot, eventTitle=(page | capitalize) + " form (" + spot + ")") }}
-  {{ button("Message me on Instagram", site.dm, second=true, event=page + "-dm-" + spot, eventTitle=(page | capitalize) + " DM (" + spot + ")") }}
+  <p class="btns-or">or <a href="{{ site.dm }}" target="_blank" rel="noopener" data-goatcounter-click="{{ page }}-dm-{{ spot }}" data-goatcounter-title="{{ page | capitalize }} DM ({{ spot }})">DM on Instagram</a></p>
 </div>
 {% endmacro %}
 
@@ -133,9 +133,9 @@
 {% endmacro %}
 
 {# Forms. Netlify reads them from the built page: keep form and field names as they are.
-   thanks: what people read once Netlify has accepted it. backUrl, backLabel: optional button under it.
+   title, thanks: the confirmation people see once Netlify has accepted it. backUrl, backLabel: optional button under it.
    Sending, the thank you and the error are in src/js/form.js. #}
-{% macro form(name, thanks, backUrl="", backLabel="") %}
+{% macro form(name, title, thanks, backUrl="", backLabel="") %}
 <form class="form" name="{{ name }}" method="POST" data-netlify="true" netlify-honeypot="bot-field">
   <input type="hidden" name="form-name" value="{{ name }}">
   <p hidden><label>Skip this: <input name="bot-field"></label></p>
@@ -143,7 +143,8 @@
   <p class="form-error" role="alert" hidden>Sorry, this didn't send. Your answers are still here. Try again, or <a href="{{ site.dm }}" target="_blank" rel="noopener">message me on Instagram</a>.</p>
 </form>
 <div class="fig form-done" role="status" tabindex="-1" hidden>
-  <h3>Got it.</h3>
+  <svg class="form-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg>
+  <h3>{{ title }}</h3>
   <p>{{ thanks }}</p>
   {% if backUrl %}<div class="btns">{{ button(backLabel, backUrl) }}</div>{% endif %}
 </div>

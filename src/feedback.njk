@@ -7,7 +7,7 @@ description: "Share feedback or request a feature for backyards.run."
 <div class="col">
 {% call ui.pageHeader("Tell us what<br>you think.", "Spotted a bug? Want a race added? Have an idea? We read everything.") %}{% endcall %}
 {% call ui.section() %}
-  {% call ui.form("feedback", "We read everything.") %}
+  {% call ui.form("feedback", "Feedback sent", "We read everything.") %}
     {{ ui.field("Type", "type", type="select", required=true, prompt="Select one…", options=[["feature", "Feature request"], ["race", "Add a race"], ["bug", "Bug report"], ["other", "General feedback"]]) }}
     {{ ui.field("Message", "message", type="textarea", required=true, placeholder="What's on your mind?") }}
     {{ ui.field("Email", "email", type="email", hint="(optional — only if you want a reply)", placeholder="your@email.com", autocomplete="email") }}

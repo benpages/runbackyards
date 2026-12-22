@@ -1,4 +1,4 @@
-// Every form on the site: sends it to Netlify, then shows the thank you or the error.
+// Every form on the site: sends it to Netlify, then shows the confirmation or the error.
 // Without JavaScript the form still posts the normal way.
 (function () {
 	// Netlify answers an accepted form with its own thank you page. If it isn't taking forms, the POST
@@ -27,7 +27,8 @@
 				await window.sendToNetlify(new FormData(form));
 				form.hidden = true;
 				done.hidden = false;
-				done.focus();
+				done.focus({ preventScroll: true });
+				done.scrollIntoView({ block: "center" });
 			} catch {
 				error.hidden = false;
 			}

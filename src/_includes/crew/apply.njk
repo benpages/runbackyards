@@ -1,7 +1,7 @@
 {% import "components.njk" as ui with context %}
-{% call ui.section("Apply to have me on your crew", id="apply", img="/assets/img/byu-tip-warm-food.jpeg", alt="Ben smiling at camp at night with a pan of warm food") %}
-  <p>Rather message me? <a href="{{ site.dm }}" target="_blank" rel="noopener">DM me on Instagram</a>. Or tell me about your race here. I read every application and I reply either way.</p>
-  {% call ui.form("crew-application", "I'll read it and reply either way.") %}
+{% call ui.section(site.crew.label, id="apply", img="/assets/img/byu-tip-warm-food.jpeg", alt="Ben smiling at camp at night with a pan of warm food") %}
+  <p>Tell me about your race and I'll get back to you. Rather message me? <a href="{{ site.dm }}" target="_blank" rel="noopener">DM me on Instagram</a>.</p>
+  {% call ui.form("crew-application", "Message sent", "Thanks. I'll get back to you soon by email or Instagram, and we'll take it from there.", site.instagram, "Connect on Instagram") %}
     <div class="field-row">
       {{ ui.field("Name", "name", required=true, autocomplete="name") }}
       {{ ui.field("Email", "email", type="email", required=true, autocomplete="email", placeholder="your@email.com") }}
@@ -16,6 +16,6 @@
     </div>
     {{ ui.field("What's your goal for this race", "goal", required=true) }}
     {{ ui.field("Anything else", "message", type="textarea", hint="(your current crew setup, your best result, anything I should know about you or your race)") }}
-    {{ ui.button("Send application →", event="crew-application-submit", eventTitle="Crew application submitted") }}
+    {{ ui.button("Send", event="crew-application-submit", eventTitle="Crew application submitted") }}
   {% endcall %}
 {% endcall %}

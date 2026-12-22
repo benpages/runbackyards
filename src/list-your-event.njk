@@ -9,7 +9,7 @@ description: Add your backyard ultra to our race finder. Free listing for race d
 {% call ui.pageHeader("List Your Event", "Free listing. We'll review and publish within a few days.") %}{% endcall %}
 
 {% call ui.section() %}
-  {% call ui.form("list-event", "We'll review your event and be in touch within a few days. If your race is a fit, we'll add it to the finder.", "/backyard-ultra-finder/", "Back to race finder") %}
+  {% call ui.form("list-event", "Event sent", "We'll review your event and be in touch within a few days. If your race is a fit, we'll add it to the finder.", "/backyard-ultra-finder/", "Back to race finder") %}
     <h2>Race details</h2>
     {{ ui.field("Race name", "race-name", hint="*", required=true, placeholder="e.g. Blue Ridge Backyard Ultra") }}
     <div class="field-row">
