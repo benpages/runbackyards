@@ -15,11 +15,11 @@
 {%- endif -%}
 {%- endmacro %}
 
-{# The ask: Instagram first, form second. page + spot name the click, e.g. home-dm-top. #}
+{# The ask: the form first, Instagram second. page + spot name the click, e.g. home-dm-top. #}
 {% macro crewButtons(page, spot) %}
 <div class="btns">
-  {{ button("Message me on Instagram", site.dm, event=page + "-dm-" + spot, eventTitle=(page | capitalize) + " DM (" + spot + ")") }}
-  {{ button("Fill out the form", site.crew.url, second=true, event=page + "-form-" + spot, eventTitle=(page | capitalize) + " form (" + spot + ")") }}
+  {{ button(site.crew.label, site.crew.url, event=page + "-form-" + spot, eventTitle=(page | capitalize) + " form (" + spot + ")") }}
+  {{ button("Message me on Instagram", site.dm, second=true, event=page + "-dm-" + spot, eventTitle=(page | capitalize) + " DM (" + spot + ")") }}
 </div>
 {% endmacro %}
 
